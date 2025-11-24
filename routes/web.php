@@ -310,6 +310,9 @@ Route::middleware(['auth', 'check.suspended'])->group(function () {
         Route::post('/franchise', [UserDashboardController::class, 'processFranchise'])->name('franchise.process');
     });
 
+    // routes/web.php
+Route::view('/eni-philippines', 'investment.guide')->name('eni.guide');
+
     // Investment Routes
     Route::prefix('investments')->name('investments.')->group(function () {
         Route::get('/', [InvestmentController::class, 'index'])->name('index');

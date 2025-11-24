@@ -774,7 +774,7 @@
                 </span>
             </div>
             <h2 class="text-5xl md:text-6xl font-bold text-white mb-6">
-                ENI's <span class="text-eni-yellow">Philippine Expansion</span>
+                <span class="text-eni-yellow">ENI's</span> <span class="text-eni-yellow">Philippine Expansion</span>
             </h2>
             <p class="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
                 Building a sustainable energy future in the Philippines, starting with premium lubricant distribution and expanding into comprehensive energy solutions
@@ -1055,7 +1055,7 @@
                     <!-- CTA -->
                     <div class="text-center mt-8">
                         <p class="text-gray-400 mb-4">Interested in partnership opportunities or franchise information?</p>
-                        <a href="#" class="inline-flex items-center gap-2 px-8 py-4 bg-eni-yellow text-eni-dark font-bold rounded-lg hover:bg-yellow-400 transition-all shadow-lg hover:shadow-eni-yellow/30 hover:scale-105">
+                        <a href="#" class="inline-flex items-center gap-3 px-8 py-4 bg-eni-yellow text-eni-dark font-bold rounded-lg hover:bg-yellow-400 transition-all shadow-lg hover:shadow-eni-yellow/30 hover:scale-105">
                             <i class="fas fa-handshake"></i>
                             <span>Become a Partner</span>
                             <i class="fas fa-arrow-right"></i>
@@ -1198,9 +1198,9 @@
             </p>
         </div>
 
-        <div class="nav-quicklinks animate-on-scroll">
+        <div class="nav-quicklinks animate-on-scroll">user.investments
             <div class="nav-grid">
-                <a href="{{ route('user.packages') }}" class="nav-item">
+                <a href="{{ route('user.investments') }}" class="nav-item">
                     <i class="fas fa-box-open nav-icon"></i>
                     <div class="nav-title">Investments</div>
                     <div class="nav-desc">Browse available investment opportunities</div>
