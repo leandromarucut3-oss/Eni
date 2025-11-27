@@ -151,6 +151,13 @@
                                                 </span>
                                             @endif
                                         </div>
+                                        <div class="text-xs text-gray-400 mt-1">
+                                            @if($user->username)
+                                                <span class="inline-flex items-center">
+                                                    <i class="fas fa-at mr-1"></i>{{ $user->username }}
+                                                </span>
+                                            @endif
+                                        </div>
                                         <div class="text-sm text-gray-500">{{ $user->email }}</div>
                                     </div>
                                 </div>

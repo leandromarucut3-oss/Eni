@@ -78,10 +78,10 @@ class AdminDashboardController extends Controller
             return $user;
         });
 
-        // Recent activity
+        // Recent activity - Show all transactions from today
         $recentTransactions = Transaction::with('user')
+            ->whereDate('created_at', today())
             ->latest()
-            ->take(10)
             ->get();
 
         return view('admin.dashboard', compact(
@@ -470,20 +470,32 @@ class AdminDashboardController extends Controller
      */
     public function manageUsers()
     {
+        // Get all users without pagination, sorted by:
+        // 1. Latest approved deposit (processed_at desc)
+        // 2. Newest registrations (created_at desc)
         $users = User::where('role', '!=', 'admin')
-            ->with(['referralReceived.referrer'])
+            ->with(['referralReceived.referrer', 'transactions'])
             ->withSum('transactions as total_deposits', 'amount')
             ->withCount(['referrals as referrals_count'])
-
-            // --- THE ENHANCEMENT IS HERE ---
             ->withSum(['investments as total_active_deposit' => function ($query) {
-                // Sums the 'amount' column only for investments where 'active' is true
                 $query->where('active', true);
             }], 'amount')
-            // ---------------------------------
+            ->get()
+            ->sortByDesc(function ($user) {
+                // Get the latest approved deposit date for this user
+                $latestApprovedDeposit = $user->transactions()
+                    ->where('type', 'deposit')
+                    ->where('status', 'approved')
+                    ->orderByDesc('processed_at')
+                    ->first();
 
-            ->latest()
-            ->paginate(20);
+                if ($latestApprovedDeposit) {
+                    return $latestApprovedDeposit->processed_at ?? $latestApprovedDeposit->created_at;
+                }
+
+                // Fall back to creation date if no approved deposits
+                return $user->created_at;
+            });
 
         // Calculate referral statistics
         $totalUsers = User::where('role', '!=', 'admin')->count();

@@ -144,6 +144,10 @@
                                         <span class="px-2 py-1 rounded-full text-xs font-semibold bg-eni-yellow/20 text-eni-yellow">
                                             {{ ucfirst($transaction->type) }}
                                         </span>
+                                    @elseif($transaction->type === 'referral_bonus')
+                                        <span class="px-2 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-400">
+                                            Referral Bonus
+                                        </span>
                                     @else
                                         <span class="px-2 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-400">
                                             {{ ucfirst($transaction->type) }}
@@ -246,7 +250,12 @@
 
             // Filter rows
             document.querySelectorAll('.transaction-row').forEach(row => {
-                if (type === 'all' || row.dataset.type === type) {
+                let rowType = row.dataset.type;
+
+                // Map 'referral' filter to 'referral_bonus' transaction type
+                let filterType = type === 'referral' ? 'referral_bonus' : type;
+
+                if (type === 'all' || rowType === filterType) {
                     row.style.display = '';
                 } else {
                     row.style.display = 'none';

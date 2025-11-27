@@ -171,9 +171,16 @@
 
     <div class="bg-eni-dark border border-eni-yellow/20 overflow-hidden shadow-lg rounded-lg mb-8">
         <div class="px-4 py-5 sm:p-6">
-            <h3 class="text-lg leading-6 font-medium text-white mb-4">
-                <i class="fas fa-exchange-alt text-eni-yellow mr-2"></i>Recent Transactions
-            </h3>
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg leading-6 font-medium text-white">
+                    <i class="fas fa-exchange-alt text-eni-yellow mr-2"></i>Today's Transactions
+                </h3>
+                <span class="text-sm text-gray-400">
+                    @if(isset($recentTransactions))
+                        <i class="fas fa-info-circle mr-1"></i>{{ $recentTransactions->count() }} transaction{{ $recentTransactions->count() !== 1 ? 's' : '' }} today
+                    @endif
+                </span>
+            </div>
             <div class="flow-root">
                 @if(isset($recentTransactions) && $recentTransactions->count() > 0)
                     <ul class="-mb-8">
@@ -231,8 +238,13 @@
                         @endforeach
                     </ul>
                 @else
-                    <p class="text-sm text-gray-400 text-center py-4">No recent transactions.</p>
+                    <p class="text-sm text-gray-400 text-center py-4">No transactions today.</p>
                 @endif
+            </div>
+            <div class="mt-4 pt-4 border-t border-white/10">
+                <a href="{{ route('admin.deposits.pending') }}" class="text-eni-yellow hover:text-yellow-400 text-sm font-medium">
+                    View all transactions <i class="fas fa-arrow-right ml-1"></i>
+                </a>
             </div>
         </div>
     </div>
