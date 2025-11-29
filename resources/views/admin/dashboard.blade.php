@@ -211,7 +211,13 @@
                                             <div>
                                                 <p class="text-sm text-gray-300">
                                                     {{ $transaction->user->name }} -
-                                                    <span class="font-medium text-white">{{ ucfirst($transaction->type) }}</span>
+                                                    <span class="font-medium text-white">
+                                                        @if($transaction->investment && $transaction->investment->investmentPackage)
+                                                            Package Availed
+                                                        @else
+                                                            {{ ucfirst($transaction->type) }}
+                                                        @endif
+                                                    </span>
                                                     of ${{ number_format($transaction->amount, 2) }}
                                                     @if($transaction->investment && $transaction->investment->investmentPackage)
                                                         <br>
