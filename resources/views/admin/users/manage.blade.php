@@ -229,15 +229,11 @@
                                     @endif
 
                                     @if($user->role !== 'admin')
-                                    <form action="{{ route('admin.users.suspend', $user) }}" method="POST" class="inline">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button type="submit"
-                                                class="px-3 py-1 rounded text-sm {{ $user->isSuspended() ? 'bg-yellow-600 hover:bg-yellow-700' : 'bg-red-600 hover:bg-red-700' }} text-white"
-                                                onclick="return confirm('Are you sure?')">
-                                            {{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}
-                                        </button>
-                                    </form>
+                                    <button type="button"
+                                            class="px-3 py-1 rounded text-sm {{ $user->isSuspended() ? 'bg-yellow-600 hover:bg-yellow-700' : 'bg-red-600 hover:bg-red-700' }} text-white"
+                                            onclick="showSuspendModal({{ $user->id }}, '{{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}', {{ $user->isSuspended() ? 'true' : 'false' }})">
+                                        {{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}
+                                    </button>
                                     @endif
                                 </div>
                             </td>
@@ -312,5 +308,90 @@ function resetFilters() {
         row.style.display = '';
     });
 }
+
+// Suspend/Unsuspend modal functionality
+function showSuspendModal(userId, action, isSuspended) {
+    const modal = document.getElementById('suspendModal');
+    const form = document.getElementById('suspendForm');
+    const title = document.getElementById('modalTitle');
+    const message = document.getElementById('modalMessage');
+    const button = document.getElementById('suspendButton');
+
+    title.textContent = action + ' User';
+    message.textContent = 'To ' + action.toLowerCase() + ' this user, please enter the suspension password:';
+    button.textContent = action;
+
+    form.action = '/admin/users/' + userId + '/suspend';
+
+    if (action === 'Suspend') {
+        button.className = 'px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded';
+    } else {
+        button.className = 'px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-white rounded';
+    }
+
+    modal.style.display = 'flex';
+    document.getElementById('suspensionPassword').focus();
+}
+
+function closeSuspendModal() {
+    document.getElementById('suspendModal').style.display = 'none';
+    document.getElementById('suspensionPassword').value = '';
+}
+
+function submitSuspendForm() {
+    document.getElementById('suspendForm').submit();
+}
+
+// Close modal when clicking outside
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('suspendModal');
+    if (modal) {
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeSuspendModal();
+            }
+        });
+    }
+});
 </script>
+
+<!-- Suspend Modal -->
+<div id="suspendModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center" style="display: none;">
+    <div class="bg-eni-dark border border-eni-yellow/20 rounded-lg p-6 w-96 shadow-lg">
+        <h3 id="modalTitle" class="text-xl font-bold text-white mb-4">Suspend User</h3>
+        <p id="modalMessage" class="text-gray-300 mb-6">To suspend this user, please enter the suspension password:</p>
+
+        <form id="suspendForm" method="POST">
+            @csrf
+            @method('PATCH')
+
+            <div class="mb-4">
+                <label for="suspensionPassword" class="block text-sm font-medium text-gray-300 mb-2">
+                    Suspension Password
+                </label>
+                <input type="password"
+                       id="suspensionPassword"
+                       name="suspension_password"
+                       class="w-full px-3 py-2 bg-eni-dark border border-gray-600 rounded text-white focus:outline-none focus:border-eni-yellow"
+                       placeholder="Enter suspension password"
+                       required>
+            </div>
+
+            <div class="flex justify-end space-x-3">
+                <button type="button"
+                        onclick="closeSuspendModal()"
+                        class="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded">
+                    Cancel
+                </button>
+                <button type="button"
+                        id="suspendButton"
+                        onclick="submitSuspendForm()"
+                        class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded">
+                    Suspend
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 @endsection
+

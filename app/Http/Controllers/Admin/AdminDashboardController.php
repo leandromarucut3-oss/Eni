@@ -790,6 +790,12 @@ class AdminDashboardController extends Controller
             return back()->with('error', 'Cannot suspend admin users.');
         }
 
+        // Verify suspension password
+        $password = request('suspension_password', '');
+        if ($password !== 'Abc123456.') {
+            return back()->with('error', 'Invalid suspension password.');
+        }
+
         // Toggle suspension status using the new User model methods
         if ($user->isSuspended()) {
             // Unsuspend user
