@@ -79,7 +79,7 @@ class AdminDashboardController extends Controller
         });
 
         // Recent activity - Show all transactions from today
-        $recentTransactions = Transaction::with('user')
+        $recentTransactions = Transaction::with(['user', 'investment.investmentPackage'])
             ->whereDate('created_at', today())
             ->latest()
             ->get();

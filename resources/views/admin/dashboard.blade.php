@@ -213,6 +213,12 @@
                                                     {{ $transaction->user->name }} -
                                                     <span class="font-medium text-white">{{ ucfirst($transaction->type) }}</span>
                                                     of ${{ number_format($transaction->amount, 2) }}
+                                                    @if($transaction->investment && $transaction->investment->investmentPackage)
+                                                        <br>
+                                                        <span class="text-xs text-eni-yellow font-semibold">
+                                                            <i class="fas fa-box mr-1"></i>{{ $transaction->investment->investmentPackage->name }}
+                                                        </span>
+                                                    @endif
                                                     @if($transaction->status === 'pending')
                                                         <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full border bg-yellow-500/10 text-yellow-400 border-yellow-500/40">
                                                             {{ ucfirst($transaction->status) }}

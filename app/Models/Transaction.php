@@ -73,6 +73,11 @@ class Transaction extends Model
         return $this->belongsTo(User::class, 'processed_by');
     }
 
+    public function investment(): BelongsTo
+    {
+        return $this->belongsTo(Investment::class);
+    }
+
     public function scopeCompleted($query)
     {
         return $query->where('status', 'completed');

@@ -78,6 +78,7 @@ class InvestmentService
                 'reference' => "Investment #" . $investment->id,
                 'status' => 'completed',
                 'description' => "Investment in " . $package->name,
+                'investment_id' => $investment->id,
                 'processed_at' => now(),
             ]);
 
@@ -108,6 +109,7 @@ class InvestmentService
                         'reference' => "Referral bonus for investment #" . $investment->id,
                         'status' => 'completed',
                         'description' => "Referral bonus from " . $user->name . " - " . $package->name . " investment",
+                        'investment_id' => $investment->id,
                         'processed_at' => now(),
                     ]);
                 }
