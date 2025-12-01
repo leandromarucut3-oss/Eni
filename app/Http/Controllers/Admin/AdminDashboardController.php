@@ -299,6 +299,17 @@ class AdminDashboardController extends Controller
 
                 // Log admin action
                 $this->logAdminAction('approve_deposit', $transaction);
+
+                // Send approval email to user
+                try {
+                    \Mail::to($transaction->user->email)->send(new \App\Mail\DepositApprovedNotification($transaction));
+                } catch (\Throwable $emailErr) {
+                    \Log::warning('Failed to send deposit approval email', [
+                        'transaction_id' => $transaction->id,
+                        'user_id' => $transaction->user->id,
+                        'error' => $emailErr->getMessage()
+                    ]);
+                }
             });
 
             return back()->with('success', 'Deposit approved successfully.');
