@@ -40,17 +40,15 @@ class SecurityHeaders
         // Content Security Policy - prevent inline scripts and limit resource loading
         $response->header('Content-Security-Policy',
             "default-src 'self'; " .
-            "script-src 'self' 'unsafe-inline' cdn.jsdelivr.net cdnjs.cloudflare.com; " .
-            "style-src 'self' 'unsafe-inline' cdn.jsdelivr.net cdnjs.cloudflare.com fonts.googleapis.com; " .
+            "script-src 'self' 'unsafe-inline' cdn.jsdelivr.net cdnjs.cloudflare.com cdn.tailwindcss.com; " .
+            "style-src 'self' 'unsafe-inline' cdn.jsdelivr.net cdnjs.cloudflare.com fonts.googleapis.com cdn.tailwindcss.com; " .
             "font-src 'self' fonts.gstatic.com cdnjs.cloudflare.com; " .
             "img-src 'self' data: https:; " .
-            "connect-src 'self'; " .
+            "connect-src 'self' https:; " .
             "frame-ancestors 'self'; " .
             "base-uri 'self'; " .
             "form-action 'self';"
-        );
-
-        // Prevent access to origin of document from other origins
+        );        // Prevent access to origin of document from other origins
         $response->header('Cross-Origin-Opener-Policy', 'same-origin');
 
         // Control when a page's `embedder` can load cross-origin resources
