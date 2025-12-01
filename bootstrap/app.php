@@ -21,6 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'check.suspended' => \App\Http\Middleware\CheckSuspended::class,
             'track.attendance' => \App\Http\Middleware\TrackDailyAttendance::class,
         ]);
+
+        // Add security headers middleware globally
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Handle CSRF token mismatch (419) gracefully
