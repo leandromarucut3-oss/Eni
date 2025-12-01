@@ -2635,11 +2635,11 @@
                     bankDisplayName = 'LandBank of the Philippines';
                     break;
                 case 'bpi':
-                    qrImagePath = '/bpi_qr.jpg';
+                    qrImagePath = '/BPI.jpg';
                     bankDisplayName = 'Bank of the Philippine Islands';
                     break;
                 case 'rcbc':
-                    qrImagePath = '/rcbc_qr.jpg';
+                    qrImagePath = '/RCBC.jpg';
                     bankDisplayName = 'RCBC';
                     break;
             }
