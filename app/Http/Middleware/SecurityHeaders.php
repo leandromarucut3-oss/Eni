@@ -38,7 +38,7 @@ class SecurityHeaders
         $response->header('Permissions-Policy', 'geolocation=(), microphone=(), camera=(), payment=()');
 
         // Content Security Policy - prevent inline scripts and limit resource loading
-        $response->header('Content-Security-Policy', 
+        $response->header('Content-Security-Policy',
             "default-src 'self'; " .
             "script-src 'self' 'unsafe-inline' cdn.jsdelivr.net cdnjs.cloudflare.com; " .
             "style-src 'self' 'unsafe-inline' cdn.jsdelivr.net cdnjs.cloudflare.com fonts.googleapis.com; " .
