@@ -455,6 +455,11 @@ class DashboardController extends Controller
                         'ended_at' => null,
                     ]);
 
+                    // Link the transaction to the investment
+                    $transaction->update([
+                        'investment_id' => $investment->id
+                    ]);
+
                     // If auto-approved, handle slots and referral bonus
                     if ($isAutoApproved) {
                         if ($package) {

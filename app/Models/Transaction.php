@@ -56,6 +56,7 @@ class Transaction extends Model
         'processed_at',
         'receipt_code',
         'processed_by',
+        'investment_id',
     ];
 
     protected $casts = [
