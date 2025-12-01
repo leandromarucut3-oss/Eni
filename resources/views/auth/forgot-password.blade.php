@@ -258,14 +258,6 @@
                 </div>
             @endif
 
-            <!-- Dev Reset Link -->
-            @if(session('dev_reset_link'))
-                <div class="dev-reset-link">
-                    <strong>Dev Password Reset Link:</strong>
-                    <a href="{{ session('dev_reset_link') }}" target="_blank">{{ session('dev_reset_link') }}</a>
-                </div>
-            @endif
-
             <!-- Reset Form -->
             <form method="POST" action="{{ route('password.email') }}">
                 @csrf

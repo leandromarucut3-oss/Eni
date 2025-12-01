@@ -30,30 +30,11 @@ class PasswordResetLinkController extends Controller
         $request->validate([
             'email' => ['required', 'email'],
         ]);
-        // Attempt to send the password reset link via mail. If mail fails (for
-        // example in local env due to SMTP misconfiguration), generate a reset
-        // token and provide a direct link for developers to use.
-        $status = null;
-        $user = User::where('email', $request->input('email'))->first();
-
-        // In local/testing environments, don't rely on SMTP — generate a dev link immediately.
-        if (app()->environment('local', 'testing')) {
-            if ($user) {
-                try {
-                    $token = Password::broker()->createToken($user);
-                    $link = url(route('password.reset', $token, false)) . '?email=' . urlencode($user->email);
-                    return back()->with('status', 'Password reset link generated for local testing.')->with('dev_reset_link', $link);
-                } catch (\Throwable $e) {
-                    Log::warning('Failed to create local password reset token: ' . $e->getMessage());
-                }
-            }
-            // fallthrough to attempt normal send for non-existing user
-        }
 
         try {
             $status = Password::sendResetLink($request->only('email'));
         } catch (\Throwable $e) {
-            Log::warning('Password reset email failed: ' . $e->getMessage());
+            \Log::error('Password reset email failed: ' . $e->getMessage());
             $status = null;
         }
 
@@ -61,18 +42,8 @@ class PasswordResetLinkController extends Controller
             return back()->with('status', __($status));
         }
 
-        // In local/testing, generate a dev link even if sending failed or throttled
-        if (app()->environment('local', 'testing') && $user) {
-            try {
-                $token = Password::broker()->createToken($user);
-                $link = url(route('password.reset', $token, false)) . '?email=' . urlencode($user->email);
-                return back()->with('status', 'Password reset link generated for local testing.')->with('dev_reset_link', $link);
-            } catch (\Throwable $e) {
-                Log::warning('Failed to create local password reset token: ' . $e->getMessage());
-            }
-        }
-
-        $errorMessage = $status ? __($status) : 'Failed to send password reset link. Please contact support.';
+        // If sending failed, provide a friendly error message
+        $errorMessage = $status ? __($status) : 'Failed to send password reset link. Please check your email address and try again, or contact support.';
         return back()->withInput($request->only('email'))->withErrors(['email' => $errorMessage]);
     }
 }
