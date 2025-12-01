@@ -157,7 +157,7 @@
                                 <td class="p-4 text-white/80">
                                     {{ $transaction->description ?? $transaction->reference }}
                                 </td>
-                                @if($transaction->type === 'deposit' || $transaction->type === 'interest' || $transaction->type === 'referral')
+                                @if($transaction->type === 'deposit' || $transaction->type === 'interest' || $transaction->type === 'referral_bonus')
                                     <td class="p-4 text-right font-semibold text-green-400">
                                         +$@money($transaction->amount)
                                     </td>

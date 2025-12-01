@@ -495,6 +495,7 @@ class DashboardController extends Controller
                                     'status' => 'completed',
                                     'description' => 'Referral bonus from ' . $user->name . ' - ' . $package->name . ' investment',
                                     'reference' => 'REF' . time() . rand(1000, 9999),
+                                    'investment_id' => $investment->id,
                                     'processed_at' => now()
                                 ]);
                             }
