@@ -3,8 +3,6 @@
 .env
 .env.backup
 .env.production
-.env.local
-.env.*.local
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -23,49 +21,3 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
-
-# Security files
-.env.*.example
-/storage/logs/*
-!.gitkeep
-
-# IDE & editor files
-*.swp
-*.swo
-*~
-.project
-.settings
-*.sublime-project
-*.sublime-workspace
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Backup files
-*.bak
-*.backup
-*.tmp
-*.old
-
-# Composer
-composer.phar
-/vendor/
-
-# Node
-node_modules/
-npm-debug.log
-yarn-error.log
-
-# Database
-*.sqlite
-*.sqlite3
-
-# Test files
-.phpunit.xml
-.phpunit.xml.dist
-
-# IDE
-.vscode/
-.idea/
-

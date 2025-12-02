@@ -6,8 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>ENI Investment Platform — Register</title>
     <meta name="theme-color" content="#FFCD00" />
-    
-    
+
+
     <style>
         :root {
             --eni-yellow: #FFCD00;
@@ -15,13 +15,13 @@
             --eni-charcoal: #121417;
             --radius: 16px;
         }
-        
-        * { 
-            box-sizing: border-box; 
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
-        
+
         body {
             font-family: Inter, ui-sans-serif, system-ui;
             background: var(--eni-charcoal);
@@ -31,9 +31,9 @@
             align-items: center;
             justify-content: center;
             position: relative;
-            overflow: hidden;
+            overflow-y: auto;
         }
-        
+
         /* Background Pattern */
         .background-pattern {
             position: absolute;
@@ -47,7 +47,7 @@
                 linear-gradient(135deg, var(--eni-charcoal) 0%, #1a1d23 100%);
             z-index: 1;
         }
-        
+
         /* Register Container */
         .register-container {
             position: relative;
@@ -56,7 +56,7 @@
             max-width: 420px;
             padding: 20px;
         }
-        
+
         .register-card {
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(20px);
@@ -65,7 +65,7 @@
             padding: 40px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
         }
-        
+
         /* ENI Logo */
         .eni-logo {
             width: 120px;
@@ -75,14 +75,14 @@
             align-items: center;
             justify-content: center;
         }
-        
+
         .eni-logo img {
             width: 100%;
             height: auto;
             max-height: 100%;
             object-fit: contain;
         }
-        
+
         .register-title {
             text-align: center;
             font-size: 28px;
@@ -90,19 +90,19 @@
             margin-bottom: 8px;
             color: #ffffff;
         }
-        
+
         .register-subtitle {
             text-align: center;
             color: rgba(255, 255, 255, 0.7);
             margin-bottom: 32px;
             font-size: 16px;
         }
-        
+
         /* Form Styles */
         .form-group {
             margin-bottom: 20px;
         }
-        
+
         .form-label {
             display: block;
             margin-bottom: 8px;
@@ -110,7 +110,7 @@
             color: rgba(255, 255, 255, 0.9);
             font-size: 14px;
         }
-        
+
         .form-input {
             width: 100%;
             padding: 14px 16px;
@@ -121,18 +121,18 @@
             font-size: 16px;
             transition: all 0.3s ease;
         }
-        
+
         .form-input:focus {
             outline: none;
             border-color: var(--eni-yellow);
             box-shadow: 0 0 0 3px rgba(255, 205, 0, 0.1);
             background: rgba(255, 255, 255, 0.12);
         }
-        
+
         .form-input::placeholder {
             color: rgba(255, 255, 255, 0.5);
         }
-        
+
         /* Register Button */
         .register-button {
             width: 100%;
@@ -147,17 +147,17 @@
             transition: all 0.3s ease;
             margin-bottom: 20px;
         }
-        
+
         .register-button:hover {
             background: #f4c430;
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(255, 205, 0, 0.3);
         }
-        
+
         .register-button:active {
             transform: translateY(0);
         }
-        
+
         /* Links */
         .login-link {
             text-align: center;
@@ -166,31 +166,41 @@
             color: rgba(255, 255, 255, 0.7);
             font-size: 14px;
         }
-        
+
         .login-link a {
             color: var(--eni-yellow);
             text-decoration: none;
             font-weight: 600;
             margin-left: 5px;
         }
-        
+
         .login-link a:hover {
             text-decoration: underline;
         }
-        
+
         /* Error Messages */
         .error-message {
             color: #ff6b6b;
             font-size: 14px;
             margin-top: 5px;
         }
-        
+
         /* Responsive */
         @media (max-width: 480px) {
+            body {
+                align-items: flex-start;
+                padding-top: 20px;
+                padding-bottom: 20px;
+            }
+
+            .register-container {
+                padding: 20px;
+            }
+
             .register-card {
                 padding: 30px 20px;
             }
-            
+
             .register-title {
                 font-size: 24px;
             }
@@ -199,33 +209,33 @@
 </head>
 <body>
     <div class="background-pattern"></div>
-    
+
     <div class="register-container">
         <div class="register-card">
             <!-- ENI Logo -->
             <div class="eni-logo">
                 <img src="{{ asset('images/eni-logo.svg') }}" alt="ENI Logo" />
             </div>
-            
+
             <!-- Title -->
             <h1 class="register-title">Join ENI</h1>
             <p class="register-subtitle">Create your investment account</p>
-            
+
             <!-- Register Form -->
             <form method="POST" action="{{ route('register') }}">
                 @csrf
-                
+
                 <!-- Name -->
                 <div class="form-group">
                     <label for="name" class="form-label">Full Name</label>
-                    <input 
-                        id="name" 
-                        class="form-input" 
-                        type="text" 
-                        name="name" 
-                        value="{{ old('name') }}" 
-                        required 
-                        autofocus 
+                    <input
+                        id="name"
+                        class="form-input"
+                        type="text"
+                        name="name"
+                        value="{{ old('name') }}"
+                        required
+                        autofocus
                         autocomplete="name"
                         placeholder="Enter your full name"
                     />
@@ -233,17 +243,17 @@
                         <div class="error-message">{{ $message }}</div>
                     @enderror
                 </div>
-                
+
                 <!-- Username -->
                 <div class="form-group">
                     <label for="username" class="form-label">Username</label>
-                    <input 
-                        id="username" 
-                        class="form-input" 
-                        type="text" 
-                        name="username" 
-                        value="{{ old('username') }}" 
-                        required 
+                    <input
+                        id="username"
+                        class="form-input"
+                        type="text"
+                        name="username"
+                        value="{{ old('username') }}"
+                        required
                         autocomplete="username"
                         placeholder="Choose a unique username"
                     />
@@ -251,17 +261,17 @@
                         <div class="error-message">{{ $message }}</div>
                     @enderror
                 </div>
-                
+
                 <!-- Email Address -->
                 <div class="form-group">
                     <label for="email" class="form-label">Email Address</label>
-                    <input 
-                        id="email" 
-                        class="form-input" 
-                        type="email" 
-                        name="email" 
-                        value="{{ old('email') }}" 
-                        required 
+                    <input
+                        id="email"
+                        class="form-input"
+                        type="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        required
                         autocomplete="username"
                         placeholder="Enter your email"
                     />
@@ -269,16 +279,16 @@
                         <div class="error-message">{{ $message }}</div>
                     @enderror
                 </div>
-                
+
                 <!-- Password -->
                 <div class="form-group">
                     <label for="password" class="form-label">Password</label>
-                    <input 
-                        id="password" 
-                        class="form-input" 
-                        type="password" 
-                        name="password" 
-                        required 
+                    <input
+                        id="password"
+                        class="form-input"
+                        type="password"
+                        name="password"
+                        required
                         autocomplete="new-password"
                         placeholder="Create a strong password"
                     />
@@ -286,16 +296,16 @@
                         <div class="error-message">{{ $message }}</div>
                     @enderror
                 </div>
-                
+
                 <!-- Confirm Password -->
                 <div class="form-group">
                     <label for="password_confirmation" class="form-label">Confirm Password</label>
-                    <input 
-                        id="password_confirmation" 
-                        class="form-input" 
-                        type="password" 
-                        name="password_confirmation" 
-                        required 
+                    <input
+                        id="password_confirmation"
+                        class="form-input"
+                        type="password"
+                        name="password_confirmation"
+                        required
                         autocomplete="new-password"
                         placeholder="Confirm your password"
                     />
@@ -303,16 +313,16 @@
                         <div class="error-message">{{ $message }}</div>
                     @enderror
                 </div>
-                
+
                 <!-- Referral Code (Optional) -->
                 <div class="form-group">
                     <label for="referral_code" class="form-label">Referral Username (Optional)</label>
-                    <input 
-                        id="referral_code" 
-                        class="form-input" 
-                        type="text" 
-                        name="referral_code" 
-                        value="{{ old('referral_code') ?? $referralCode ?? '' }}" 
+                    <input
+                        id="referral_code"
+                        class="form-input"
+                        type="text"
+                        name="referral_code"
+                        value="{{ old('referral_code') ?? $referralCode ?? '' }}"
                         placeholder="Enter the username of who referred you"
                     />
                     @error('referral_code')
@@ -324,12 +334,12 @@
                         </div>
                     @endif
                 </div>
-                
+
                 <!-- Register Button -->
                 <button type="submit" class="register-button">
                     Create Investment Account
                 </button>
-                
+
                 <!-- Login Link -->
                 <div class="login-link">
                     Already have an account?
