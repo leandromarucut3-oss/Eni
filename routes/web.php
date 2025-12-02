@@ -6,10 +6,17 @@ use App\Http\Controllers\FaqController;
 use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
+use App\Http\Controllers\User\FinancialPathController;
+use App\Http\Controllers\API\RealtimeController;
 use Illuminate\Support\Facades\Route;
 
 // Include auth routes
 require __DIR__.'/auth.php';
+
+// API Routes for Real-time Updates
+Route::middleware(['auth'])->group(function () {
+    Route::get('/api/user/realtime-data', [RealtimeController::class, 'getUserData'])->name('api.user.realtime-data');
+});
 
 // Include debug and test routes (development only)
 if (config('app.env') !== 'production') {
@@ -308,6 +315,12 @@ Route::middleware(['auth', 'check.suspended'])->group(function () {
         // Franchise Applications
         Route::get('/franchise', [UserDashboardController::class, 'franchise'])->name('franchise');
         Route::post('/franchise', [UserDashboardController::class, 'processFranchise'])->name('franchise.process');
+
+        // Financial Path Simulator
+        Route::get('/financial-path', [FinancialPathController::class, 'index'])->name('financial-path');
+        Route::post('/financial-path/projection', [FinancialPathController::class, 'getProjection'])->name('financial-path.projection');
+        Route::post('/financial-path/compare', [FinancialPathController::class, 'compareScenarios'])->name('financial-path.compare');
+        Route::post('/financial-path/referral-impact', [FinancialPathController::class, 'getReferralImpact'])->name('financial-path.referral-impact');
     });
 
     // routes/web.php

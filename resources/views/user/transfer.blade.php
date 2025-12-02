@@ -4,22 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Transfer Funds - ENI Platform</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'eni-yellow': '#FFCD00',
-                        'eni-dark': '#0B2241',
-                        'eni-charcoal': '#121417'
-                    }
-                }
-            }
-        }
-    </script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         body { font-family: Inter, ui-sans-serif, system-ui; }
     </style>
@@ -71,10 +56,10 @@
         <!-- Transfer Form -->
         <div class="bg-white/5 rounded-2xl p-8 backdrop-blur">
             <h2 class="text-2xl font-bold text-eni-yellow mb-6">Transfer Funds</h2>
-            
+
             <form method="POST" action="{{ route('dashboard.transfer.process') }}" id="transferForm">
                 @csrf
-                
+
                 <!-- Recipient Email, Username, or Name -->
                 <div class="mb-6">
                     <label class="block text-white/80 font-semibold mb-3">Recipient Information</label>
@@ -109,10 +94,10 @@
                             $packages = \App\Models\InvestmentPackage::active()->orderBy('min_amount')->get();
                         @endphp
                         @foreach($packages as $package)
-                            <option value="{{ $package->id }}" class="bg-eni-dark" 
-                                    data-min="{{ $package->min_amount }}" 
+                            <option value="{{ $package->id }}" class="bg-eni-dark"
+                                    data-min="{{ $package->min_amount }}"
                                     data-max="{{ $package->max_amount }}">
-                                {{ $package->name }} ({{ $package->duration_days }} days) - 
+                                {{ $package->name }} ({{ $package->duration_days }} days) -
                                 ${{ number_format($package->min_amount) }} to ${{ number_format($package->max_amount) }}
                             </option>
                         @endforeach
@@ -140,7 +125,7 @@
                 </div>
 
                 <!-- Submit Button -->
-                <button type="submit" 
+                <button type="submit"
                         class="w-full bg-eni-yellow text-eni-dark font-bold py-4 rounded-lg hover:bg-yellow-400 transition-colors text-lg">
                     Transfer Funds
                 </button>
@@ -150,19 +135,19 @@
 
     <script>
         const accountBalance = {{ $accountBalance }};
-        
+
         // Package amount validation
         document.getElementById('packageSelect').addEventListener('change', function() {
             const amountInput = document.querySelector('input[name="amount"]');
             const selectedOption = this.options[this.selectedIndex];
-            
+
             if (selectedOption.value) {
                 const minAmount = parseFloat(selectedOption.dataset.min);
                 const maxAmount = parseFloat(selectedOption.dataset.max);
-                
+
                 amountInput.min = minAmount;
                 amountInput.max = Math.min(maxAmount, accountBalance);
-                
+
                 // Update placeholder text
                 const placeholder1 = document.querySelector('p.text-white\\/60');
                 if (placeholder1) {
@@ -171,7 +156,7 @@
             } else {
                 amountInput.min = 1;
                 amountInput.max = accountBalance;
-                
+
                 // Reset placeholder text
                 const placeholder2 = document.querySelector('p.text-white\\/60');
                 if (placeholder2) {
@@ -183,20 +168,20 @@
         // Form validation
         document.getElementById('transferForm').addEventListener('submit', function(e) {
             const amount = parseFloat(document.querySelector('input[name="amount"]').value);
-            
+
             if (amount > accountBalance) {
                 e.preventDefault();
                 alert('Transfer amount cannot exceed your account balance.');
                 return false;
             }
-            
+
             const packageSelect = document.getElementById('packageSelect');
             const selectedOption = packageSelect.options[packageSelect.selectedIndex];
-            
+
             if (selectedOption.value) {
                 const minAmount = parseFloat(selectedOption.dataset.min);
                 const maxAmount = parseFloat(selectedOption.dataset.max);
-                
+
                 if (amount < minAmount || amount > maxAmount) {
                     e.preventDefault();
                     alert(`Amount must be between $${minAmount.toLocaleString()} and $${maxAmount.toLocaleString()} for the selected investment package.`);
@@ -228,14 +213,14 @@
                         <span class="text-gray-600">Transaction ID:</span>
                         <span class="font-semibold text-gray-900">{{ session('receipt.transaction_id') }}</span>
                     </div>
-                    
+
                     <div class="flex justify-between">
                         <span class="text-gray-600">Date & Time:</span>
                         <span class="font-semibold text-gray-900">{{ session('receipt.date') }} {{ session('receipt.time') }}</span>
                     </div>
-                    
+
                     <hr class="border-gray-200">
-                    
+
                     <div class="flex justify-between">
                         <span class="text-gray-600">From:</span>
                         <div class="text-right">
@@ -243,7 +228,7 @@
                             <div class="text-sm text-gray-500">ID: {{ session('receipt.sender_account_id') }}</div>
                         </div>
                     </div>
-                    
+
                     <div class="flex justify-between">
                         <span class="text-gray-600">To:</span>
                         <div class="text-right">
@@ -251,21 +236,21 @@
                             <div class="text-sm text-gray-500">ID: {{ session('receipt.recipient_account_id') }}</div>
                         </div>
                     </div>
-                    
+
                     <hr class="border-gray-200">
-                    
+
                     <div class="flex justify-between items-center">
                         <span class="text-gray-600">Amount:</span>
                         <span class="text-2xl font-bold text-green-600">${{ number_format(session('receipt.amount'), 2) }}</span>
                     </div>
-                    
+
                     @if(session('receipt.description'))
                     <div class="flex justify-between">
                         <span class="text-gray-600">Description:</span>
                         <span class="font-semibold text-gray-900">{{ session('receipt.description') }}</span>
                     </div>
                     @endif
-                    
+
                     @if(session('receipt.package_investment'))
                     <div class="bg-blue-50 border border-blue-200 rounded p-3 mt-3">
                         <div class="flex items-center text-blue-800">
@@ -315,7 +300,7 @@
             // Get receipt data from DOM
             const modal = document.getElementById('receiptModal');
             const receiptSection = modal.querySelector('.bg-gray-50');
-            
+
             // Create printable content
             const receiptContent = `
                 <html>
@@ -338,7 +323,7 @@
                 </body>
                 </html>
             `;
-            
+
             const printWindow = window.open('', '_blank');
             printWindow.document.write(receiptContent);
             printWindow.document.close();

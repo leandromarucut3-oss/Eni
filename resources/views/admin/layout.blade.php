@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Dashboard') - Eni Members</title>
     <meta name="theme-color" content="#FFCD00" />
-    
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -16,7 +16,7 @@
                     colors: {
                         eni: {
                             yellow: '#FFCD00',
-                            dark: '#0B2241', 
+                            dark: '#0B2241',
                             charcoal: '#121417'
                         }
                     },
@@ -42,14 +42,14 @@
                         <img class="h-8 w-auto" src="{{ asset('images/eni-logo.svg') }}" alt="ENI Logo">
                         <span class="ml-3 text-eni-yellow font-bold text-lg">Admin Panel</span>
                     </div>
-                    
+
                     <!-- Navigation Links -->
                     <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
-                        <a href="{{ route('admin.dashboard') }}" 
+                        <a href="{{ route('admin.dashboard') }}"
                            class="border-transparent text-gray-300 hover:text-eni-yellow hover:border-eni-yellow/50 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors {{ request()->routeIs('admin.dashboard') ? 'border-eni-yellow text-eni-yellow' : '' }}">
                             <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
                         </a>
-                        
+
                         <!-- Financial Management Dropdown -->
                         <div class="relative group">
                             <button class="border-transparent text-gray-300 hover:text-eni-yellow hover:border-eni-yellow/50 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
@@ -78,13 +78,13 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <!-- User Management -->
-                        <a href="{{ route('admin.users.manage') }}" 
+                        <a href="{{ route('admin.users.manage') }}"
                            class="border-transparent text-gray-300 hover:text-eni-yellow hover:border-eni-yellow/50 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors {{ request()->routeIs('admin.users.*') ? 'border-eni-yellow text-eni-yellow' : '' }}">
                             <i class="fas fa-users mr-2"></i>Users
                         </a>
-                        
+
                         <!-- Platform Management Dropdown -->
                         <div class="relative group">
                             <button class="border-transparent text-gray-300 hover:text-eni-yellow hover:border-eni-yellow/50 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
@@ -109,7 +109,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Admin User Menu -->
                 <div class="flex items-center">
                     <div class="flex-shrink-0">
@@ -117,7 +117,7 @@
                             <i class="fas fa-shield-alt mr-1 text-eni-yellow"></i>Admin: {{ Auth::user()->name }}
                         </span>
                     </div>
-                    
+
                     <!-- User Dropdown -->
                     <div class="relative group">
                         <button class="bg-eni-yellow/20 border border-eni-yellow/30 text-eni-yellow p-2 rounded-full hover:bg-eni-yellow hover:text-eni-dark transition-colors">

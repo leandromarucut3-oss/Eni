@@ -9,26 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter','ui-sans-serif','system-ui'] },
-          colors: {
-            eni: {
-              yellow: '#FFCD00',
-              dark: '#0B2241',
-              charcoal: '#121417'
-            }
-          },
-          boxShadow: {
-            glow: '0 0 20px rgba(255,205,0,0.45)',
-          }
-        }
-      }
-    }
-  </script>
+  @vite(['resources/css/app.css', 'resources/js/app.js'])
   <style>
     body{font-family:Inter,ui-sans-serif,system-ui}
 

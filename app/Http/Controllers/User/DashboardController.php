@@ -65,6 +65,14 @@ class DashboardController extends Controller
             ->orderBy('min_amount')
             ->get();
 
+        // Get user achievements
+        $achievementService = app(\App\Services\AchievementService::class);
+        $achievementService->updateAchievements($user);
+        $achievements = $user->achievements()
+            ->orderBy('unlocked', 'desc')
+            ->orderBy('level', 'desc')
+            ->get();
+
         return view('dashboard', compact(
             'total_invested',
             'total_interest',
@@ -79,7 +87,8 @@ class DashboardController extends Controller
             'currentMonthAttendance',
             'currentMonthDays',
             'attendanceDates',
-            'investmentPackages'
+            'investmentPackages',
+            'achievements'
         ));
     }
 

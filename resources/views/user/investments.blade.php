@@ -4,22 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Investment Packages - ENI Platform</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'eni-yellow': '#FFCD00',
-                        'eni-dark': '#0B2241',
-                        'eni-charcoal': '#121417'
-                    }
-                }
-            }
-        }
-    </script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         body { font-family: Inter, ui-sans-serif, system-ui; }
     </style>

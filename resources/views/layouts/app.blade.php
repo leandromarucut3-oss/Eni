@@ -22,8 +22,12 @@
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 
+        <!-- Accessibility Stylesheet -->
+        <link rel="stylesheet" href="{{ asset('css/accessibility.css') }}">
+
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <script src="{{ asset('js/realtime-updates.js') }}"></script>
     </head>
     <body class="font-sans antialiased bg-eni-dark">
         <div class="min-h-screen">

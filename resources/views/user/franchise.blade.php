@@ -6,32 +6,8 @@
     <title>Franchise Opportunity - ENI Platform</title>
     <meta name="theme-color" content="#FFCD00">
 
-    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'eni-dark': '#0f172a',
-                        'eni-darker': '#020617',
-                        'eni-yellow': '#FFCD00',
-                        'eni-yellow-light': '#FFF9E6',
-                        'eni-gray': '#64748b',
-                        'eni-light-gray': '#f8fafc'
-                    },
-                    boxShadow: {
-                        'eni': '0 4px 20px rgba(255,205,0,0.08)',
-                        'corporate': '0 2px 12px rgba(0,0,0,0.08)',
-                        'soft': '0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24)'
-                    },
-                    fontFamily: {
-                        'corporate': ['Inter', 'ui-sans-serif', 'system-ui']
-                    }
-                }
-            }
-        }
-    </script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="font-sans bg-eni-dark min-h-screen text-white">
 <div class="container mx-auto px-6 py-8">

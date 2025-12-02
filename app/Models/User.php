@@ -151,6 +151,11 @@ class User extends Authenticatable
         return $this->hasMany(UserNotification::class);
     }
 
+    public function achievements(): HasMany
+    {
+        return $this->hasMany(UserAchievement::class);
+    }
+
     // Attendance System Relationships
     public function dailyAttendance(): HasMany
     {
