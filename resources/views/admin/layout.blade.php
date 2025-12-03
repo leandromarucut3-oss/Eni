@@ -7,29 +7,7 @@
     <meta name="theme-color" content="#FFCD00" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter','ui-sans-serif','system-ui'] },
-                    colors: {
-                        eni: {
-                            yellow: '#FFCD00',
-                            dark: '#0B2241',
-                            charcoal: '#121417'
-                        }
-                    },
-                    boxShadow: {
-                        glow: '0 0 20px rgba(255,205,0,0.45)',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { font-family: Inter, ui-sans-serif, system-ui; }
-    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 </head>
 <body class="bg-eni-charcoal font-sans min-h-screen text-white">
     <!-- Admin Navigation -->

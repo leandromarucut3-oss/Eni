@@ -16,7 +16,8 @@ export default {
             },
             colors: {
                 'eni-yellow': '#FFCD00',
-                'eni-dark': '#1a1a1a',
+                'eni-dark': '#0B2241',
+                'eni-charcoal': '#121417',
                 'eni-navy': '#003366', // Dark blue color
             },
         },
