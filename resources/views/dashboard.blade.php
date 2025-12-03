@@ -356,8 +356,9 @@
     </div>
 
     <!-- Total Invested -->
-    <div class="bg-eni-yellow rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center min-h-[130px] hover:shadow-lg transition-all hover:scale-105">
-      <div class="text-center w-full">
+    <div class="bg-eni-yellow rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center min-h-[130px] hover:shadow-lg transition-all hover:scale-105 relative overflow-hidden">
+      <img src="{{ asset('ddd.png') }}" alt="Total Invested" class="absolute inset-0 w-full h-full object-cover opacity-30" />
+      <div class="text-center w-full relative z-10">
         <p class="text-lg sm:text-xl md:text-2xl font-bold text-blue-900 break-all leading-tight">${{ number_format($total_invested, 2) }}</p>
         <p class="text-[10px] sm:text-xs font-medium text-blue-900 mt-1.5 whitespace-nowrap">Total Invested</p>
       </div>
@@ -376,6 +377,11 @@
   <!-- Investment Packages Carousel - Corporate Side-by-Side Layout -->
   <section class="px-4 sm:px-6 mt-6">
     <div class="relative bg-gradient-to-r from-eni-yellow to-yellow-400 rounded-2xl overflow-hidden">
+      <!-- Corner Image -->
+      <div class="absolute top-0 right-0 z-10">
+        <img src="{{ asset('ax.png') }}" alt="Investment Package" class="h-16 sm:h-20 w-auto" />
+      </div>
+
       <div class="flex flex-row items-center">
         <!-- Text Content Section (Left) -->
         <div class="flex-1 p-4 sm:p-5 text-blue-900">
@@ -524,6 +530,10 @@
 
   <!-- Floating Navigation -->
   <nav id="floatingNav" class="fixed bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-0 flex justify-center z-40 transform transition-transform duration-300 ease-in-out" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+    <!-- Red Ribbon Decoration -->
+    <div class="absolute -top-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent"></div>
+    <div class="absolute -top-1 left-1/4 right-1/4 h-0.5 bg-red-500 opacity-60"></div>
+
     <div class="bg-eni-dark/95 backdrop-blur border border-eni-yellow/20 shadow-lg shadow-black/25 px-3 sm:px-6 py-3 rounded-2xl flex gap-2 sm:gap-4 text-xs sm:text-sm font-medium overflow-x-auto max-w-full">
       <!-- Home -->
       <a href="{{ route('dashboard') }}" class="text-eni-yellow flex flex-col items-center gap-1.5 hover:text-yellow-300 hover:bg-white/10 active:bg-white/20 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
