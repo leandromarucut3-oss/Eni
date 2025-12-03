@@ -20,7 +20,7 @@
     .hero-video {
         position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4;
     }
-    .glass { background: rgba(255,255,255,0.06); backdrop-filter: blur(20px); border: 1px solid rgba(255,205,0,0.2); }
+    .glass { background: rgba(255,255,255,0.06); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid rgba(255,205,0,0.2); }
     .badge-pill { background: rgba(255,205,0,0.15); border: 1px solid var(--eni-yellow); color: var(--eni-yellow); }
     .countdown { font-variant-numeric: tabular-nums; }
     .sticky-cta {

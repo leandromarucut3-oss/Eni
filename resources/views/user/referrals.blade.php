@@ -189,8 +189,8 @@
 
         /* Glass morphism effects */
         .glass-effect {
-            backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
         }
 
         /* Enhanced hover effects for referral cards */

@@ -38,6 +38,17 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // 3. Additional Test User
+        User::firstOrCreate(
+            ['email' => 'investor@test.com'],
+            [
+                'name' => 'John Investor',
+                'email' => 'investor@test.com',
+                'password' => Hash::make('testpass123'),
+                'email_verified_at' => now(),
+            ]
+        );
+
         $this->call([FaqSeeder::class]);
     }
 }

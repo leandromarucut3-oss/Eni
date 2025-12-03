@@ -539,8 +539,8 @@
             right: 16px;
             z-index: 50;
             background: linear-gradient(135deg, rgba(11, 34, 65, 0.95) 0%, rgba(11, 34, 65, 0.98) 100%);
-            backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
             border: 2px solid rgba(255, 205, 0, 0.6);
             border-radius: 12px;
             padding: 8px 16px;

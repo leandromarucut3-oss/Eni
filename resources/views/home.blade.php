@@ -52,6 +52,7 @@
         border-radius: 50%;
         background: radial-gradient(circle at 30% 30%, rgba(255, 205, 0, 0.2), rgba(255, 205, 0, 0.05));
         animation: float-orb 15s infinite ease-in-out;
+        -webkit-backdrop-filter: blur(1px);
         backdrop-filter: blur(1px);
     }
 
@@ -80,6 +81,7 @@
     /* Glass Morphism Cards */
     .glass-card {
         background: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(20px);
         backdrop-filter: blur(20px);
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 20px;
@@ -355,6 +357,7 @@
     /* Navigation Enhancement */
     .nav-quicklinks {
         background: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(20px);
         backdrop-filter: blur(20px);
         border-radius: 20px;
         padding: 1.5rem;

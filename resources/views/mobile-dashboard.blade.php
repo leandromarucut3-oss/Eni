@@ -19,6 +19,7 @@
         }
         .glass-effect {
             background: rgba(30, 58, 138, 0.15);
+            -webkit-backdrop-filter: blur(20px);
             backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
@@ -70,6 +71,7 @@
         /* Enhanced glassmorphism for bottom nav */
         .bottom-nav-glass {
             background: rgba(30, 41, 59, 0.8);
+            -webkit-backdrop-filter: blur(20px);
             backdrop-filter: blur(20px);
             border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
