@@ -13,6 +13,15 @@
   <style>
     body{font-family:Inter,ui-sans-serif,system-ui}
 
+    /* Hide Scrollbar */
+    body::-webkit-scrollbar {
+      display: none;
+    }
+    body {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
     /* Christmas Decorations */
     .christmas-snowfall {
       position: fixed;
@@ -230,8 +239,8 @@
     </div>
     <div class="flex items-center gap-2 sm:gap-3 relative z-50">
       <!-- Santa Sleigh at Top Right Corner -->
-      <div class="absolute -top-3 -right-2 h-24 sm:h-28">
-        <img src="{{ asset('image.jpg') }}" alt="Santa Sleigh" class="h-24 sm:h-28 w-auto block" />
+      <div class="absolute -top-6 -right-4 h-20 sm:h-28">
+        <img src="{{ asset('image.jpg') }}" alt="Santa Sleigh" class="h-20 sm:h-28 w-auto block" />
       </div>
       <div class="relative">
         <button onclick="toggleNotifications()" class="relative p-1.5 sm:p-2 rounded-full hover:bg-white/10 transition-colors" aria-label="notifications">
