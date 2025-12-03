@@ -219,11 +219,6 @@
   </style>
 </head>
 <body class="bg-eni-charcoal min-h-screen text-white flex flex-col pb-20 sm:pb-8">
-  <!-- Santa Sleigh at Top Corner - Behind Profile Icon -->
-  <div class="fixed top-0 right-0 z-30 -m-0 p-0 pointer-events-none pt-3 pr-4 sm:pr-6">
-    <img src="{{ asset('image.jpg') }}" alt="Santa Sleigh" class="h-16 sm:h-20 w-auto block" />
-  </div>
-
   <!-- Header -->
   <header class="bg-eni-dark px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between shadow-md relative z-40">
     <div class="flex items-center gap-3">
@@ -234,6 +229,10 @@
       </div>
     </div>
     <div class="flex items-center gap-2 sm:gap-3 relative z-50">
+      <!-- Santa Sleigh at Top Right Corner -->
+      <div class="absolute -top-3 -right-2 h-24 sm:h-28">
+        <img src="{{ asset('image.jpg') }}" alt="Santa Sleigh" class="h-24 sm:h-28 w-auto block" />
+      </div>
       <div class="relative">
         <button onclick="toggleNotifications()" class="relative p-1.5 sm:p-2 rounded-full hover:bg-white/10 transition-colors" aria-label="notifications">
           <img src="{{ asset('9004844.png') }}" alt="notifications" class="w-8 h-8 sm:w-10 sm:h-10" />
@@ -378,8 +377,8 @@
 
     <!-- Referral Bonus -->
     <div class="bg-white/5 backdrop-blur rounded-2xl p-3 sm:p-4 text-center flex flex-col items-center justify-center min-h-[130px] hover:bg-white/10 transition-all hover:scale-105">
-      <div class="mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full border-4 border-eni-yellow flex items-center justify-center mb-2">
-        <i class="fas fa-gift text-eni-yellow text-xl sm:text-2xl"></i>
+      <div class="mx-auto w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center mb-2">
+        <img src="{{ asset('box.png') }}" alt="Referral Bonus" class="w-full h-full object-contain" />
       </div>
       <p class="text-base sm:text-lg font-bold text-eni-yellow leading-tight">${{ number_format($total_referral_bonus ?? 0, 2) }}</p>
       <p class="text-[10px] sm:text-xs text-white/70 leading-tight mt-1">Referral<br>Bonus</p>
