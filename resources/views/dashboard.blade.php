@@ -61,6 +61,18 @@
       z-index: 100;
     }
 
+    /* Christmas Garland Top Border */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #DC2626 0%, #16A34A 25%, #DC2626 50%, #16A34A 75%, #DC2626 100%);
+      z-index: 100;
+    }
+
     /* Christmas Holly Decoration */
     .holly-decoration {
       display: inline-block;
@@ -377,11 +389,6 @@
   <!-- Investment Packages Carousel - Corporate Side-by-Side Layout -->
   <section class="px-4 sm:px-6 mt-6">
     <div class="relative bg-gradient-to-r from-eni-yellow to-yellow-400 rounded-2xl overflow-hidden">
-      <!-- Corner Image -->
-      <div class="absolute top-0 right-0 z-10">
-        <img src="{{ asset('ax.png') }}" alt="Investment Package" class="h-16 sm:h-20 w-auto" />
-      </div>
-
       <div class="flex flex-row items-center">
         <!-- Text Content Section (Left) -->
         <div class="flex-1 p-4 sm:p-5 text-blue-900">
@@ -530,41 +537,47 @@
 
   <!-- Floating Navigation -->
   <nav id="floatingNav" class="fixed bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-0 flex justify-center z-40 transform transition-transform duration-300 ease-in-out" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
-    <!-- Red Ribbon Decoration -->
-    <div class="absolute -top-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent"></div>
-    <div class="absolute -top-1 left-1/4 right-1/4 h-0.5 bg-red-500 opacity-60"></div>
+    <div class="relative w-full">
+      <div class="bg-eni-dark/95 backdrop-blur border border-eni-yellow/20 shadow-lg shadow-black/25 rounded-2xl overflow-hidden relative">
+        <!-- Top Velvet Ribbon -->
+        <div class="absolute top-0 left-0 right-0 h-1.5" style="background: linear-gradient(90deg, #DC2626 0%, #DC2626 15%, #16A34A 15%, #16A34A 30%, #DC2626 30%, #DC2626 45%, #16A34A 45%, #16A34A 60%, #DC2626 60%, #DC2626 75%, #16A34A 75%, #16A34A 100%); box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>
 
-    <div class="bg-eni-dark/95 backdrop-blur border border-eni-yellow/20 shadow-lg shadow-black/25 px-3 sm:px-6 py-3 rounded-2xl flex gap-2 sm:gap-4 text-xs sm:text-sm font-medium overflow-x-auto max-w-full">
-      <!-- Home -->
-      <a href="{{ route('dashboard') }}" class="text-eni-yellow flex flex-col items-center gap-1.5 hover:text-yellow-300 hover:bg-white/10 active:bg-white/20 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
-        <i class="fas fa-home text-base sm:text-lg"></i>
-        <span class="text-[10px] sm:text-xs font-medium">Home</span>
-      </a>
-      <!-- Invest -->
-      <a href="{{ route('dashboard.packages') }}" class="text-white/50 hover:text-white hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
-        <i class="fas fa-chart-line text-base sm:text-lg"></i>
-        <span class="text-[10px] sm:text-xs font-medium">Invest</span>
-      </a>
-      <!-- Refer -->
-      <a href="{{ route('dashboard.referrals') }}" class="text-white/50 hover:text-white hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
-        <i class="fas fa-users text-base sm:text-lg"></i>
-        <span class="text-[10px] sm:text-xs font-medium">Refer</span>
-      </a>
-      <!-- Fuel -->
-      <a href="{{ route('dashboard.franchise') }}" class="text-white/50 hover:text-white hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
-        <i class="fas fa-gas-pump text-base sm:text-lg"></i>
-        <span class="text-[10px] sm:text-xs font-medium">Fuel</span>
-      </a>
-      <!-- Send -->
-      <a href="{{ route('dashboard.transfer') }}" class="text-white/50 hover:text-white hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
-        <i class="fas fa-exchange-alt text-base sm:text-lg"></i>
-        <span class="text-[10px] sm:text-xs font-medium">Send</span>
-      </a>
-      <!-- History -->
-      <a href="{{ route('dashboard.transactions') }}" class="text-white/50 hover:text-white hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
-        <i class="fas fa-history text-base sm:text-lg"></i>
-        <span class="text-[10px] sm:text-xs font-medium">History</span>
-      </a>
+        <!-- Bottom Velvet Ribbon -->
+        <div class="absolute bottom-0 left-0 right-0 h-1.5" style="background: linear-gradient(90deg, #DC2626 0%, #DC2626 15%, #16A34A 15%, #16A34A 30%, #DC2626 30%, #DC2626 45%, #16A34A 45%, #16A34A 60%, #DC2626 60%, #DC2626 75%, #16A34A 75%, #16A34A 100%); box-shadow: 0 -2px 4px rgba(0,0,0,0.3);"></div>
+
+        <div class="px-3 sm:px-6 py-3 flex gap-2 sm:gap-4 text-xs sm:text-sm font-medium overflow-x-auto max-w-full items-center justify-center flex-wrap">
+          <!-- Home -->
+          <a href="{{ route('dashboard') }}" class="text-green-500 flex flex-col items-center gap-1.5 hover:text-green-400 hover:bg-white/10 active:bg-white/20 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
+            <i class="fas fa-home text-base sm:text-lg"></i>
+            <span class="text-[10px] sm:text-xs font-medium">Home</span>
+          </a>
+          <!-- Invest -->
+          <a href="{{ route('dashboard.packages') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
+            <i class="fas fa-chart-line text-base sm:text-lg"></i>
+            <span class="text-[10px] sm:text-xs font-medium">Invest</span>
+          </a>
+          <!-- Refer -->
+          <a href="{{ route('dashboard.referrals') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
+            <i class="fas fa-users text-base sm:text-lg"></i>
+            <span class="text-[10px] sm:text-xs font-medium">Refer</span>
+          </a>
+          <!-- Fuel -->
+          <a href="{{ route('dashboard.franchise') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
+            <i class="fas fa-gas-pump text-base sm:text-lg"></i>
+            <span class="text-[10px] sm:text-xs font-medium">Fuel</span>
+          </a>
+          <!-- Send -->
+          <a href="{{ route('dashboard.transfer') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
+            <i class="fas fa-exchange-alt text-base sm:text-lg"></i>
+            <span class="text-[10px] sm:text-xs font-medium">Send</span>
+          </a>
+          <!-- History -->
+          <a href="{{ route('dashboard.transactions') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
+            <i class="fas fa-history text-base sm:text-lg"></i>
+            <span class="text-[10px] sm:text-xs font-medium">History</span>
+          </a>
+        </div>
+      </div>
     </div>
   </nav>
 
