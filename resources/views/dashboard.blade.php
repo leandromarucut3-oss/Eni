@@ -219,13 +219,13 @@
   </style>
 </head>
 <body class="bg-eni-charcoal min-h-screen text-white flex flex-col pb-20 sm:pb-8">
-  <!-- Santa Sleigh at Top Corner -->
-  <div class="fixed top-0 right-0 z-50 -m-0 p-0">
+  <!-- Santa Sleigh at Top Corner - Behind Profile Icon -->
+  <div class="fixed top-0 right-0 z-30 -m-0 p-0 pointer-events-none pt-3 pr-4 sm:pr-6">
     <img src="{{ asset('image.jpg') }}" alt="Santa Sleigh" class="h-16 sm:h-20 w-auto block" />
   </div>
 
   <!-- Header -->
-  <header class="bg-eni-dark px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between shadow-md">
+  <header class="bg-eni-dark px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between shadow-md relative z-40">
     <div class="flex items-center gap-3">
       <img src="{{ asset('images/eni-logo.svg') }}" alt="ENI Logo" class="h-7 sm:h-8 w-auto" />
       <div>
@@ -233,7 +233,7 @@
         <p class="text-xs sm:text-sm text-white/60 mt-0.5">Welcome back, {{ Auth::user()->name }}</p>
       </div>
     </div>
-    <div class="flex items-center gap-2 sm:gap-3">
+    <div class="flex items-center gap-2 sm:gap-3 relative z-50">
       <div class="relative">
         <button onclick="toggleNotifications()" class="relative p-1.5 sm:p-2 rounded-full hover:bg-white/10 transition-colors" aria-label="notifications">
           <img src="{{ asset('9004844.png') }}" alt="notifications" class="w-8 h-8 sm:w-10 sm:h-10" />

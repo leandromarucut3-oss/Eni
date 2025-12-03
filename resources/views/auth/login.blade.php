@@ -42,10 +42,19 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background:
-                radial-gradient(circle at 25% 25%, rgba(255, 205, 0, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 75% 75%, rgba(11, 34, 65, 0.3) 0%, transparent 50%),
-                linear-gradient(135deg, var(--eni-charcoal) 0%, #1a1d23 100%);
+            background: url('/back.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+            z-index: 1;
+        }
+        
+        .background-pattern::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
             z-index: 1;
         }
         
