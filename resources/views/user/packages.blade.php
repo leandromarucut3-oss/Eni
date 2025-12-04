@@ -803,12 +803,34 @@
                         .hover-float {
                             animation: float 3s ease-in-out infinite;
                         }
+                        .premium-badge {
+                            width: clamp(60px, 12vw, 140px);
+                            height: auto;
+                        }
+                        @media (max-width: 640px) {
+                            .premium-badge-container {
+                                top: 8px !important;
+                                right: 8px !important;
+                            }
+                        }
+                        @media (min-width: 641px) and (max-width: 1024px) {
+                            .premium-badge-container {
+                                top: 12px !important;
+                                right: 12px !important;
+                            }
+                        }
+                        @media (min-width: 1025px) {
+                            .premium-badge-container {
+                                top: 16px !important;
+                                right: 16px !important;
+                            }
+                        }
                     </style>
-                    <div class="absolute top-2 right-2 md:top-4 md:right-4 z-20 hover-float hover:pause-animation transition-all duration-300">
+                    <div class="absolute premium-badge-container z-20 hover-float transition-all duration-300">
                         <div class="relative">
                             <div class="absolute inset-0 bg-gradient-to-br from-white/40 via-white/20 to-transparent rounded-2xl blur-2xl opacity-90 animate-pulse"></div>
                             <div class="absolute -inset-1 bg-gradient-to-r from-yellow-400/30 via-yellow-500/20 to-yellow-600/30 rounded-2xl blur-2xl opacity-60"></div>
-                            <img src="{{ asset('3 Months monthly.png') }}" alt="3 Months Premium" class="relative w-28 md:w-40 h-auto shadow-2xl shadow-yellow-500/50 rounded-2xl border-2 border-white/30 backdrop-blur-sm hover:shadow-yellow-400/80 hover:scale-110 transition-all duration-300" />
+                            <img src="{{ asset('3 Months monthly.png') }}" alt="3 Months Premium" class="premium-badge relative shadow-2xl shadow-yellow-500/50 rounded-2xl border-2 border-white/30 backdrop-blur-sm hover:shadow-yellow-400/80 hover:scale-110 transition-all duration-300" />
                         </div>
                     </div>
                     @endif
