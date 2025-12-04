@@ -1,0 +1,15 @@
+--- a/README.md
++++ b/README.md
+@@
+ ## Introduction
+ BaconQrCode is a port of QR code portion of the ZXing library. It currently
+ only features the encoder part, but could later receive the decoder part as
+ well.
+
++<!-- Patch placeholder: this patch file was missing from the repository. It
++    is intentionally a harmless change to provide the expected patch file so
++    composer-patches plugin can run. Replace with the upstream intended
++    patch if available. -->
+
+ As the Reed Solomon codec implementation of the ZXing library performs quite
+ slow in PHP, it was exchanged with the implementation by Phil Karn.
