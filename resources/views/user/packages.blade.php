@@ -746,7 +746,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 max-w-7xl mx-auto relative z-10 items-start justify-items-center">
 
                 @foreach($investmentPackages as $index => $package)
-                <div class="package-card {{ $index === 0 ? 'energy-saver-card' : '' }} card-spotlight group relative transition-all duration-500">
+                <div class="package-card {{ $index === 0 ? 'energy-saver-card' : '' }} card-spotlight group relative transition-all duration-500 overflow-visible">
 
                     @php
                         // Visual hierarchy based on package tier with media backgrounds
@@ -808,12 +808,32 @@
                             height: auto;
                             position: relative;
                             z-index: 50;
+                            display: block;
+                            pointer-events: auto;
+                        }
+                        .premium-badge-wrapper {
+                            position: absolute;
+                            top: 0.75rem;
+                            right: 0.75rem;
+                            z-index: 50;
+                            pointer-events: auto;
+                            overflow: visible;
+                        }
+                        @media (min-width: 640px) {
+                            .premium-badge-wrapper {
+                                top: 1rem;
+                                right: 1rem;
+                            }
+                        }
+                        @media (min-width: 768px) {
+                            .premium-badge-wrapper {
+                                top: 1.25rem;
+                                right: 1.25rem;
+                            }
                         }
                     </style>
-                    <div class="absolute top-3 right-3 sm:top-4 sm:right-4 md:top-5 md:right-5 z-50 hover-float transition-all duration-300">
-                        <div class="relative">
-                            <img src="{{ asset('3 Months monthly.png') }}" alt="3 Months Premium" class="premium-badge shadow-2xl shadow-yellow-500/50 rounded-xl border-2 border-white/30 backdrop-blur-sm hover:shadow-yellow-400/80 hover:scale-110 transition-all duration-300" />
-                        </div>
+                    <div class="premium-badge-wrapper hover-float">
+                        <img src="{{ asset('3 Months monthly.png') }}" alt="3 Months Premium" class="premium-badge shadow-lg hover:shadow-xl transition-all duration-300" />
                     </div>
                     @endif
 
