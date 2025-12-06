@@ -67,7 +67,7 @@
                 <!-- Payment Method -->
                 <div class="mb-6">
                     <label class="block text-white/80 font-semibold mb-3">Payment Method</label>
-                    <select name="payment_method" required
+                    <select name="payment_method" id="paymentMethod" required
                             class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-4 text-white focus:ring-2 focus:ring-eni-yellow focus:border-transparent">
                         <option value="" class="bg-eni-dark">Select payment method</option>
                         <option value="bank_transfer" class="bg-eni-dark">Bank Transfer</option>
@@ -75,6 +75,25 @@
                         <option value="paypal" class="bg-eni-dark">PayPal</option>
                         <option value="cryptocurrency" class="bg-eni-dark">Cryptocurrency</option>
                     </select>
+                </div>
+
+                <!-- Bank Selection (Hidden by default) -->
+                <div id="bankSelection" class="mb-6 hidden">
+                    <label class="block text-white/80 font-semibold mb-3">Select Bank</label>
+                    <select name="bank" id="bankSelect"
+                            class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-4 text-white focus:ring-2 focus:ring-eni-yellow focus:border-transparent">
+                        <option value="" class="bg-eni-dark">Select bank</option>
+                        <option value="bpi" class="bg-eni-dark">BPI</option>
+                        <option value="bdo" class="bg-eni-dark">BDO</option>
+                        <option value="gcash" class="bg-eni-dark">GCash</option>
+                    </select>
+                </div>
+
+                <!-- QR Code Display (Hidden by default) -->
+                <div id="qrCodeContainer" class="mb-6 hidden p-4 bg-white/5 rounded-lg text-center">
+                    <p class="text-white/80 font-semibold mb-4">Bank Transfer QR Code</p>
+                    <img id="qrCodeImage" src="" alt="QR Code" class="w-48 h-48 mx-auto rounded-lg">
+                    <p class="text-white/60 text-sm mt-4" id="bankInfo"></p>
                 </div>
 
                 <!-- Payment Instructions -->
@@ -149,5 +168,52 @@
             </div>
         </div>
     </div>
+
+    <script>
+        // Bank QR codes mapping
+        const bankQRCodes = {
+            bpi: {
+                qr: '{{ asset("BPI.jpg") }}',
+                info: 'Scan to transfer to BPI account'
+            },
+            bdo: {
+                qr: '{{ asset("BDO.jpg") }}',
+                info: 'Scan to transfer to BDO account'
+            },
+            gcash: {
+                qr: '{{ asset("GCASH.jpg") }}',
+                info: 'Scan to transfer to GCash'
+            }
+        };
+
+        const paymentMethodSelect = document.getElementById('paymentMethod');
+        const bankSelection = document.getElementById('bankSelection');
+        const bankSelect = document.getElementById('bankSelect');
+        const qrCodeContainer = document.getElementById('qrCodeContainer');
+        const qrCodeImage = document.getElementById('qrCodeImage');
+        const bankInfo = document.getElementById('bankInfo');
+
+        // Handle payment method selection
+        paymentMethodSelect.addEventListener('change', function() {
+            if (this.value === 'bank_transfer') {
+                bankSelection.classList.remove('hidden');
+            } else {
+                bankSelection.classList.add('hidden');
+                qrCodeContainer.classList.add('hidden');
+            }
+        });
+
+        // Handle bank selection
+        bankSelect.addEventListener('change', function() {
+            if (this.value && bankQRCodes[this.value]) {
+                const bankData = bankQRCodes[this.value];
+                qrCodeImage.src = bankData.qr;
+                bankInfo.textContent = bankData.info;
+                qrCodeContainer.classList.remove('hidden');
+            } else {
+                qrCodeContainer.classList.add('hidden');
+            }
+        });
+    </script>
 </body>
 </html>

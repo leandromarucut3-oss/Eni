@@ -267,7 +267,7 @@
                 <i class="fas fa-server text-eni-yellow mr-2"></i>System Status
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="border border-green-500/40 rounded-lg p-4 bg-green-500/10">
+                <a href="{{ route('admin.receipts.index') }}" class="border border-green-500/40 rounded-lg p-4 bg-green-500/10 hover:bg-green-500/20 transition-colors cursor-pointer">
                     <div class="flex items-center">
                         <div class="flex-shrink-0">
                             <i class="fas fa-database text-green-400 text-xl"></i>
@@ -277,7 +277,7 @@
                             <p class="text-xs text-gray-400">Connected</p>
                         </div>
                     </div>
-                </div>
+                </a>
 
                 <div class="border border-blue-500/40 rounded-lg p-4 bg-blue-500/10">
                     <div class="flex items-center">
