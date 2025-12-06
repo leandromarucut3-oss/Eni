@@ -12,6 +12,13 @@ class ReceiptController extends \App\Http\Controllers\Controller
      */
     public function index(Request $request)
     {
+        \Log::info('Admin Receipt Controller - index method called', [
+            'user_id' => $request->user()?->id,
+            'user_role' => $request->user()?->role,
+            'search' => $request->input('search'),
+            'status' => $request->input('status'),
+        ]);
+
         $query = Transaction::query()
             ->whereNotNull('receipt_path')
             ->with('user')
@@ -32,6 +39,11 @@ class ReceiptController extends \App\Http\Controllers\Controller
         }
 
         $transactions = $query->paginate(15);
+
+        \Log::info('Admin Receipt Controller - transactions found', [
+            'count' => $transactions->count(),
+            'total' => $transactions->total(),
+        ]);
 
         return view('admin.receipts.index', compact('transactions'));
     }
