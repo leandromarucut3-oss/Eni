@@ -270,7 +270,7 @@ Route::middleware(['auth', 'check.suspended', 'track.attendance'])->group(functi
     // Manual attendance marking
     Route::post('/dashboard/mark-attendance', [UserDashboardController::class, 'markAttendance'])->name('dashboard.mark.attendance');
 
-    // Secure transaction receipt file streaming
+    // Secure transaction receipt file streaming - for authenticated users (both regular users and admins)
     Route::get('/transaction/{transaction}/receipt-file', [ReceiptController::class, 'show'])->name('transaction.receipt.file');
 });
 

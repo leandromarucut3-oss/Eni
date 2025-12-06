@@ -15,7 +15,7 @@ class ReceiptController extends Controller
         
         // Check authorization: user can only view their own receipt, admins can view any
         $isOwner = $user && $transaction->user_id === $user->id;
-        $isAdmin = $user && $user->is_admin;
+        $isAdmin = $user && $user->role === 'admin';
         
         if (!$isOwner && !$isAdmin) {
             \Log::channel('investment')->warning('Unauthorized receipt access attempt', [
