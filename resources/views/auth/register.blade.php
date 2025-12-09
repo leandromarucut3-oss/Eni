@@ -2,10 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=yes" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>ENI Investment Platform — Register</title>
+    <title>ENI PHILIPPINES — Register</title>
     <meta name="theme-color" content="#FFCD00" />
+    <meta name="description" content="Join ENI PHILIPPINES investment program" />
+    <meta property="og:title" content="ENI PHILIPPINES" />
+    <meta property="og:description" content="Join ENI PHILIPPINES investment program" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:title" content="ENI PHILIPPINES" />
+    <meta name="twitter:description" content="Join ENI PHILIPPINES investment program" />
 
 
     <style>
@@ -22,16 +28,25 @@
             padding: 0;
         }
 
+        html {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             font-family: Inter, ui-sans-serif, system-ui;
             background: var(--eni-charcoal);
             color: #ffffff;
             min-height: 100vh;
+            width: 100%;
+            max-width: 100vw;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
             overflow-y: auto;
+            overflow-x: hidden;
         }
 
         /* Background Pattern */
@@ -55,6 +70,8 @@
             width: 100%;
             max-width: 420px;
             padding: 20px;
+            margin: 0 auto;
+            box-sizing: border-box;
         }
 
         .register-card {
@@ -186,24 +203,89 @@
             margin-top: 5px;
         }
 
-        /* Responsive */
         @media (max-width: 480px) {
             body {
                 align-items: flex-start;
-                padding-top: 20px;
-                padding-bottom: 20px;
+                justify-content: flex-start;
+                padding-top: 15px;
+                padding-bottom: 60px;
+                min-height: auto;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
             }
 
             .register-container {
-                padding: 20px;
+                padding: 10px;
+                width: 100%;
+                max-width: 100%;
+                margin: 0 auto;
             }
 
             .register-card {
-                padding: 30px 20px;
+                padding: 25px 15px;
+                width: 100%;
+                border-radius: 12px;
             }
 
             .register-title {
-                font-size: 24px;
+                font-size: 22px;
+                margin-bottom: 6px;
+            }
+
+            .register-subtitle {
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+
+            .form-group {
+                margin-bottom: 15px;
+            }
+
+            .form-input {
+                padding: 12px 14px;
+                font-size: 16px;
+                min-height: 44px;
+            }
+
+            .register-button {
+                margin-bottom: 20px;
+                padding: 14px 16px;
+                font-size: 15px;
+                min-height: 48px;
+                margin-top: 10px;
+            }
+
+            .login-link {
+                padding-top: 15px;
+                padding-bottom: 30px;
+                font-size: 13px;
+                margin-bottom: 30px;
+            }
+
+            .eni-logo {
+                width: 100px;
+                height: 50px;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            body {
+                padding-bottom: 70px;
+            }
+
+            .register-card {
+                padding: 20px 12px;
+            }
+
+            .register-button {
+                padding: 12px 12px;
+                font-size: 14px;
+            }
+
+            .form-input {
+                padding: 10px 12px;
+                font-size: 16px;
             }
         }
     </style>
