@@ -169,7 +169,7 @@
                     <li>• A processing fee of 2% may apply to withdrawals</li>
                     <li>• Ensure bank details are accurate to avoid delays</li>
                     <li>• You will receive email confirmation once processed</li>
-                    <li>• Minimum withdrawal amount is $10.00</li>
+                    <li>• Minimum withdrawal amount is $20.00</li>
                 </ul>
             </div>
         </div>

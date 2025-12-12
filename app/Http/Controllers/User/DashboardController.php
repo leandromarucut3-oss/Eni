@@ -626,7 +626,7 @@ class DashboardController extends Controller
     public function processWithdraw(Request $request)
     {
         $request->validate([
-            'amount' => 'required|numeric|min:10',
+            'amount' => 'required|numeric|min:20',
             'bank_details' => 'required|string'
         ]);
 
