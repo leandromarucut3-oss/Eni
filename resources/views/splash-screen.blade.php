@@ -58,19 +58,118 @@
             margin-bottom: 40px;
             color: var(--eni-yellow);
         }
-        /* Abstract Background Lines (using CSS gradients for a subtle pattern) */
+        /* Christmas Background */
         .background-lines {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background:
-                linear-gradient(90deg, transparent 50%, rgba(255, 255, 255, 0.05) 50%, transparent 51%),
-                linear-gradient(0deg, transparent 50%, rgba(255, 255, 255, 0.05) 50%, transparent 51%);
-            background-size: 20px 20px;
-            opacity: 0.1;
+            background: url('{{ asset("Funds are securely processed through our official banking partner,.png") }}') center/cover no-repeat;
             z-index: 1;
+            overflow: hidden;
+        }
+        
+        /* Decorative Circles - Christmas Theme */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .circle-red {
+            border: 2px solid #DC2626;
+        }
+        
+        .circle-green {
+            border: 2px solid #16A34A;
+        }
+        
+        .circle-gold {
+            border: 2px solid #FFD100;
+        }
+        
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 5%;
+            border-color: #DC2626;
+            animation-delay: 0s;
+        }
+        
+        .circle-2 {
+            width: 150px;
+            height: 150px;
+            top: 15%;
+            right: 10%;
+            border-color: #16A34A;
+            animation-delay: 2s;
+        }
+        
+        .circle-3 {
+            width: 180px;
+            height: 180px;
+            bottom: 15%;
+            left: 8%;
+            border-color: #FFD100;
+            animation-delay: 4s;
+        }
+        
+        .circle-4 {
+            width: 120px;
+            height: 120px;
+            bottom: 25%;
+            right: 5%;
+            border-color: #DC2626;
+            animation-delay: 1s;
+        }
+        
+        .circle-5 {
+            width: 160px;
+            height: 160px;
+            top: 50%;
+            left: 2%;
+            border-color: #16A34A;
+            animation-delay: 3s;
+        }
+        
+        .circle-6 {
+            width: 140px;
+            height: 140px;
+            top: 40%;
+            right: 3%;
+            border-color: #FFD100;
+            animation-delay: 2.5s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+        
+        /* Snowflake Animation */
+        .snowflake {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.5em;
+            animation: snowfall 10s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes snowfall {
+            0% {
+                top: -10px;
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 100vh;
+                opacity: 0;
+            }
         }
         /* Loading Spinner */
         .loading-spinner {
@@ -140,7 +239,26 @@
             </div>
         </div>
     </div>
-    <div class="background-lines"></div>
+    <div class="background-lines">
+        <!-- Christmas Decorative Circles -->
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+        <div class="circle circle-4"></div>
+        <div class="circle circle-5"></div>
+        <div class="circle circle-6"></div>
+        
+        <!-- Snowflakes -->
+        <div class="snowflake" style="left: 10%; animation-delay: 0s;">❄</div>
+        <div class="snowflake" style="left: 20%; animation-delay: 2s;">❄</div>
+        <div class="snowflake" style="left: 30%; animation-delay: 4s;">❄</div>
+        <div class="snowflake" style="left: 40%; animation-delay: 1s;">❄</div>
+        <div class="snowflake" style="left: 50%; animation-delay: 3s;">❄</div>
+        <div class="snowflake" style="left: 60%; animation-delay: 2.5s;">❄</div>
+        <div class="snowflake" style="left: 70%; animation-delay: 0.5s;">❄</div>
+        <div class="snowflake" style="left: 80%; animation-delay: 3.5s;">❄</div>
+        <div class="snowflake" style="left: 90%; animation-delay: 1.5s;">❄</div>
+    </div>
     <script>
         function skipSplash() {
             window.location.href = '{{ route('login') }}';

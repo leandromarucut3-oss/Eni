@@ -15,6 +15,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'admin',
     Route::delete('/deposits/{transaction}', [AdminDashboardController::class, 'deleteDeposit'])->name('deposits.delete');
     Route::get('/approved-deposits', [AdminDashboardController::class, 'approvedDeposits'])->name('deposits.approved');
 
+    // Receipt Management
+    Route::get('/receipts', [\App\Http\Controllers\Admin\ReceiptController::class, 'index'])->name('receipts.index');
+
     // Daily Interest Log
     Route::get('/daily-interest-log', [AdminDashboardController::class, 'dailyInterestLog'])->name('interest.daily');
 

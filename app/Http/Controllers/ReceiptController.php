@@ -12,7 +12,12 @@ class ReceiptController extends Controller
     public function show(Transaction $transaction, Request $request)
     {
         $user = $request->user();
-        if (!$user || $transaction->user_id !== $user->id) {
+        
+        // Check authorization: user can only view their own receipt, admins can view any
+        $isOwner = $user && $transaction->user_id === $user->id;
+        $isAdmin = $user && $user->role === 'admin';
+        
+        if (!$isOwner && !$isAdmin) {
             \Log::channel('investment')->warning('Unauthorized receipt access attempt', [
                 'transaction_id' => $transaction->id,
                 'acting_user_id' => $user?->id,

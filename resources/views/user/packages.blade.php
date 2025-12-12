@@ -7,6 +7,25 @@
     <title>Investment Packages - ENI Platform</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
+        /* Prevent horizontal scrolling and swiping on mobile */
+        html {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        body {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+            touch-action: pan-y pinch-zoom;
+        }
+
+        * {
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
         <!-- Customer Testimonials -->
         <div class="mb-16 relative">
             <!-- Testimonials background enhancement -->
@@ -691,6 +710,39 @@
                 0 2px 4px -1px rgba(0, 0, 0, 0.06),
                 inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
+
+        /* Long press scale effect for packages */
+        .package-card.long-pressed {
+            transform: scale(1.15) !important;
+            z-index: 100;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 205, 0, 0.4) !important;
+            transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+        }
+
+        /* Pulse animation for long pressed card */
+        @keyframes long-press-pulse {
+            0% {
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 205, 0, 0.4);
+            }
+            50% {
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 205, 0, 0.6);
+            }
+            100% {
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 205, 0, 0.4);
+            }
+        }
+
+        .package-card.long-pressed {
+            animation: long-press-pulse 0.6s ease-in-out infinite;
+        }
+
+        /* Badge scale effect when card is long pressed */
+        .package-card.long-pressed .premium-badge {
+            width: clamp(60px, 20vw, 160px) !important;
+            transform: scale(1.25);
+            transition: all 0.2s ease-out;
+        }
     </style>
 </head>
 <body class="text-white min-h-screen relative overflow-x-hidden">
@@ -733,8 +785,8 @@
 
         <!-- Hero Section -->
         <div class="text-center mb-16">
-            <h2 class="text-5xl font-bold text-eni-yellow mb-6 text-glow">Investment Packages</h2>
-            <p class="text-white/80 text-xl max-w-3xl mx-auto leading-relaxed">Choose the perfect investment strategy for your financial goals. Start earning daily interest with our secure and proven packages.</p>
+            <h2 class="text-4xl sm:text-5xl font-bold text-eni-yellow mb-6 text-glow">Investment Packages</h2>
+            <p class="text-white/80 text-sm sm:text-base md:text-xl max-w-3xl mx-auto leading-relaxed">Choose the perfect investment strategy for your financial goals. Start earning daily interest with our secure and proven packages.</p>
         </div>
 
         <!-- Investment Packages Grid (visible below intro) -->
@@ -747,48 +799,6 @@
 
                 @foreach($investmentPackages as $index => $package)
                 <div class="package-card {{ $index === 0 ? 'energy-saver-card' : '' }} card-spotlight group relative transition-all duration-500 overflow-visible">
-
-                    @php
-                        // Visual hierarchy based on package tier with media backgrounds
-                        $cardClasses = match($index) {
-                            0 => 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border-slate-600/50',
-                            1 => 'bg-gradient-to-br from-eni-dark/90 to-slate-800/90 border-eni-yellow/30',
-                            2 => 'bg-gradient-to-br from-eni-dark/95 to-black/90 border-eni-yellow/80',
-                            default => 'bg-gradient-to-br from-eni-dark/90 to-slate-800/90 border-eni-yellow/30'
-                        };
-
-                        $shadowClasses = match($index) {
-                            1 => 'shadow-xl hover:shadow-eni-yellow/30',
-                            2 => 'shadow-2xl hover:shadow-eni-yellow/40',
-                            default => 'shadow-lg hover:shadow-eni-yellow/20'
-                        };
-
-                        // Media backgrounds for packages
-                        $mediaBackground = match($index) {
-                            0 => 'Energy.mp4',
-                            1 => 'Growth.mp4',
-                            2 => 'Capital.mp4',
-                            default => 'crypto.jpg'
-                        };
-
-                        $isVideo = in_array($mediaBackground, ['Energy.mp4', 'Growth.mp4', 'Capital.mp4']);
-                        $isGif = false;
-
-                        $gifCardClass = match($index) {
-                            0 => 'energy-gif-card',
-                            1 => 'growth-gif-card',
-                            2 => 'capital-gif-card',
-                            default => 'energy-gif-card'
-                        };
-
-                        $slotsClass = '';
-                        if ($package->available_slots === null) {
-                            $slotsClass = 'unlimited-slots';
-                        } elseif ($package->available_slots <= 10 && $package->available_slots > 0) {
-                            $slotsClass = 'low-slots';
-                        }
-                    @endphp
-
                     <!-- Premium Badge for Energy Saver (Top Right) -->
                     @if($index === 0)
                     <style>
@@ -836,6 +846,47 @@
                         <img src="{{ asset('3 Months monthly.png') }}" alt="3 Months Premium" class="premium-badge shadow-lg hover:shadow-xl transition-all duration-300" />
                     </div>
                     @endif
+
+                    @php
+                        // Visual hierarchy based on package tier with media backgrounds
+                        $cardClasses = match($index) {
+                            0 => 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border-slate-600/50',
+                            1 => 'bg-gradient-to-br from-eni-dark/90 to-slate-800/90 border-eni-yellow/30',
+                            2 => 'bg-gradient-to-br from-eni-dark/95 to-black/90 border-eni-yellow/80',
+                            default => 'bg-gradient-to-br from-eni-dark/90 to-slate-800/90 border-eni-yellow/30'
+                        };
+
+                        $shadowClasses = match($index) {
+                            1 => 'shadow-xl hover:shadow-eni-yellow/30',
+                            2 => 'shadow-2xl hover:shadow-eni-yellow/40',
+                            default => 'shadow-lg hover:shadow-eni-yellow/20'
+                        };
+
+                        // Media backgrounds for packages
+                        $mediaBackground = match($index) {
+                            0 => 'Energy.mp4',
+                            1 => 'Growth.mp4',
+                            2 => 'Capital.mp4',
+                            default => 'crypto.jpg'
+                        };
+
+                        $isVideo = in_array($mediaBackground, ['Energy.mp4', 'Growth.mp4', 'Capital.mp4']);
+                        $isGif = false;
+
+                        $gifCardClass = match($index) {
+                            0 => 'energy-gif-card',
+                            1 => 'growth-gif-card',
+                            2 => 'capital-gif-card',
+                            default => 'energy-gif-card'
+                        };
+
+                        $slotsClass = '';
+                        if ($package->available_slots === null) {
+                            $slotsClass = 'unlimited-slots';
+                        } elseif ($package->available_slots <= 10 && $package->available_slots > 0) {
+                            $slotsClass = 'low-slots';
+                        }
+                    @endphp
 
                     <!-- Available Slots Badge Overlay -->
                     <div class="slots-badge {{ $slotsClass }}">
@@ -3268,5 +3319,69 @@
 
     <!-- Footer Modals -->
     @include('components.footer-modals')
+
+    <script>
+        // Long press effect for package cards
+        const packageCards = document.querySelectorAll('.package-card');
+
+        packageCards.forEach(card => {
+            let longPressTimer = null;
+            let isLongPressed = false;
+
+            // Mouse long press (for desktop)
+            card.addEventListener('mousedown', () => {
+                isLongPressed = false;
+                longPressTimer = setTimeout(() => {
+                    isLongPressed = true;
+                    card.classList.add('long-pressed');
+                }, 500); // 500ms long press
+            });
+
+            card.addEventListener('mouseup', () => {
+                clearTimeout(longPressTimer);
+                if (isLongPressed) {
+                    setTimeout(() => {
+                        card.classList.remove('long-pressed');
+                        isLongPressed = false;
+                    }, 600); // Remove after pulse animation completes
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                clearTimeout(longPressTimer);
+                card.classList.remove('long-pressed');
+                isLongPressed = false;
+            });
+
+            // Touch long press (for mobile)
+            card.addEventListener('touchstart', () => {
+                isLongPressed = false;
+                longPressTimer = setTimeout(() => {
+                    isLongPressed = true;
+                    card.classList.add('long-pressed');
+                    // Haptic feedback on mobile
+                    if (navigator.vibrate) {
+                        navigator.vibrate(50);
+                    }
+                }, 500); // 500ms long press
+            });
+
+            card.addEventListener('touchend', () => {
+                clearTimeout(longPressTimer);
+                if (isLongPressed) {
+                    setTimeout(() => {
+                        card.classList.remove('long-pressed');
+                        isLongPressed = false;
+                    }, 600); // Remove after pulse animation completes
+                }
+            });
+
+            card.addEventListener('touchcancel', () => {
+                clearTimeout(longPressTimer);
+                card.classList.remove('long-pressed');
+                isLongPressed = false;
+            });
+        });
+    </script>
 </body>
 </html>
