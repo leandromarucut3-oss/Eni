@@ -75,11 +75,11 @@
                 <!-- Amount -->
                 <div class="mb-6">
                     <label class="block text-white/80 font-semibold mb-3">Withdrawal Amount ($)</label>
-                    <input type="number" name="amount" step="0.01" min="10" max="{{ $availableBalance ?? 0 }}"
+                    <input type="number" name="amount" step="0.01" min="20" max="{{ $availableBalance ?? 0 }}"
                            class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-4 text-white text-lg focus:outline-none focus:border-eni-yellow"
                            placeholder="Enter amount to withdraw" value="{{ old('amount') }}" required>
                     <p class="text-white/60 text-sm mt-2">
-                        Minimum: $10.00 | Maximum: ${{ number_format($availableBalance ?? 0, 2) }}
+                        Minimum: $20.00 | Maximum: ${{ number_format($availableBalance ?? 0, 2) }}
                     </p>
                 </div>
 
