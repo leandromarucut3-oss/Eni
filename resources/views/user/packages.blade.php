@@ -749,7 +749,7 @@
     <!-- Main Content Wrapper (ENI theme) -->
     <div class="main-gradient-bg relative min-h-screen">
         <!-- ENI header with subtle glass effect -->
-        <header class="relative z-10 bg-black/20 backdrop-blur-sm border-b border-white/10 px-6 py-4 flex items-center justify-between depth-shadow glass-morphism">
+        <header class="relative z-10 backdrop-blur-sm border-b border-white/10 px-6 py-4 flex items-center justify-between depth-shadow glass-morphism bg-cover bg-center" style="background-image: linear-gradient(rgba(11, 34, 65, 0.85), rgba(11, 34, 65, 0.85)), url('{{ asset('ENi.jpg') }}');">
             <div class="flex items-center gap-4">
                 <img src="{{ asset('images/eni-logo.svg') }}" alt="ENI Logo" class="h-8 w-auto" />
                 <div>

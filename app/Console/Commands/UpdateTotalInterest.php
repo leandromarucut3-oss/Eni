@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\DailyInterestLog;
 use App\Models\Investment;
 use App\Models\Transaction;
+use App\Models\UserNotification;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -108,6 +109,19 @@ class UpdateTotalInterest extends Command
 
                     // Update user's account balance
                     $investment->user->increment('account_balance', $dailyInterest);
+
+                    // Create notification for daily interest
+                    UserNotification::create([
+                        'user_id' => $investment->user_id,
+                        'title' => 'Daily Interest Earned',
+                        'message' => 'You earned $' . number_format($dailyInterest, 2) . ' daily interest from your ' . ($investment->investmentPackage->name ?? 'investment') . ' package.',
+                        'category' => 'transaction',
+                        'type' => 'success',
+                        'priority' => 'medium',
+                        'action_url' => route('user.investments'),
+                        'is_read' => false,
+                        'is_active' => true,
+                    ]);
                 }
 
                 $this->line("Investment #{$investment->id} - User: {$investment->user->name} - Interest: $" . number_format($dailyInterest, 2));

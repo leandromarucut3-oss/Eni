@@ -52,6 +52,11 @@ Route::get('/approved-withdrawals', [AdminDashboardController::class, 'approvedW
     Route::patch('/franchise/{application}/approve', [AdminDashboardController::class, 'approveFranchise'])->name('franchise.approve');
     Route::patch('/franchise/{application}/reject', [AdminDashboardController::class, 'rejectFranchise'])->name('franchise.reject');
 
+    // ENI Card Applications
+    Route::get('/card-applications', [AdminDashboardController::class, 'cardApplications'])->name('card.applications');
+    Route::patch('/card/{application}/approve', [AdminDashboardController::class, 'approveCard'])->name('card.approve');
+    Route::patch('/card/{application}/reject', [AdminDashboardController::class, 'rejectCard'])->name('card.reject');
+
     // Activation Fund Management (placeholder)
     Route::get('/activation-fund', [AdminDashboardController::class, 'activationFund'])->name('activation-fund.index');
     Route::post('/activation-fund/send', [AdminDashboardController::class, 'sendActivationFund'])->name('activation-fund.send');

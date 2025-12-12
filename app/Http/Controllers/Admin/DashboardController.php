@@ -9,6 +9,7 @@ use App\Models\InvestmentPackage;
 use App\Models\Transaction;
 use App\Models\FranchiseApplication;
 use App\Models\DailyInterestLog;
+use App\Models\UserNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -316,6 +317,19 @@ class AdminDashboardController extends Controller
 
                 // Log admin action
                 $this->logAdminAction('approve_deposit', $transaction);
+
+                // Create notification for user
+                UserNotification::create([
+                    'user_id' => $transaction->user_id,
+                    'title' => 'Deposit Approved',
+                    'message' => 'Your deposit of $' . number_format((float)$transaction->amount, 2) . ' has been approved and credited to your account.',
+                    'category' => 'transaction',
+                    'type' => 'success',
+                    'priority' => 'high',
+                    'action_url' => route('dashboard.transactions'),
+                    'is_read' => false,
+                    'is_active' => true,
+                ]);
             });
 
             return back()->with('success', 'Deposit approved successfully.');
@@ -373,6 +387,19 @@ class AdminDashboardController extends Controller
             }
 
             $this->logAdminAction('deny_deposit', $transaction, $request->reason);
+
+            // Create notification for user
+            UserNotification::create([
+                'user_id' => $transaction->user_id,
+                'title' => 'Deposit Denied',
+                'message' => 'Your deposit of $' . number_format((float)$transaction->amount, 2) . ' was denied.' . ($request->reason ? ' Reason: ' . $request->reason : ''),
+                'category' => 'transaction',
+                'type' => 'warning',
+                'priority' => 'high',
+                'action_url' => route('dashboard.deposit'),
+                'is_read' => false,
+                'is_active' => true,
+            ]);
         });
 
         return back()->with('success', 'Deposit denied and related investments deactivated.');
@@ -470,6 +497,19 @@ class AdminDashboardController extends Controller
             $transaction->user->decrement('account_balance', $transaction->amount);
 
             $this->logAdminAction('approve_withdrawal', $transaction);
+
+            // Create notification for user
+            UserNotification::create([
+                'user_id' => $transaction->user_id,
+                'title' => 'Withdrawal Approved',
+                'message' => 'Your withdrawal request of $' . number_format((float)$transaction->amount, 2) . ' has been approved and processed.',
+                'category' => 'transaction',
+                'type' => 'success',
+                'priority' => 'high',
+                'action_url' => route('dashboard.transactions'),
+                'is_read' => false,
+                'is_active' => true,
+            ]);
         });
 
         return back()->with('success', 'Withdrawal approved successfully.');
@@ -492,6 +532,19 @@ class AdminDashboardController extends Controller
         ]);
 
         $this->logAdminAction('deny_withdrawal', $transaction, $request->reason);
+
+        // Create notification for user
+        UserNotification::create([
+            'user_id' => $transaction->user_id,
+            'title' => 'Withdrawal Denied',
+            'message' => 'Your withdrawal request of $' . number_format((float)$transaction->amount, 2) . ' was denied.' . ($request->reason ? ' Reason: ' . $request->reason : ''),
+            'category' => 'transaction',
+            'type' => 'warning',
+            'priority' => 'high',
+            'action_url' => route('dashboard.withdraw'),
+            'is_read' => false,
+            'is_active' => true,
+        ]);
 
         return back()->with('success', 'Withdrawal denied.');
     }

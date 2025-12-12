@@ -141,6 +141,11 @@ class User extends Authenticatable
         return $this->hasMany(FranchiseApplication::class);
     }
 
+    public function cardApplications(): HasMany
+    {
+        return $this->hasMany(CardApplication::class);
+    }
+
     public function dailyInterestLogs(): HasMany
     {
         return $this->hasMany(DailyInterestLog::class);

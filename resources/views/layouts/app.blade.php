@@ -32,7 +32,7 @@
 
             <!-- Page Heading -->
             @isset($header)
-                <header class="bg-eni-dark border-b border-eni-yellow/20 shadow">
+                <header class="border-b border-eni-yellow/20 shadow bg-cover bg-center" style="background-image: linear-gradient(rgba(11, 34, 65, 0.85), rgba(11, 34, 65, 0.85)), url('{{ asset('ENi.jpg') }}');">
                     <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                         <h2 class="font-semibold text-xl text-eni-yellow leading-tight">
                             {{ $header }}
@@ -43,7 +43,11 @@
 
             <!-- Page Content -->
             <main>
-                @yield('content')
+                @isset($slot)
+                    {{ $slot }}
+                @else
+                    @yield('content')
+                @endisset
             </main>
 
             <!-- Global Footer -->

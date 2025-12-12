@@ -2,24 +2,12 @@
 <footer class="relative bg-[#0B1B3D] border-t border-eni-yellow/20 mt-0">
     <div class="container mx-auto px-6">
 
-        <!-- TOP MENU BAR - Single Row Navigation -->
-        <div class="py-8 border-b border-white/10">
-            <nav class="flex flex-wrap justify-center md:justify-start gap-8 text-sm">
-                <a href="#about" class="text-white hover:text-eni-yellow transition-colors duration-300 font-medium">About ENI</a>
-                <a href="#investors" class="text-white hover:text-eni-yellow transition-colors duration-300 font-medium">Investors</a>
-                <a href="#sustainability" class="text-white hover:text-eni-yellow transition-colors duration-300 font-medium">Sustainability</a>
-                <a href="#careers" class="text-white hover:text-eni-yellow transition-colors duration-300 font-medium">Careers</a>
-                <a href="#contact" class="text-white hover:text-eni-yellow transition-colors duration-300 font-medium">Contact</a>
-            </nav>
-        </div>
-
-        <!-- MAIN CONTENT AREA - Columns + Metrics -->
+        <!-- MAIN CONTENT AREA - Columns Centered -->
         <div class="py-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="flex justify-center">
 
-                <!-- LEFT SIDE: Main Link Columns (4 columns) -->
-                <div class="lg:col-span-8">
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Main Link Columns (4 columns) - Centered -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-16">
 
                         <!-- COMPANY Column -->
                         <div>
@@ -81,112 +69,65 @@
                             </ul>
                         </div>
 
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CERTIFICATIONS, SOCIAL & HEADQUARTERS - Stacked Vertically -->
+        <div class="border-t border-white/10 py-10">
+            <div class="flex flex-col gap-8 max-w-md mx-auto">
+
+                <!-- Certifications -->
+                <div class="text-center">
+                    <h4 class="text-eni-yellow font-semibold text-sm mb-4 flex items-center justify-center">
+                        <i class="fas fa-certificate mr-2"></i>
+                        Certifications & Standards
+                    </h4>
+                    <div class="flex gap-3 justify-center items-center">
+                        <div class="bg-white rounded-lg px-3 py-2 flex items-center justify-center">
+                            <img src="{{ asset('ISO-14001-Certificate.png') }}" alt="ISO 14001" class="h-10 sm:h-12 object-contain">
+                        </div>
+                        <div class="bg-white rounded-lg px-3 py-2 flex items-center justify-center">
+                            <img src="{{ asset('icon_sa8000.png') }}" alt="ISO 45001" class="h-10 sm:h-12 object-contain">
+                        </div>
+                        <div class="bg-white rounded-lg px-3 py-2 flex items-center justify-center">
+                            <img src="{{ asset('SA.png') }}" alt="SA8000" class="h-10 sm:h-12 object-contain">
+                        </div>
                     </div>
                 </div>
 
-                <!-- RIGHT SIDE: Company Metrics + Contact Block -->
-                <div class="lg:col-span-4">
-
-                    <!-- COMPANY METRICS -->
-                    <div class="bg-white/5 border border-white/10 rounded-xl p-6 mb-8">
-                        <h3 class="text-eni-yellow font-bold text-sm uppercase tracking-wide mb-6 text-center">Company At A Glance</h3>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div class="text-center">
-                                <div class="text-eni-yellow text-2xl mb-1">
-                                    <i class="fas fa-users"></i>
-                                </div>
-                                <div class="text-white font-bold text-xl mb-1">50K+</div>
-                                <div class="text-white/60 text-xs">Active Investors</div>
-                            </div>
-                            <div class="text-center">
-                                <div class="text-eni-yellow text-2xl mb-1">
-                                    <i class="fas fa-dollar-sign"></i>
-                                </div>
-                                <div class="text-white font-bold text-xl mb-1">$2.5B+</div>
-                                <div class="text-white/60 text-xs">Assets Under Management</div>
-                            </div>
-                            <div class="text-center">
-                                <div class="text-eni-yellow text-2xl mb-1">
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <div class="text-white font-bold text-xl mb-1">98%</div>
-                                <div class="text-white/60 text-xs">Customer Satisfaction</div>
-                            </div>
-                            <div class="text-center">
-                                <div class="text-eni-yellow text-2xl mb-1">
-                                    <i class="fas fa-clock"></i>
-                                </div>
-                                <div class="text-white font-bold text-xl mb-1">15+</div>
-                                <div class="text-white/60 text-xs">Years Experience</div>
-                            </div>
-                        </div>
+                <!-- Social Media -->
+                <div class="text-center">
+                    <h4 class="text-eni-yellow font-semibold text-sm mb-4 flex items-center justify-center">
+                        <i class="fas fa-share-nodes mr-2"></i>
+                        Connect With Us
+                    </h4>
+                    <div class="flex gap-4 justify-center items-center">
+                        <a href="https://www.facebook.com/profile.php?id=61570085590486" target="_blank" class="hover:opacity-80 hover:scale-110 transition-all cursor-pointer">
+                            <img src="{{ asset('FB.png') }}" alt="Facebook" class="w-10 h-10 object-contain">
+                        </a>
+                        <a href="https://www.instagram.com/eni/" target="_blank" class="hover:opacity-80 hover:scale-110 transition-all cursor-pointer">
+                            <img src="{{ asset('IG.png') }}" alt="Instagram" class="w-10 h-10 object-contain">
+                        </a>
+                        <a href="https://x.com/eni" target="_blank" class="hover:opacity-80 hover:scale-110 transition-all cursor-pointer">
+                            <img src="{{ asset('x.png') }}" alt="X" class="w-10 h-10 object-contain">
+                        </a>
+                        <a href="https://www.youtube.com/@enivideochannel" target="_blank" class="hover:opacity-80 hover:scale-110 transition-all cursor-pointer">
+                            <img src="{{ asset('YT.png') }}" alt="YouTube" class="w-10 h-10 object-contain">
+                        </a>
                     </div>
+                </div>
 
-                    <!-- CONTACT & CERTIFICATIONS -->
-                    <div class="space-y-6">
-
-                        <!-- Certifications -->
-                        <div>
-                            <h4 class="text-eni-yellow font-semibold text-sm mb-3 flex items-center justify-center">
-                                <i class="fas fa-certificate mr-2"></i>
-                                Certifications & Standards
-                            </h4>
-                            <div class="flex gap-3 justify-center">
-                                <div class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-center flex-1">
-                                    <i class="fas fa-shield-alt text-eni-yellow text-lg mb-1"></i>
-                                    <div class="text-white/80 text-xs font-semibold">ISO 14001</div>
-                                    <div class="text-white/50 text-[10px]">Environmental</div>
-                                </div>
-                                <div class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-center flex-1">
-                                    <i class="fas fa-hard-hat text-eni-yellow text-lg mb-1"></i>
-                                    <div class="text-white/80 text-xs font-semibold">ISO 45001</div>
-                                    <div class="text-white/50 text-[10px]">Safety</div>
-                                </div>
-                                <div class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-center flex-1">
-                                    <i class="fas fa-users-cog text-eni-yellow text-lg mb-1"></i>
-                                    <div class="text-white/80 text-xs font-semibold">SA8000</div>
-                                    <div class="text-white/50 text-[10px]">Social</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Social Media -->
-                        <div>
-                            <h4 class="text-eni-yellow font-semibold text-sm mb-3 flex items-center justify-center">
-                                <i class="fas fa-share-nodes mr-2"></i>
-                                Connect With Us
-                            </h4>
-                            <div class="flex gap-3 justify-center">
-                                <a href="#" class="bg-white/5 border border-white/10 rounded-lg w-10 h-10 flex items-center justify-center text-white hover:text-eni-yellow hover:border-eni-yellow/30 transition-all">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                                <a href="#" class="bg-white/5 border border-white/10 rounded-lg w-10 h-10 flex items-center justify-center text-white hover:text-eni-yellow hover:border-eni-yellow/30 transition-all">
-                                    <i class="fab fa-twitter"></i>
-                                </a>
-                                <a href="#" class="bg-white/5 border border-white/10 rounded-lg w-10 h-10 flex items-center justify-center text-white hover:text-eni-yellow hover:border-eni-yellow/30 transition-all">
-                                    <i class="fab fa-youtube"></i>
-                                </a>
-                                <a href="#" class="bg-white/5 border border-white/10 rounded-lg w-10 h-10 flex items-center justify-center text-white hover:text-eni-yellow hover:border-eni-yellow/30 transition-all">
-                                    <i class="fab fa-instagram"></i>
-                                </a>
-                                <a href="#" class="bg-white/5 border border-white/10 rounded-lg w-10 h-10 flex items-center justify-center text-white hover:text-eni-yellow hover:border-eni-yellow/30 transition-all">
-                                    <i class="fab fa-facebook-f"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Headquarters -->
-                        <div>
-                            <h4 class="text-eni-yellow font-semibold text-sm mb-3 flex items-center justify-center">
-                                <i class="fas fa-map-marker-alt mr-2"></i>
-                                ENI S.p.A. Headquarters
-                            </h4>
-                            <div class="text-white/70 text-xs leading-relaxed text-center">
-                                Piazzale Enrico Mattei, 1<br>
-                                00144 Rome, Italy
-                            </div>
-                        </div>
-
+                <!-- Headquarters -->
+                <div class="text-center">
+                    <h4 class="text-eni-yellow font-semibold text-sm mb-4 flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt mr-2"></i>
+                        ENI S.p.A. Headquarters
+                    </h4>
+                    <div class="text-white/70 text-sm leading-relaxed">
+                        Piazzale Enrico Mattei, 1<br>
+                        00144 Rome, Italy
                     </div>
                 </div>
 
@@ -202,16 +143,16 @@
                 </div>
                 <!-- Right: Trust Badges -->
                 <div class="flex items-center gap-6 text-xs text-white/50">
-                    <span class="flex items-center gap-1">
-                        <i class="fas fa-lock text-eni-yellow"></i>
+                    <span class="flex items-center gap-2">
+                        <img src="{{ asset('SSL.png') }}" alt="SSL Secured" class="w-5 h-5 object-contain">
                         SSL Secured
                     </span>
-                    <span class="flex items-center gap-1">
-                        <i class="fas fa-shield-alt text-eni-yellow"></i>
+                    <span class="flex items-center gap-2">
+                        <img src="{{ asset('iso-45001-occupational-health-safety-management-systems-9afe0e0c.png') }}" alt="ISO Certified" class="w-5 h-5 object-contain">
                         ISO Certified
                     </span>
-                    <span class="flex items-center gap-1">
-                        <i class="fas fa-leaf text-eni-yellow"></i>
+                    <span class="flex items-center gap-2">
+                        <img src="{{ asset('carbon.png') }}" alt="Carbon Neutral" class="w-5 h-5 object-contain">
                         Carbon Neutral 2050
                     </span>
                 </div>

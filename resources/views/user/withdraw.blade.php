@@ -14,7 +14,7 @@
 </head>
 <body class="bg-eni-charcoal text-white min-h-screen">
     <!-- Header -->
-    <header class="bg-eni-dark px-6 py-4 flex items-center justify-between shadow-md">
+    <header class="px-6 py-4 flex items-center justify-between shadow-md bg-cover bg-center" style="background-image: linear-gradient(rgba(11, 34, 65, 0.85), rgba(11, 34, 65, 0.85)), url('{{ asset('ENi.jpg') }}');">
         <div class="flex items-center gap-4">
             <img src="{{ asset('images/eni-logo.svg') }}" alt="ENI Logo" class="h-8 w-auto" />
             <div>

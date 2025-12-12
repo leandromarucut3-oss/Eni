@@ -229,7 +229,7 @@
 </head>
 <body class="bg-eni-charcoal min-h-screen text-white flex flex-col pb-20 sm:pb-8">
   <!-- Header -->
-  <header class="bg-eni-dark px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between shadow-md relative z-40">
+  <header class="px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between shadow-md relative z-40 bg-cover bg-center" style="background-image: linear-gradient(rgba(11, 34, 65, 0.85), rgba(11, 34, 65, 0.85)), url('{{ asset('ENi.jpg') }}');">
     <div class="flex items-center gap-3">
       <img src="{{ asset('images/eni-logo.svg') }}" alt="ENI Logo" class="h-7 sm:h-8 w-auto" />
       <div>
@@ -396,21 +396,45 @@
 
   <!-- Christmas Investment Banner -->
   <section class="px-4 sm:px-6 mt-6">
-    <div class="relative bg-gradient-to-b from-eni-dark to-eni-charcoal rounded-2xl overflow-hidden h-[280px] sm:h-[350px] md:h-[400px]">
-      <div class="absolute inset-0 w-full h-full">
-        <img src="{{ asset('christmas.png') }}" alt="Holiday Investment Campaign" 
-             class="w-full h-full object-cover object-top opacity-95" />
-        <div class="absolute inset-0 bg-gradient-to-t from-eni-dark/60 via-eni-dark/20 to-transparent"></div>
+    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/30 text-white relative" style="background-image: url('{{ asset('christmas.png') }}'); min-height: 180px;">
+      <div class="absolute inset-0 bg-black/60"></div>
+      <div class="p-4 sm:p-5 relative z-10">
+        <div class="flex items-start gap-3 mb-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-eni-yellow/30 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
+            <i class="fas fa-gift text-xl sm:text-2xl text-eni-yellow drop-shadow-lg"></i>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-lg sm:text-xl font-bold text-eni-yellow leading-tight drop-shadow-lg">Holiday Investment Promo</h3>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-white leading-snug mb-3 pl-1 drop-shadow-md">Celebrate the season with exclusive investment packages. Don't miss our special holiday offers and bonuses!</p>
+        <a href="{{ route('dashboard.packages') }}" class="inline-flex items-center gap-2 bg-blue-900 text-white px-5 sm:px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-blue-800 hover:shadow-lg active:scale-95 transition-all shadow-lg">
+          <i class="fas fa-arrow-right text-xs"></i>
+          Check Promo
+        </a>
       </div>
-      <div class="relative z-10 h-full flex items-end justify-start p-4 sm:p-6">
-        <a href="{{ route('dashboard.packages') }}" 
-           class="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 
-                  bg-blue-900 text-eni-yellow font-bold text-sm sm:text-base rounded-xl 
-                  hover:bg-black transition-all duration-300 shadow-2xl hover:shadow-eni-yellow/50 
-                  hover:scale-105 hover:text-yellow-300">
-          <i class="fas fa-gift"></i>
-          <span>Check Promo</span>
-          <i class="fas fa-arrow-right"></i>
+    </div>
+  </section>
+
+  <!-- ENI Card -->
+  <section class="px-4 sm:px-6 mt-6">
+    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/30 text-white relative" style="background-image: url('{{ asset('PHILIPPINES (1).png') }}'); min-height: 200px;">
+      <div class="absolute inset-0 bg-black/60"></div>
+      <!-- New Badge - Top Right Corner -->
+      <span class="absolute top-3 right-3 z-20 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide animate-pulse shadow-lg">New</span>
+      <div class="p-4 sm:p-5 relative z-10">
+        <div class="flex items-start gap-3 mb-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-eni-yellow/30 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
+            <i class="fas fa-credit-card text-xl sm:text-2xl text-eni-yellow drop-shadow-lg"></i>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-lg sm:text-xl font-bold text-eni-yellow leading-tight drop-shadow-lg">ENI Card</h3>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-white leading-snug mb-4 pl-1 drop-shadow-md">Get your ENI Card and unlock exclusive benefits, cashback rewards, and special privileges for all ENI members.</p>
+        <a href="{{ route('user.eni-card') }}" class="inline-flex items-center justify-center gap-2 bg-blue-900 text-white px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-blue-800 hover:shadow-lg active:scale-95 transition-all touch-manipulation shadow-lg">
+          <i class="fas fa-arrow-right text-xs"></i>
+          Learn More
         </a>
       </div>
     </div>
@@ -418,18 +442,19 @@
 
   <!-- Franchise Opportunity - Compact Design -->
   <section class="px-4 sm:px-6 mt-6">
-    <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-gray-800 to-eni-dark border border-eni-yellow/20 text-white">
-      <div class="p-4 sm:p-5">
+    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/20 text-white relative" style="background-image: url('{{ asset('FRANCHISE.png') }}'); min-height: 180px;">
+      <div class="absolute inset-0 bg-black/60"></div>
+      <div class="p-4 sm:p-5 relative z-10">
         <div class="flex items-start gap-3 mb-3">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-eni-yellow/20 rounded-full flex items-center justify-center flex-shrink-0">
-            <i class="fas fa-gas-pump text-xl sm:text-2xl text-eni-yellow"></i>
+          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-eni-yellow/30 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
+            <i class="fas fa-gas-pump text-xl sm:text-2xl text-eni-yellow drop-shadow-lg"></i>
           </div>
           <div class="flex-1">
-            <h3 class="text-lg sm:text-xl font-bold text-eni-yellow leading-tight">ENI Fuel Station Franchise</h3>
+            <h3 class="text-lg sm:text-xl font-bold text-eni-yellow leading-tight drop-shadow-lg">ENI Fuel Station Franchise</h3>
           </div>
         </div>
-        <p class="text-xs sm:text-sm text-white/80 leading-snug mb-3 pl-1">Open your own ENI fuel station. Join our network of service stations with proven business model and ongoing support.</p>
-        <button onclick="window.location.href='{{ route('dashboard.franchise') }}'" class="inline-flex items-center gap-2 bg-eni-yellow text-eni-dark px-5 sm:px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-yellow-400 hover:shadow-lg active:scale-95 transition-all">
+        <p class="text-xs sm:text-sm text-white leading-snug mb-3 pl-1 drop-shadow-md">Open your own ENI fuel station. Join our network of service stations with proven business model and ongoing support.</p>
+        <button onclick="window.location.href='{{ route('dashboard.franchise') }}'" class="inline-flex items-center gap-2 bg-eni-yellow text-eni-dark px-5 sm:px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-yellow-400 hover:shadow-lg active:scale-95 transition-all shadow-lg">
           <i class="fas fa-arrow-right text-xs"></i>
           Learn More
         </button>
@@ -542,26 +567,6 @@
         </div>
         @endif
 
-        <!-- Raffle Notification -->
-        <div class="bg-gradient-to-r from-eni-yellow/10 to-eni-yellow/5 border border-eni-yellow/30 rounded-lg p-4 cursor-pointer hover:bg-eni-yellow/10 transition-all duration-200" onclick="document.getElementById('attendance-modal')?.classList.remove('hidden')">
-          <div class="flex items-start gap-3">
-            <div class="w-8 h-8 bg-eni-yellow/20 border border-eni-yellow/40 rounded-full flex items-center justify-center">
-              <i class="fas fa-trophy text-eni-yellow text-xs"></i>
-            </div>
-            <div class="flex-1">
-              <div class="flex items-center justify-between">
-                <p class="font-semibold text-sm text-white">🏆 iPhone Air Raffle Active!</p>
-                <div class="w-2 h-2 bg-eni-yellow rounded-full animate-pulse flex-shrink-0"></div>
-              </div>
-              <p class="text-white/70 text-xs mt-1">Login daily to earn raffle tickets and win the iPhone Air this month!</p>
-              <div class="flex items-center gap-2 mt-2">
-                <div class="w-1 h-1 bg-eni-yellow rounded-full animate-pulse"></div>
-                <span class="text-eni-yellow text-xs font-medium">{{ $currentMonthTickets ?? 0 }} tickets earned</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
         @forelse($recent_notifications as $notification)
         @php
           $notificationData = is_string($notification->data) ? json_decode($notification->data, true) : $notification->data;
@@ -611,11 +616,15 @@
         @endforelse
       </div>
 
-      <div class="mt-4 pt-4 border-t border-white/10">
-        <a href="{{ route('user.notifications') }}" class="text-eni-yellow text-sm hover:underline flex items-center justify-between">
-          <span>View All Notifications</span>
+      <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+        <a href="{{ route('user.notifications') }}" class="text-eni-yellow text-sm hover:underline flex items-center gap-1">
+          <span>View All</span>
           <i class="fas fa-arrow-right text-xs"></i>
         </a>
+        <button onclick="markAllNotificationsAsRead()" class="text-white/60 hover:text-white text-xs flex items-center gap-1 transition-colors">
+          <i class="fas fa-check-double"></i>
+          <span>Mark All as Read</span>
+        </button>
       </div>
     </div>
   </div>
@@ -643,6 +652,31 @@
         });
       } catch (error) {
         console.error('Error marking notification as read:', error);
+      }
+    }
+
+    // Mark all notifications as read
+    async function markAllNotificationsAsRead() {
+      try {
+        const response = await fetch('{{ route("user.notifications.mark-all-read") }}', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+          }
+        });
+
+        if (response.ok) {
+          // Remove all unread indicators
+          document.querySelectorAll('.unread-dot').forEach(dot => dot.remove());
+          // Update the unread count badge
+          const badge = document.querySelector('#notificationsPanel .bg-eni-yellow');
+          if (badge) badge.textContent = '0 unread';
+          // Reload to reflect changes
+          window.location.reload();
+        }
+      } catch (error) {
+        console.error('Error marking all notifications as read:', error);
       }
     }
 
@@ -787,5 +821,68 @@
       'currentMonthDays' => $currentMonthDays ?? now()->daysInMonth,
       'attendanceDates' => $attendanceDates ?? []
   ])
+
+  <!-- Daily Promo Popup -->
+  <div id="dailyPromoModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[9999] hidden items-center justify-center p-4">
+    <div class="relative max-w-md w-full animate-bounce-in">
+      <!-- Close Button -->
+      <button onclick="closeDailyPromo()" class="absolute -top-3 -right-3 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors z-10">
+        <i class="fas fa-times text-gray-700 text-lg"></i>
+      </button>
+      <!-- Promo Image -->
+      <img src="{{ asset('Card123.png') }}" alt="Special Promo" class="w-full h-auto rounded-2xl shadow-2xl cursor-pointer" onclick="closeDailyPromo()">
+    </div>
+  </div>
+
+  <style>
+    @keyframes bounce-in {
+      0% { transform: scale(0.5); opacity: 0; }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-bounce-in {
+      animation: bounce-in 0.5s ease-out;
+    }
+  </style>
+
+  <script>
+    // Daily Promo Popup - Shows once per day
+    function showDailyPromo() {
+      const today = new Date().toDateString();
+      const lastShown = localStorage.getItem('dailyPromoLastShown');
+      
+      if (lastShown !== today) {
+        const modal = document.getElementById('dailyPromoModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        localStorage.setItem('dailyPromoLastShown', today);
+      }
+    }
+
+    function closeDailyPromo() {
+      const modal = document.getElementById('dailyPromoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Show promo after a short delay when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(showDailyPromo, 1000); // Show after 1 second
+    });
+
+    // Close on clicking outside the image
+    document.getElementById('dailyPromoModal')?.addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeDailyPromo();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeDailyPromo();
+      }
+    });
+  </script>
 </body>
 </html>

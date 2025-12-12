@@ -2,183 +2,357 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>PIN Login - ENI Platform</title>
-    <meta name="theme-color" content="#FFCD00">
+    <meta name="theme-color" content="#0B2241">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'eni-yellow': '#FFCD00',
-                        'eni-dark': '#121212',
-                        'eni-gray': '#1E1E1E',
-                        'eni-light-gray': '#2A2A2A',
-                        'eni-text-primary': '#E0E0E0',
-                        'eni-text-secondary': '#A0A0A0'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
-    </script>
+        
+        body {
+            background: linear-gradient(180deg, #0B2241 0%, #061428 50%, #030B15 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 205, 0, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 205, 0, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(59, 130, 246, 0.03) 0%, transparent 30%);
+            pointer-events: none;
+        }
+        
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        /* PIN Dot Animation */
+        .pin-dot-container {
+            position: relative;
+        }
+        
+        .pin-dot-ring {
+            position: absolute;
+            inset: -4px;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .pin-dot-container.active .pin-dot-ring {
+            border-color: #FFCD00;
+            animation: pulse-ring 1s ease-out infinite;
+        }
+        
+        .pin-dot-container.filled .pin-dot-ring {
+            border-color: #FFCD00;
+            animation: none;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+        
+        /* Dial Button Effects */
+        .dial-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .dial-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 205, 0, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.4s ease, height 0.4s ease;
+        }
+        
+        .dial-btn:active::before {
+            width: 200%;
+            height: 200%;
+        }
+        
+        .dial-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Success Animation */
+        @keyframes success-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            50% { box-shadow: 0 0 0 20px rgba(34, 197, 94, 0); }
+        }
+        
+        .success-animation {
+            animation: success-pulse 0.6s ease-out;
+        }
+        
+        /* Error Shake */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+            20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        /* Glow Effects */
+        .glow-yellow {
+            box-shadow: 0 0 40px rgba(255, 205, 0, 0.15);
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(11, 34, 65, 0.3);
+            border-top-color: #0B2241;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Slide Up Animation */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; opacity: 0; }
+        .delay-200 { animation-delay: 0.2s; opacity: 0; }
+        .delay-300 { animation-delay: 0.3s; opacity: 0; }
+        .delay-400 { animation-delay: 0.4s; opacity: 0; }
 
+        /* Hide scrollbar */
+        body::-webkit-scrollbar { display: none; }
+        body { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
 </head>
-<body class="bg-eni-dark text-eni-text-primary font-sans min-h-screen flex items-center justify-center">
-    <div class="w-full max-w-sm p-8 bg-eni-gray rounded-2xl shadow-xl border border-eni-light-gray">
-        <div class="text-center mb-8">
-            <div class="flex justify-center mb-4">
-                <img src="{{ asset('images/eni-logo.svg') }}" alt="ENI Logo" class="h-14 w-auto">
-            </div>
-            <h2 class="text-2xl font-semibold text-white mb-1">PIN Login</h2>
-            <p class="text-eni-text-secondary">Welcome back to the ENI Platform</p>
-        </div>
-
-        <div class="bg-eni-light-gray border border-eni-light-gray rounded-xl p-4 mb-8">
-            <div class="flex items-center">
-                <div class="w-12 h-12 bg-eni-yellow rounded-full flex items-center justify-center mr-3 flex-shrink-0">
-                    <i class="fas fa-user text-eni-dark text-lg"></i>
-                </div>
-                <div>
-                    <p class="text-white font-medium truncate">{{ $user->name }}</p>
-                    <p class="text-eni-text-secondary text-sm truncate">{{ $user->email }}</p>
+<body class="text-white">
+    <div class="bg-pattern"></div>
+    
+    <div class="min-h-screen flex flex-col items-center justify-center px-6 py-8 relative z-10">
+        <!-- Logo & Header -->
+        <div class="text-center mb-8 animate-slide-up">
+            <div class="flex justify-center mb-6">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-eni-yellow/20 blur-3xl rounded-full scale-150"></div>
+                    <img src="{{ asset('images/eni-logo.svg') }}" alt="ENI" class="h-20 w-auto relative z-10">
                 </div>
             </div>
+            <h1 class="text-3xl font-bold text-white mb-2">Welcome Back</h1>
+            <p class="text-white/50 text-sm">Enter your PIN to access your account</p>
         </div>
-
-        <form method="POST" action="{{ route('pin.login') }}" id="pin-form">
+        
+        <!-- User Card -->
+        <div class="w-full max-w-sm mb-8 animate-slide-up delay-100">
+            <div class="glass-card rounded-2xl p-5 glow-yellow">
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-gradient-to-br from-eni-yellow to-yellow-600 rounded-2xl flex items-center justify-center shadow-lg shadow-eni-yellow/30">
+                            @if($user->profile_picture)
+                                <img src="{{ asset('storage/' . $user->profile_picture) }}" alt="{{ $user->name }}" class="w-full h-full rounded-2xl object-cover">
+                            @else
+                                <span class="text-2xl font-bold text-eni-dark">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
+                            @endif
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-lg border-2 border-[#0B2241] flex items-center justify-center">
+                            <i class="fas fa-check text-[10px] text-white"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="text-white font-bold text-xl truncate">{{ $user->name }}</h3>
+                        <p class="text-white/40 text-sm truncate">{{ $user->email }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <form method="POST" action="{{ route('pin.login') }}" id="pin-form" class="w-full max-w-sm">
             @csrf
             <input type="hidden" name="user_id" value="{{ $user->id }}">
-
-            <div class="mb-6">
-                <label class="block text-eni-text-secondary text-sm font-medium mb-4 text-center">
-                    Enter your 4-digit PIN
-                </label>
-
-                <div class="flex justify-center gap-3 mb-8">
-                    <div class="w-12 h-16 flex items-center justify-center bg-eni-light-gray rounded-xl transition-all duration-200">
-                        <span class="pin-dot text-4xl text-eni-yellow opacity-0 transform scale-0 transition-all duration-200" id="dot-1">•</span>
+            <input type="hidden" name="pin" id="pin-input" value="">
+            
+            <!-- PIN Display -->
+            <div class="mb-10 animate-slide-up delay-200">
+                <p class="text-center text-white/60 text-sm mb-6">Enter your 4-digit PIN</p>
+                <div class="flex justify-center gap-4" id="pin-dots">
+                    @for($i = 1; $i <= 4; $i++)
+                    <div class="pin-dot-container w-16 h-16 rounded-2xl bg-white/5 border-2 border-white/10 flex items-center justify-center transition-all duration-300" data-index="{{ $i }}">
+                        <div class="pin-dot-ring rounded-2xl"></div>
+                        <div class="pin-dot w-4 h-4 rounded-full bg-eni-yellow opacity-0 transform scale-0 transition-all duration-200"></div>
                     </div>
-                    <div class="w-12 h-16 flex items-center justify-center bg-eni-light-gray rounded-xl transition-all duration-200">
-                        <span class="pin-dot text-4xl text-eni-yellow opacity-0 transform scale-0 transition-all duration-200" id="dot-2">•</span>
-                    </div>
-                    <div class="w-12 h-16 flex items-center justify-center bg-eni-light-gray rounded-xl transition-all duration-200">
-                        <span class="pin-dot text-4xl text-eni-yellow opacity-0 transform scale-0 transition-all duration-200" id="dot-3">•</span>
-                    </div>
-                    <div class="w-12 h-16 flex items-center justify-center bg-eni-light-gray rounded-xl transition-all duration-200">
-                        <span class="pin-dot text-4xl text-eni-yellow opacity-0 transform scale-0 transition-all duration-200" id="dot-4">•</span>
-                    </div>
+                    @endfor
                 </div>
-
-                <input type="hidden" name="pin" id="pin-input" value="">
-
-                <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-6">
-                    <button type="button" class="dial-btn w-16 h-16 bg-eni-light-gray hover:bg-eni-yellow hover:text-eni-dark rounded-full text-white text-xl font-medium transition-colors" data-number="1">1</button>
-                    <button type="button" class="dial-btn w-16 h-16 bg-eni-light-gray hover:bg-eni-yellow hover:text-eni-dark rounded-full text-white text-xl font-medium transition-colors" data-number="2">2</button>
-                    <button type="button" class="dial-btn w-16 h-16 bg-eni-light-gray hover:bg-eni-yellow hover:text-eni-dark rounded-full text-white text-xl font-medium transition-colors" data-number="3">3</button>
-
-                    <button type="button" class="dial-btn w-16 h-16 bg-eni-light-gray hover:bg-eni-yellow hover:text-eni-dark rounded-full text-white text-xl font-medium transition-colors" data-number="4">4</button>
-                    <button type="button" class="dial-btn w-16 h-16 bg-eni-light-gray hover:bg-eni-yellow hover:text-eni-dark rounded-full text-white text-xl font-medium transition-colors" data-number="5">5</button>
-                    <button type="button" class="dial-btn w-16 h-16 bg-eni-light-gray hover:bg-eni-yellow hover:text-eni-dark rounded-full text-white text-xl font-medium transition-colors" data-number="6">6</button>
-
-                    <button type="button" class="dial-btn w-16 h-16 bg-eni-light-gray hover:bg-eni-yellow hover:text-eni-dark rounded-full text-white text-xl font-medium transition-colors" data-number="7">7</button>
-                    <button type="button" class="dial-btn w-16 h-16 bg-eni-light-gray hover:bg-eni-yellow hover:text-eni-dark rounded-full text-white text-xl font-medium transition-colors" data-number="8">8</button>
-                    <button type="button" class="dial-btn w-16 h-16 bg-eni-light-gray hover:bg-eni-yellow hover:text-eni-dark rounded-full text-white text-xl font-medium transition-colors" data-number="9">9</button>
-
-                    <div></div> <button type="button" class="dial-btn w-16 h-16 bg-eni-light-gray hover:bg-eni-yellow hover:text-eni-dark rounded-full text-white text-xl font-medium transition-colors" data-number="0">0</button>
-                    <button type="button" class="w-16 h-16 bg-eni-light-gray hover:bg-red-500 rounded-full text-eni-text-secondary hover:text-white transition-colors" id="clear-btn" title="Clear">
-                        <i class="fas fa-backspace text-lg"></i>
-                    </button>
-                </div>
-
+                
                 @error('pin')
-                    <div class="text-red-400 text-sm text-center">
-                        {{ $message }}
+                <div class="mt-6 text-center">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/20">
+                        <i class="fas fa-exclamation-circle text-red-400"></i>
+                        <p class="text-red-400 text-sm">{{ $message }}</p>
                     </div>
+                </div>
                 @enderror
             </div>
-
-            <div class="space-y-3">
-                <button type="submit"
-                        id="login-btn"
-                        class="w-full bg-eni-yellow text-eni-dark font-semibold py-3 rounded-xl hover:bg-yellow-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-                    <i class="fas fa-sign-in-alt mr-2"></i>
-                    Login with PIN
+            
+            <!-- Number Pad -->
+            <div class="animate-slide-up delay-300">
+                <div class="grid grid-cols-3 gap-4 max-w-[300px] mx-auto mb-8">
+                    @foreach([1, 2, 3, 4, 5, 6, 7, 8, 9] as $num)
+                    <button type="button" class="dial-btn aspect-square rounded-2xl bg-white/5 hover:bg-eni-yellow/20 border border-white/10 hover:border-eni-yellow/50 text-white text-2xl font-semibold transition-all duration-200 flex items-center justify-center" data-number="{{ $num }}">
+                        {{ $num }}
+                    </button>
+                    @endforeach
+                    
+                    <!-- Empty Space -->
+                    <div class="aspect-square"></div>
+                    
+                    <!-- Zero -->
+                    <button type="button" class="dial-btn aspect-square rounded-2xl bg-white/5 hover:bg-eni-yellow/20 border border-white/10 hover:border-eni-yellow/50 text-white text-2xl font-semibold transition-all duration-200 flex items-center justify-center" data-number="0">
+                        0
+                    </button>
+                    
+                    <!-- Backspace -->
+                    <button type="button" id="clear-btn" class="aspect-square rounded-2xl bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-white/60 hover:text-red-400 transition-all duration-200 flex items-center justify-center">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="animate-slide-up delay-400">
+                <button type="submit" id="login-btn" disabled
+                        class="w-full py-4 rounded-2xl bg-gradient-to-r from-eni-yellow to-yellow-500 text-eni-dark font-bold text-lg shadow-lg shadow-eni-yellow/25 hover:shadow-eni-yellow/40 transition-all duration-300 disabled:opacity-40 disabled:shadow-none disabled:cursor-not-allowed flex items-center justify-center gap-3">
+                    <span id="btn-text">
+                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        Login with PIN
+                    </span>
+                    <div id="btn-spinner" class="spinner hidden"></div>
                 </button>
-
-                <div class="flex gap-2">
-                    <button type="button"
-                            onclick="window.location.href='{{ route('login') }}'"
-                            class="flex-1 bg-transparent border border-eni-light-gray text-eni-text-secondary py-2 rounded-xl hover:bg-eni-light-gray transition-colors text-sm">
+                
+                <!-- Alternative Options -->
+                <div class="flex gap-3 mt-4">
+                    <button type="button" onclick="window.location.href='{{ route('login') }}'"
+                            class="flex-1 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white/70 hover:text-white text-sm font-medium transition-all duration-200">
+                        <i class="fas fa-key mr-2"></i>
                         Use Password
                     </button>
-
-                    <button type="button"
-                            onclick="window.location.href='{{ route('pin.clear') }}'"
-                            class="flex-1 bg-transparent border border-eni-light-gray text-eni-text-secondary py-2 rounded-xl hover:bg-eni-light-gray transition-colors text-sm">
-                        Different User
+                    <button type="button" onclick="window.location.href='{{ route('pin.clear') }}'"
+                            class="flex-1 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white/70 hover:text-white text-sm font-medium transition-all duration-200">
+                        <i class="fas fa-user-circle mr-2"></i>
+                        Switch User
                     </button>
                 </div>
             </div>
         </form>
-
-        <div class="mt-8 text-center">
-            <p class="text-eni-text-secondary text-xs">
-                <i class="fas fa-lock mr-1"></i>
-                Your PIN is encrypted and secure.
-            </p>
+        
+        <!-- Security Badge -->
+        <div class="mt-10 text-center animate-slide-up delay-400">
+            <div class="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/5 border border-white/10">
+                <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <i class="fas fa-shield-alt text-green-400 text-sm"></i>
+                </div>
+                <div class="text-left">
+                    <p class="text-white/70 text-xs font-medium">Bank-Grade Security</p>
+                    <p class="text-white/40 text-[10px]">256-bit AES encryption</p>
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const pinInput = document.getElementById('pin-input');
-            const dots = document.querySelectorAll('.pin-dot');
+            const pinDotContainers = document.querySelectorAll('.pin-dot-container');
             const dialBtns = document.querySelectorAll('.dial-btn');
             const clearBtn = document.getElementById('clear-btn');
             const loginBtn = document.getElementById('login-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnSpinner = document.getElementById('btn-spinner');
             const form = document.getElementById('pin-form');
+            const pinDotsContainer = document.getElementById('pin-dots');
 
             let currentPin = '';
+            let isSubmitting = false;
 
+            // Dial button click
             dialBtns.forEach(btn => {
                 btn.addEventListener('click', function() {
+                    if (isSubmitting || currentPin.length >= 4) return;
+                    
                     const number = this.getAttribute('data-number');
-                    if (currentPin.length < 4) {
-                        currentPin += number;
-                        updateDisplay();
+                    currentPin += number;
+                    updateDisplay();
+                    
+                    // Haptic feedback (if supported)
+                    if (navigator.vibrate) {
+                        navigator.vibrate(10);
+                    }
 
-                        this.classList.add('scale-110');
-                        setTimeout(() => this.classList.remove('scale-110'), 150);
-
-                        if (currentPin.length === 4) {
-                            pinInput.value = currentPin;
-                            setTimeout(() => form.submit(), 300);
-                        }
+                    // Auto-submit when 4 digits entered
+                    if (currentPin.length === 4) {
+                        pinInput.value = currentPin;
+                        submitForm();
                     }
                 });
             });
 
+            // Clear button
             clearBtn.addEventListener('click', function() {
-                if (currentPin.length > 0) {
-                    currentPin = currentPin.slice(0, -1);
-                    updateDisplay();
+                if (isSubmitting || currentPin.length === 0) return;
+                
+                currentPin = currentPin.slice(0, -1);
+                updateDisplay();
+                
+                if (navigator.vibrate) {
+                    navigator.vibrate(5);
                 }
             });
 
+            // Keyboard support
             document.addEventListener('keydown', function(e) {
+                if (isSubmitting) return;
+                
                 if (e.key >= '0' && e.key <= '9' && currentPin.length < 4) {
                     currentPin += e.key;
                     updateDisplay();
 
                     if (currentPin.length === 4) {
                         pinInput.value = currentPin;
-                        setTimeout(() => form.submit(), 300);
+                        submitForm();
                     }
                 } else if (e.key === 'Backspace') {
                     e.preventDefault();
@@ -190,13 +364,32 @@
             });
 
             function updateDisplay() {
-                dots.forEach((dot, index) => {
+                pinDotContainers.forEach((container, index) => {
+                    const dot = container.querySelector('.pin-dot');
+                    
+                    // Remove all states first
+                    container.classList.remove('active', 'filled');
+                    
                     if (index < currentPin.length) {
+                        // Filled state
+                        container.classList.add('filled');
                         dot.style.opacity = '1';
                         dot.style.transform = 'scale(1)';
-                    } else {
+                        container.style.borderColor = 'rgba(255, 205, 0, 0.5)';
+                        container.style.background = 'rgba(255, 205, 0, 0.1)';
+                    } else if (index === currentPin.length) {
+                        // Active (next to fill)
+                        container.classList.add('active');
                         dot.style.opacity = '0';
                         dot.style.transform = 'scale(0)';
+                        container.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                        container.style.background = 'rgba(255, 255, 255, 0.05)';
+                    } else {
+                        // Empty state
+                        dot.style.opacity = '0';
+                        dot.style.transform = 'scale(0)';
+                        container.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                        container.style.background = 'rgba(255, 255, 255, 0.05)';
                     }
                 });
 
@@ -204,19 +397,44 @@
                 pinInput.value = currentPin;
             }
 
-            form.addEventListener('submit', function(e) {
-                if (currentPin.length !== 4) {
-                    e.preventDefault();
-                }
-            });
+            function submitForm() {
+                if (isSubmitting) return;
+                
+                isSubmitting = true;
+                
+                // Show loading state
+                btnText.classList.add('hidden');
+                btnSpinner.classList.remove('hidden');
+                loginBtn.disabled = true;
+                
+                // Disable all buttons
+                dialBtns.forEach(btn => btn.disabled = true);
+                clearBtn.disabled = true;
+                
+                // Add success animation to dots
+                pinDotContainers.forEach(container => {
+                    container.classList.add('success-animation');
+                    container.style.borderColor = 'rgba(34, 197, 94, 0.5)';
+                    container.style.background = 'rgba(34, 197, 94, 0.1)';
+                });
+                
+                // Submit after brief delay for visual feedback
+                setTimeout(() => {
+                    form.submit();
+                }, 400);
+            }
 
+            // Show error animation if there's an error
+            @error('pin')
+            pinDotsContainer.classList.add('shake');
+            setTimeout(() => {
+                pinDotsContainer.classList.remove('shake');
+            }, 500);
+            @enderror
+
+            // Initialize display
             updateDisplay();
         });
-
-        function switchUser() {
-            document.cookie = 'pin_device=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-            window.location.href = '{{ route("login") }}';
-        }
     </script>
 </body>
 </html>
