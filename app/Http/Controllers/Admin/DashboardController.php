@@ -335,7 +335,7 @@ class AdminDashboardController extends Controller
     public function denyDeposit(Request $request, Transaction $transaction)
     {
         $request->validate([
-            'reason' => 'required|string|max:500'
+            'reason' => 'nullable|string|max:500'
         ]);
 
         // Start a transaction to ensure consistency
@@ -344,7 +344,7 @@ class AdminDashboardController extends Controller
                 'status' => 'denied',
                 'processed_at' => now(),
                 'processed_by' => Auth::id(),
-                'admin_notes' => $request->reason
+                'admin_notes' => $request->reason ?? 'Denied by admin'
             ]);
 
             // Find and deactivate any related investments that were created from this deposit

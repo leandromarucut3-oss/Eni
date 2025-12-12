@@ -329,14 +329,14 @@ class AdminDashboardController extends Controller
     public function denyDeposit(Request $request, Transaction $transaction)
     {
         $request->validate([
-            'reason' => 'required|string|max:500'
+            'reason' => 'nullable|string|max:500'
         ]);
 
         $transaction->update([
             'status' => 'denied',
             'processed_at' => now(),
             'processed_by' => Auth::id(),
-            'admin_notes' => $request->reason
+            'admin_notes' => $request->reason ?? 'Denied by admin'
         ]);
 
         $this->logAdminAction('deny_deposit', $transaction, $request->reason);
