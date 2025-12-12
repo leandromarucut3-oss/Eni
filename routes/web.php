@@ -312,6 +312,10 @@ Route::middleware(['auth', 'check.suspended'])->group(function () {
         // Investment Receipt
         Route::get('/investment/receipt/{transaction}', [UserDashboardController::class, 'investmentReceipt'])->name('investment.receipt');
 
+        // ENI Card
+        Route::get('/eni-card', [UserDashboardController::class, 'eniCard'])->name('eni-card');
+        Route::post('/eni-card/apply', [UserDashboardController::class, 'applyForCard'])->name('eni-card.apply');
+
         // Franchise Applications
         Route::get('/franchise', [UserDashboardController::class, 'franchise'])->name('franchise');
         Route::post('/franchise', [UserDashboardController::class, 'processFranchise'])->name('franchise.process');

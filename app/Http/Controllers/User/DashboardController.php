@@ -7,6 +7,7 @@ use App\Models\FranchiseApplication;
 use App\Models\InvestmentPackage;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Models\UserNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -439,6 +440,25 @@ class DashboardController extends Controller
                     'processed_at' => $isAccountBalancePayment ? now() : null,
                 ]);
 
+                // Create notification for deposit submission
+                $packageName = $request->package_id ? InvestmentPackage::find($request->package_id)->name : null;
+                $notificationTitle = $isAccountBalancePayment ? 'Investment Activated' : 'Deposit Submitted';
+                $notificationMessage = $isAccountBalancePayment 
+                    ? 'Your investment of $' . number_format($request->amount, 2) . ($packageName ? ' in ' . $packageName . ' package' : '') . ' has been activated successfully.'
+                    : 'Your deposit of $' . number_format($request->amount, 2) . ($packageName ? ' for ' . $packageName . ' package' : '') . ' has been submitted and is pending approval.';
+                
+                UserNotification::create([
+                    'user_id' => $user->id,
+                    'title' => $notificationTitle,
+                    'message' => $notificationMessage,
+                    'category' => 'transaction',
+                    'type' => $isAccountBalancePayment ? 'success' : 'info',
+                    'priority' => 'medium',
+                    'action_url' => route('dashboard.transactions'),
+                    'is_read' => false,
+                    'is_active' => true,
+                ]);
+
                 // Dispatch scan job
                 if ($receiptPath) {
                     try {
@@ -638,7 +658,7 @@ class DashboardController extends Controller
         }
 
         // Create pending withdrawal transaction
-        $user->transactions()->create([
+        $transaction = $user->transactions()->create([
             'type' => 'withdrawal',
             'amount' => $request->amount,
             'reference' => 'Withdrawal request',
@@ -646,8 +666,70 @@ class DashboardController extends Controller
             'description' => 'Withdrawal to: ' . $request->bank_details,
         ]);
 
+        // Create notification for withdrawal request
+        UserNotification::create([
+            'user_id' => $user->id,
+            'title' => 'Withdrawal Request Submitted',
+            'message' => 'Your withdrawal request of $' . number_format($request->amount, 2) . ' has been submitted and is pending approval.',
+            'category' => 'transaction',
+            'type' => 'info',
+            'priority' => 'medium',
+            'action_url' => route('dashboard.transactions'),
+            'is_read' => false,
+            'is_active' => true,
+        ]);
+
         return redirect()->route('user.dashboard')
             ->with('success', 'Withdrawal request submitted successfully!');
+    }
+
+    public function eniCard()
+    {
+        $user = Auth::user();
+        $cardApplication = $user->cardApplications()->latest()->first();
+        
+        // Check if user has an active Growth Power investment
+        $hasGrowthPower = $user->investments()
+            ->whereHas('investmentPackage', function($query) {
+                $query->where('name', 'like', '%Growth Power%');
+            })
+            ->where('active', true)
+            ->exists();
+        
+        return view('user.eni-card', compact('user', 'cardApplication', 'hasGrowthPower'));
+    }
+
+    public function applyForCard(Request $request)
+    {
+        $user = Auth::user();
+        
+        // Check if user has an active Growth Power investment
+        $hasGrowthPower = $user->investments()
+            ->whereHas('investmentPackage', function($query) {
+                $query->where('name', 'like', '%Growth Power%');
+            })
+            ->where('active', true)
+            ->exists();
+        
+        if (!$hasGrowthPower) {
+            return back()->with('error', 'You must have an active Growth Power investment to apply for an ENI Card.');
+        }
+        
+        // Check if user already has a pending or approved application
+        $existingApplication = $user->cardApplications()
+            ->whereIn('status', ['pending', 'approved'])
+            ->first();
+        
+        if ($existingApplication) {
+            return back()->with('info', 'You already have an active card application or approved card.');
+        }
+        
+        // Create new card application
+        $user->cardApplications()->create([
+            'status' => 'pending'
+        ]);
+        
+        return back()->with('success', 'Card application submitted successfully! Our team will review your application shortly.');
     }
 
     public function franchise()
@@ -787,6 +869,31 @@ class DashboardController extends Controller
                     'reference' => 'TXN' . time() . rand(1000, 9999)
                 ]);
 
+                // Create notifications for sender and recipient
+                UserNotification::create([
+                    'user_id' => $user->id,
+                    'title' => 'Transfer Sent',
+                    'message' => 'You sent $' . number_format($amount, 2) . ' to ' . $recipient->name . ($request->description ? '. Note: ' . $request->description : ''),
+                    'category' => 'transaction',
+                    'type' => 'info',
+                    'priority' => 'medium',
+                    'action_url' => route('dashboard.transactions'),
+                    'is_read' => false,
+                    'is_active' => true,
+                ]);
+
+                UserNotification::create([
+                    'user_id' => $recipient->id,
+                    'title' => 'Transfer Received',
+                    'message' => 'You received $' . number_format($amount, 2) . ' from ' . $user->name . ($request->description ? '. Note: ' . $request->description : ''),
+                    'category' => 'transaction',
+                    'type' => 'success',
+                    'priority' => 'medium',
+                    'action_url' => route('dashboard.transactions'),
+                    'is_read' => false,
+                    'is_active' => true,
+                ]);
+
                 // If package_id is provided, create investment automatically
                 if ($request->package_id) {
                     $package = InvestmentPackage::findOrFail($request->package_id);
@@ -875,7 +982,8 @@ class DashboardController extends Controller
             'referral' => 'Referral',
             'transaction' => 'Transaction',
             'announcement' => 'Announcement',
-            'maintenance' => 'Maintenance'
+            'maintenance' => 'Maintenance',
+            'raffle' => 'Raffle'
         ];
 
         // Get filter from request, default to 'all'

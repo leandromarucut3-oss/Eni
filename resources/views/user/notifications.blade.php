@@ -28,7 +28,7 @@
 </head>
 <body class="bg-eni-charcoal min-h-screen font-sans">
   <!-- Header -->
-  <header class="bg-eni-dark border-b border-white/10 sticky top-0 z-40">
+  <header class="border-b border-white/10 sticky top-0 z-40 bg-cover bg-center" style="background-image: linear-gradient(rgba(11, 34, 65, 0.85), rgba(11, 34, 65, 0.85)), url('{{ asset('ENi.jpg') }}');">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
         <!-- Logo and Back Button -->
@@ -93,9 +93,9 @@
     </div>
 
     <!-- Notifications List -->
-    <div class="space-y-4">
+    <div class="space-y-3">
       @forelse($notifications as $notification)
-      <div class="bg-eni-dark/50 border border-white/10 rounded-xl p-6 hover:bg-eni-dark/70 transition-all duration-200 cursor-pointer"
+      <div class="bg-eni-dark/50 border border-white/10 rounded-xl p-4 hover:bg-eni-dark/70 transition-all duration-200 cursor-pointer"
              role="button"
              data-action="open-notification"
              data-id="{{ $notification->id }}"
@@ -105,22 +105,22 @@
              data-date="{{ $notification->created_at->format('M j, Y \a\t g:i A') }}"
              data-is-read="{{ $notification->is_read ? 'true' : 'false' }}"
              data-action-url="{{ e($notification->action_url ?? '') }}">
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 bg-white/10 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-            <i class="{{ $notification->icon }} text-eni-yellow"></i>
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 bg-white/10 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+            <i class="{{ $notification->icon }} text-eni-yellow text-sm"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between mb-2">
-              <div class="flex items-center gap-3 flex-wrap">
-                <h3 class="font-semibold text-lg text-white truncate">{{ $notification->title }}</h3>
-                <span class="px-2 py-1 bg-white/10 text-white/70 text-xs rounded-full capitalize flex-shrink-0">{{ $notification->category }}</span>
+            <div class="flex items-start justify-between mb-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-semibold text-base text-white truncate">{{ $notification->title }}</h3>
+                <span class="px-2 py-0.5 bg-white/10 text-white/70 text-xs rounded-full capitalize flex-shrink-0">{{ $notification->category }}</span>
                 @if($notification->priority === 'high')
-                  <span class="px-2 py-1 bg-red-500/20 text-red-300 text-xs rounded-full flex-shrink-0">High Priority</span>
+                  <span class="px-2 py-0.5 bg-red-500/20 text-red-300 text-xs rounded-full flex-shrink-0">High Priority</span>
                 @endif
               </div>
-              <span class="text-white/50 text-sm flex-shrink-0 ml-2">{{ $notification->created_at->diffForHumans() }}</span>
+              <span class="text-white/50 text-xs flex-shrink-0 ml-2">{{ $notification->created_at->diffForHumans() }}</span>
             </div>
-            <p class="text-white/70 mb-3 line-clamp-2">{{ \Illuminate\Support\Str::limit($notification->message, 120) }}</p>
+            <p class="text-white/70 text-sm mb-2 line-clamp-2">{{ \Illuminate\Support\Str::limit($notification->message, 120) }}</p>
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 @if(!$notification->is_read)
@@ -162,53 +162,23 @@
       </div>
       @endforelse
 
-      <!-- iPhone Air Raffle Notification -->
-      <div class="bg-gradient-to-r from-eni-yellow/10 to-eni-yellow/5 border border-eni-yellow/30 rounded-xl p-6 hover:bg-eni-yellow/10 transition-all duration-200 cursor-pointer" onclick="showAttendanceModal()">
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 bg-eni-yellow/20 border border-eni-yellow/40 rounded-full flex items-center justify-center flex-shrink-0">
-            <i class="fas fa-trophy text-eni-yellow"></i>
+      <!-- PIN Setup Notification (if not set) -->
+      @if(!Auth::user()->pin_hash)
+      <div class="bg-eni-dark/50 border border-eni-yellow/30 rounded-xl p-4 hover:bg-eni-dark/70 transition-all duration-200 cursor-pointer" onclick="window.location.href='{{ route('pin.setup.form') }}'">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 bg-eni-yellow/20 border border-eni-yellow/40 rounded-full flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-shield-alt text-eni-yellow text-sm"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between mb-2">
-              <div class="flex items-center gap-3 flex-wrap">
-                <h3 class="font-semibold text-lg text-white truncate">🏆 iPhone Air Raffle Active!</h3>
-                <span class="px-2 py-1 bg-eni-yellow/20 text-eni-yellow text-xs rounded-full flex-shrink-0">Raffle</span>
-                <span class="px-2 py-1 bg-green-500/20 text-green-300 text-xs rounded-full flex-shrink-0">Active</span>
+            <div class="flex items-start justify-between mb-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-semibold text-base text-white truncate">Set Up PIN Login</h3>
+                <span class="px-2 py-0.5 bg-white/10 text-white/70 text-xs rounded-full flex-shrink-0">security</span>
+                <span class="px-2 py-0.5 bg-red-500/20 text-red-300 text-xs rounded-full flex-shrink-0">Action Required</span>
               </div>
-              <span class="text-white/50 text-sm flex-shrink-0 ml-2">Ongoing</span>
+              <span class="text-white/50 text-xs flex-shrink-0 ml-2">Just now</span>
             </div>
-            <p class="text-white/70 mb-3 line-clamp-2">Login daily to earn raffle tickets and win the iPhone Air this month! More consecutive logins = better chances of winning!</p>
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <div class="w-2 h-2 bg-eni-yellow rounded-full animate-pulse"></div>
-                <span class="text-eni-yellow text-sm font-medium">{{ $currentMonthTickets ?? 0 }} tickets earned</span>
-              </div>
-              <div class="flex items-center gap-2 text-eni-yellow/80">
-                <span class="text-sm font-medium">Click to view calendar</span>
-                <i class="fas fa-chevron-right text-xs"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PIN Setup Notification (if not set and no custom notification exists) -->
-  @if(!Auth::user()->pin_hash && !$notifications->where('category', 'security')->where('title', 'like', '%PIN%')->count())
-  <div class="bg-eni-dark/50 border border-eni-yellow/30 rounded-xl p-6 hover:bg-eni-dark/70 transition-all duration-200 cursor-pointer" data-action="goto" data-url="{{ route('pin.setup.form') }}">
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 bg-eni-yellow/20 border border-eni-yellow/40 rounded-full flex items-center justify-center flex-shrink-0">
-            <i class="fas fa-shield-alt text-eni-yellow"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between mb-2">
-              <div class="flex items-center gap-3 flex-wrap">
-                <h3 class="font-semibold text-lg text-white truncate">Set Up PIN Login</h3>
-                <span class="px-2 py-1 bg-white/10 text-white/70 text-xs rounded-full flex-shrink-0">security</span>
-                <span class="px-2 py-1 bg-red-500/20 text-red-300 text-xs rounded-full flex-shrink-0">Action Required</span>
-              </div>
-              <span class="text-white/50 text-sm flex-shrink-0 ml-2">Just now</span>
-            </div>
-            <p class="text-white/70 mb-3 line-clamp-2">Enable 4-digit PIN for quick and secure login on this device. This adds an extra layer of security...</p>
+            <p class="text-white/70 text-sm mb-2 line-clamp-2">Enable 4-digit PIN for quick and secure login on this device. This adds an extra layer of security...</p>
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <div class="w-2 h-2 bg-eni-yellow rounded-full animate-pulse"></div>
@@ -223,141 +193,23 @@
         </div>
       </div>
       @endif
-      @if(Auth::user()->email_verified_at)
-      <div class="bg-eni-dark/50 border border-white/10 rounded-xl p-6 hover:bg-eni-dark/70 transition-all duration-200 cursor-pointer"
-           onclick="openNotificationModal('verified', 'Account Successfully Verified', 'Your email address has been successfully verified. You now have full access to all platform features including investments and withdrawals.', 'account', '{{ Auth::user()->email_verified_at->format('M j, Y \a\t g:i A') }}', true, '')">
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 bg-white/10 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-            <i class="fas fa-check-circle text-eni-yellow"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between mb-2">
-              <div class="flex items-center gap-3 flex-wrap">
-                <h3 class="font-semibold text-lg text-white truncate">Account Successfully Verified</h3>
-                <span class="px-2 py-1 bg-white/10 text-white/70 text-xs rounded-full capitalize flex-shrink-0">account</span>
-              </div>
-              <span class="text-white/50 text-sm flex-shrink-0 ml-2">{{ Auth::user()->email_verified_at->diffForHumans() }}</span>
-            </div>
-            <p class="text-white/70 mb-3 line-clamp-2">Your email address has been successfully verified. You now have full access to all platform features...</p>
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <div class="w-2 h-2 bg-white/30 rounded-full"></div>
-                <span class="text-white/50 text-sm">Read</span>
-              </div>
-              <div class="flex items-center gap-2 text-white/40">
-                <span class="text-sm">Click to view details</span>
-                <i class="fas fa-chevron-right text-xs"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      @endif
-
-      <!-- Investment Packages Update -->
-      <div class="bg-eni-dark/50 border border-white/10 rounded-xl p-6 hover:bg-eni-dark/70 transition-all duration-200 cursor-pointer"
-           onclick="openNotificationModal('packages', 'New Investment Packages Available', 'We\'ve updated our investment packages with improved returns. Check out the Energy, Growth, and Capital packages with competitive daily interest rates and secure investment options.', 'investment', '{{ now()->subDay()->format('M j, Y \a\t g:i A') }}', true, '{{ route('user.packages') }}')">
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 bg-white/10 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-            <i class="fas fa-chart-line text-eni-yellow"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between mb-2">
-              <div class="flex items-center gap-3 flex-wrap">
-                <h3 class="font-semibold text-lg text-white truncate">New Investment Packages Available</h3>
-                <span class="px-2 py-1 bg-white/10 text-white/70 text-xs rounded-full capitalize flex-shrink-0">investment</span>
-              </div>
-              <span class="text-white/50 text-sm flex-shrink-0 ml-2">1 day ago</span>
-            </div>
-            <p class="text-white/70 mb-3 line-clamp-2">We've updated our investment packages with improved returns. Check out the Energy, Growth, and Capital packages...</p>
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <div class="w-2 h-2 bg-white/30 rounded-full"></div>
-                <span class="text-white/50 text-sm">Read</span>
-              </div>
-              <div class="flex items-center gap-2 text-white/40">
-                <span class="text-sm">Click to view details</span>
-                <i class="fas fa-chevron-right text-xs"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- System Maintenance Notice -->
-      <div class="bg-eni-dark/50 border border-white/10 rounded-xl p-6 hover:bg-eni-dark/70 transition-all duration-200 cursor-pointer"
-           onclick="openNotificationModal('maintenance', 'Scheduled Maintenance', 'We will be performing system maintenance on September 10th from 2:00 AM to 4:00 AM UTC. Some features may be temporarily unavailable during this time. We apologize for any inconvenience and appreciate your patience.', 'system', '{{ now()->subDays(2)->format('M j, Y \a\t g:i A') }}', true, '')">
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 bg-white/10 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-            <i class="fas fa-tools text-eni-yellow"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between mb-2">
-              <div class="flex items-center gap-3 flex-wrap">
-                <h3 class="font-semibold text-lg text-white truncate">Scheduled Maintenance</h3>
-                <span class="px-2 py-1 bg-white/10 text-white/70 text-xs rounded-full capitalize flex-shrink-0">system</span>
-              </div>
-              <span class="text-white/50 text-sm flex-shrink-0 ml-2">2 days ago</span>
-            </div>
-            <p class="text-white/70 mb-3 line-clamp-2">We'll be performing system maintenance on September 10th from 2:00 AM to 4:00 AM UTC. Some features may be temporarily...</p>
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <div class="w-2 h-2 bg-white/30 rounded-full"></div>
-                <span class="text-white/50 text-sm">Read</span>
-              </div>
-              <div class="flex items-center gap-2 text-white/40">
-                <span class="text-sm">Click to view details</span>
-                <i class="fas fa-chevron-right text-xs"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Security Alert -->
-      <div class="bg-eni-dark/50 border border-white/10 rounded-xl p-6 hover:bg-eni-dark/70 transition-all duration-200 cursor-pointer"
-           onclick="openNotificationModal('security', 'Security Reminder', 'Always verify that you are accessing Eni Members through the official website. Never share your login credentials with anyone, and enable two-factor authentication for enhanced security. Be cautious of phishing attempts and report any suspicious activity.', 'security', '{{ now()->subDays(3)->format('M j, Y \a\t g:i A') }}', true, '')">
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 bg-white/10 border border-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-            <i class="fas fa-shield-alt text-eni-yellow"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between mb-2">
-              <div class="flex items-center gap-3 flex-wrap">
-                <h3 class="font-semibold text-lg text-white truncate">Security Reminder</h3>
-                <span class="px-2 py-1 bg-white/10 text-white/70 text-xs rounded-full capitalize flex-shrink-0">security</span>
-              </div>
-              <span class="text-white/50 text-sm flex-shrink-0 ml-2">3 days ago</span>
-            </div>
-            <p class="text-white/70 mb-3 line-clamp-2">Always verify that you're accessing Eni Members through the official website. Never share your login credentials...</p>
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <div class="w-2 h-2 bg-white/30 rounded-full"></div>
-                <span class="text-white/50 text-sm">Read</span>
-              </div>
-              <div class="flex items-center gap-2 text-white/40">
-                <span class="text-sm">Click to view details</span>
-                <i class="fas fa-chevron-right text-xs"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- Load More Button -->
+    @if($notifications->hasMorePages())
     <div class="mt-8 text-center">
-      <button class="px-6 py-3 bg-eni-dark border border-white/20 hover:bg-white/10 text-white rounded-lg transition-colors">
+      <a href="{{ $notifications->nextPageUrl() }}" class="px-6 py-3 bg-eni-dark border border-white/20 hover:bg-white/10 text-white rounded-lg transition-colors inline-block">
         <i class="fas fa-chevron-down text-sm mr-2"></i>
         Load More Notifications
-      </button>
+      </a>
     </div>
+    @endif
   </main>
 
   <!-- Notification Detail Modal -->
-  <div id="notificationModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden">
-    <div class="fixed inset-0 flex items-center justify-center p-4">
-      <div id="notificationModalContent" class="bg-eni-dark border border-white/20 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+  <div id="notificationModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden" style="pointer-events: auto;">
+    <div class="fixed inset-0 flex items-center justify-center p-4" style="pointer-events: none;">
+      <div id="notificationModalContent" class="bg-eni-dark border border-white/20 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" style="pointer-events: auto;">
         <!-- Modal Header -->
         <div class="flex items-center justify-between p-6 border-b border-white/10">
           <div class="flex items-center gap-3">
@@ -594,9 +446,11 @@
       const modalContent = document.getElementById('notificationModalContent');
       if (!modal || !modalContent) return;
       modal.addEventListener('click', function(e) {
-        if (e.target === modal) closeNotificationModal();
+        // Only close if clicking directly on the modal background, not on the content
+        if (e.target === modal || e.target.classList.contains('flex')) {
+          closeNotificationModal();
+        }
       });
-      modalContent.addEventListener('click', function(e) { e.stopPropagation(); });
     })();
 
     // Close modal with Escape key

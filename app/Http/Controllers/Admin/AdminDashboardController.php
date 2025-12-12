@@ -329,14 +329,14 @@ class AdminDashboardController extends Controller
     public function denyDeposit(Request $request, Transaction $transaction)
     {
         $request->validate([
-            'reason' => 'required|string|max:500'
+            'reason' => 'nullable|string|max:500'
         ]);
 
         $transaction->update([
             'status' => 'denied',
             'processed_at' => now(),
             'processed_by' => Auth::id(),
-            'admin_notes' => $request->reason
+            'admin_notes' => $request->reason ?? 'Denied by admin'
         ]);
 
         $this->logAdminAction('deny_deposit', $transaction, $request->reason);
@@ -447,14 +447,14 @@ class AdminDashboardController extends Controller
     public function denyWithdrawal(Request $request, Transaction $transaction)
     {
         $request->validate([
-            'reason' => 'required|string|max:500'
+            'reason' => 'nullable|string|max:500'
         ]);
 
         $transaction->update([
             'status' => 'denied',
             'processed_at' => now(),
             'processed_by' => Auth::id(),
-            'admin_notes' => $request->reason
+            'admin_notes' => $request->reason ?? 'Denied by admin'
         ]);
 
         $this->logAdminAction('deny_withdrawal', $transaction, $request->reason);
@@ -602,6 +602,51 @@ class AdminDashboardController extends Controller
             ->paginate(20);
 
         return view('admin.franchise.applications', compact('applications'));
+    }
+
+    /**
+     * ENI Card Applications
+     */
+    public function cardApplications()
+    {
+        $applications = \App\Models\CardApplication::with('user')
+            ->latest()
+            ->paginate(20);
+
+        return view('admin.card.applications', compact('applications'));
+    }
+
+    /**
+     * Approve Card Application
+     */
+    public function approveCard(\App\Models\CardApplication $application)
+    {
+        $application->update([
+            'status' => 'approved',
+            'processed_at' => now(),
+            'processed_by' => Auth::id()
+        ]);
+
+        $this->logAdminAction('approve_card', null, "Approved card application for user ID: {$application->user_id}");
+
+        return back()->with('success', 'Card application approved successfully.');
+    }
+
+    /**
+     * Reject Card Application
+     */
+    public function rejectCard(Request $request, \App\Models\CardApplication $application)
+    {
+        $application->update([
+            'status' => 'rejected',
+            'processed_at' => now(),
+            'processed_by' => Auth::id(),
+            'admin_notes' => $request->reason ?? 'Application rejected by admin'
+        ]);
+
+        $this->logAdminAction('reject_card', null, "Rejected card application for user ID: {$application->user_id}");
+
+        return back()->with('success', 'Card application rejected.');
     }
 
     /**

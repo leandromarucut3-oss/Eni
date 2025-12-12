@@ -146,10 +146,10 @@
                 @csrf
                 @method('PATCH')
                 <div class="mb-6">
-                    <label for="reason" class="block text-white/80 font-medium mb-3">Reason for denial</label>
-                    <textarea name="reason" id="reason" required rows="4"
+                    <label for="reason" class="block text-white/80 font-medium mb-3">Reason for denial (optional)</label>
+                    <textarea name="reason" id="reason" rows="4"
                               class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:ring-2 focus:ring-red-400 focus:border-transparent"
-                              placeholder="Please provide a detailed reason for denying this deposit..."></textarea>
+                              placeholder="Provide a reason (optional) for denying this deposit..."></textarea>
                 </div>
 
                 <div class="bg-white/10 border border-white/20 rounded-lg p-4 mb-6">
