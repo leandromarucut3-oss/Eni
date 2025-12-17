@@ -217,12 +217,21 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                 <div class="flex space-x-2">
-                                                        @if($user->role !== 'admin' && $user->total_active_deposit >= 900)
+                                                        @if($user->role !== 'admin' && $user->totalInvestedAmount() >= 900)
                                                         <form action="{{ route('admin.users.upgrade', $user) }}" method="POST" class="inline">
                                                             @csrf
                                                             @method('PATCH')
                                                             <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">
                                                                 Upgrade to Growth Power
+                                                            </button>
+                                                        </form>
+                                                        @endif
+                                                        @if($user->role !== 'admin' && $user->totalInvestedAmount() >= 7000)
+                                                        <form action="{{ route('admin.users.upgrade-capital-prime', $user) }}" method="POST" class="inline">
+                                                            @csrf
+                                                            @method('PATCH')
+                                                            <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-sm">
+                                                                Upgrade to Capital Prime
                                                             </button>
                                                         </form>
                                                         @endif

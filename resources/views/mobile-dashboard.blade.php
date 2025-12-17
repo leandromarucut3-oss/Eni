@@ -203,22 +203,22 @@
         <!-- Quick Stats -->
         <div class="grid grid-cols-3 gap-3 mb-6 fade-in-up">
             <!-- Active Investments -->
-            <div class="bg-gradient-to-br from-eni-gray to-slate-800 rounded-xl p-4 text-center shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-l-4 border-green-400">
+            <a href="{{ route('user.active-investment') }}" class="bg-gradient-to-br from-eni-gray to-slate-800 rounded-xl p-4 text-center shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-l-4 border-green-400 block">
                 <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
                     <i class="fas fa-chart-line text-green-400"></i>
                 </div>
                 <p class="text-gray-400 text-xs">Active</p>
                 <p class="text-white text-lg font-bold">{{ $active_investments ?? 0 }}</p>
-            </div>
+            </a>
 
             <!-- Total Invested -->
-            <div class="bg-gradient-to-br from-eni-gray to-slate-800 rounded-xl p-4 text-center shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-l-4 border-blue-400">
+            <a href="{{ route('user.active-investment') }}" class="bg-gradient-to-br from-eni-gray to-slate-800 rounded-xl p-4 text-center shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-l-4 border-blue-400 block">
                 <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
                     <i class="fas fa-dollar-sign text-blue-400"></i>
                 </div>
                 <p class="text-gray-400 text-xs">Invested</p>
                 <p class="text-white text-lg font-bold">${{ number_format($total_invested ?? 0, 0) }}</p>
-            </div>
+            </a>
 
             <!-- Referral Bonus -->
             <div class="bg-gradient-to-br from-eni-gray to-slate-800 rounded-xl p-4 text-center shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-l-4 border-orange-400">

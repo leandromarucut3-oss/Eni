@@ -291,6 +291,7 @@ Route::middleware(['auth', 'check.suspended'])->group(function () {
     Route::prefix('user')->name('user.')->group(function () {
         Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
         Route::get('/investments', [UserDashboardController::class, 'investments'])->name('investments');
+        Route::get('/active-investment', [UserDashboardController::class, 'activeInvestment'])->name('active-investment');
         Route::get('/transactions', [UserDashboardController::class, 'transactions'])->name('transactions');
         Route::get('/referrals', [UserDashboardController::class, 'referrals'])->name('referrals');
         Route::get('/notifications', [UserDashboardController::class, 'notifications'])->name('notifications');

@@ -175,6 +175,32 @@ class DashboardController extends Controller
         return view('user.investments', compact('investments', 'investmentPackages'));
     }
 
+    public function activeInvestment()
+    {
+        $user = Auth::user();
+        
+        // Get the active investment
+        $activeInvestment = $user->investments()
+            ->with('investmentPackage')
+            ->active()
+            ->first();
+
+        if (!$activeInvestment) {
+            return redirect()->route('user.dashboard')->with('error', 'No active investment found.');
+        }
+
+        // Calculate remaining days
+        $remainingDays = now()->diffInDays($activeInvestment->ends_at, false);
+        $remainingDays = max(0, $remainingDays); // Ensure non-negative
+
+        // Calculate progress percentage
+        $totalDays = $activeInvestment->investmentPackage->effective_days;
+        $elapsedDays = $totalDays - $remainingDays;
+        $progressPercentage = $totalDays > 0 ? min(100, ($elapsedDays / $totalDays) * 100) : 0;
+
+        return view('user.active-investment', compact('activeInvestment', 'remainingDays', 'progressPercentage'));
+    }
+
     public function transactions()
     {
         $user = Auth::user();

@@ -368,21 +368,21 @@
   <!-- Stats Cards - Uniform Height & Spacing -->
   <section class="grid grid-cols-3 gap-3 sm:gap-4 px-4 sm:px-6 mt-6">
     <!-- Active Investments -->
-    <div class="bg-white/5 backdrop-blur rounded-2xl p-3 sm:p-4 text-center flex flex-col items-center justify-center min-h-[130px] hover:bg-white/10 transition-all hover:scale-105">
+    <a href="{{ route('user.active-investment') }}" class="bg-white/5 backdrop-blur rounded-2xl p-3 sm:p-4 text-center flex flex-col items-center justify-center min-h-[130px] hover:bg-white/10 transition-all hover:scale-105">
       <div class="mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full border-4 border-eni-yellow flex items-center justify-center font-extrabold text-base sm:text-lg mb-2">
         {{ ($active_investments ?? 0) }}
       </div>
       <p class="text-[10px] sm:text-xs text-white/70 leading-tight">Active<br>Investments</p>
-    </div>
+    </a>
 
     <!-- Total Invested -->
-    <div class="bg-eni-yellow rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center min-h-[130px] hover:shadow-lg transition-all hover:scale-105 relative overflow-hidden">
+    <a href="{{ route('user.active-investment') }}" class="bg-eni-yellow rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center min-h-[130px] hover:shadow-lg transition-all hover:scale-105 relative overflow-hidden">
       <img src="{{ asset('ddd.png') }}" alt="Total Invested" class="absolute inset-0 w-full h-full object-cover opacity-30" />
       <div class="text-center w-full relative z-10">
         <p class="text-lg sm:text-xl md:text-2xl font-bold text-blue-900 break-all leading-tight">${{ number_format($total_invested, 2) }}</p>
         <p class="text-[10px] sm:text-xs font-medium text-blue-900 mt-1.5 whitespace-nowrap">Active Deposit</p>
       </div>
-    </div>
+    </a>
 
     <!-- Referral Bonus -->
     <div class="bg-white/5 backdrop-blur rounded-2xl p-3 sm:p-4 text-center flex flex-col items-center justify-center min-h-[130px] hover:bg-white/10 transition-all hover:scale-105">
