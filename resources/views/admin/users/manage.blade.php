@@ -217,7 +217,7 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                 <div class="flex space-x-2">
-                                                        @if($user->role !== 'admin' && $user->total_active_deposit >= 900)
+                                                        @if($user->role !== 'admin' && $user->totalInvestedAmount() >= 900)
                                                         <form action="{{ route('admin.users.upgrade', $user) }}" method="POST" class="inline">
                                                             @csrf
                                                             @method('PATCH')
@@ -226,7 +226,7 @@
                                                             </button>
                                                         </form>
                                                         @endif
-                                                        @if($user->role !== 'admin' && $user->total_active_deposit >= 7000)
+                                                        @if($user->role !== 'admin' && $user->totalInvestedAmount() >= 7000)
                                                         <form action="{{ route('admin.users.upgrade-capital-prime', $user) }}" method="POST" class="inline">
                                                             @csrf
                                                             @method('PATCH')
