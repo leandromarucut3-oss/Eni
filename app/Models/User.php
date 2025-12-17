@@ -334,4 +334,17 @@ class User extends Authenticatable
             ->active()
             ->exists();
     }
+
+    /**
+     * Check if user has an active investment in the 'Capital Prime' package
+     */
+    public function isOnCapitalPrime(): bool
+    {
+        return $this->investments()
+            ->whereHas('investmentPackage', function($q) {
+                $q->where('name', 'Capital Prime');
+            })
+            ->active()
+            ->exists();
+    }
 }
