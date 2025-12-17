@@ -162,56 +162,31 @@
         <div class="mb-6 fade-in-up">
             <h3 class="text-white font-semibold text-lg mb-4">Recent Activity</h3>
             <div class="space-y-3">
-                @forelse($recent_transactions ?? [] as $transaction)
+                @forelse($recent_investments ?? [] as $investment)
                 <div class="bg-eni-gray rounded-xl p-4 flex items-center justify-between">
                     <div class="flex items-center gap-3">
-                        @if($transaction->type === 'deposit')
-                            <div class="w-10 h-10 rounded-full flex items-center justify-center bg-green-500/20">
-                                <i class="fas fa-arrow-down text-green-400"></i>
-                            </div>
-                        @elseif($transaction->type === 'withdrawal')
-                            <div class="w-10 h-10 rounded-full flex items-center justify-center bg-red-500/20">
-                                <i class="fas fa-arrow-up text-red-400"></i>
-                            </div>
-                        @elseif($transaction->type === 'interest')
-                            <div class="w-10 h-10 rounded-full flex items-center justify-center bg-eni-yellow/20">
-                                <i class="fas fa-percentage text-eni-yellow"></i>
-                            </div>
-                        @else
-                            <div class="w-10 h-10 rounded-full flex items-center justify-center bg-blue-500/20">
-                                <i class="fas fa-exchange-alt text-blue-400"></i>
-                            </div>
-                        @endif
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center bg-blue-500/20">
+                            <i class="fas fa-chart-line text-blue-400"></i>
                         </div>
                         <div>
-                            <p class="text-white font-medium capitalize">{{ str_replace('_', ' ', $transaction->type) }}</p>
+                            <p class="text-white font-medium">Investment in {{ $investment->investmentPackage->name }}</p>
                             <div class="flex items-center gap-2">
                                 <span class="text-white font-semibold">
-                                    @if($transaction->type === 'withdrawal')
-                                        -${{ number_format($transaction->amount, 2) }}
-                                    @else
-                                        +${{ number_format($transaction->amount, 2) }}
-                                    @endif
+                                    ${{ number_format($investment->amount, 2) }}
                                 </span>
-                                @if($transaction->status !== 'completed')
-                                    @if($transaction->status === 'pending')
-                                        <span class="px-2 py-1 rounded-full text-xs bg-yellow-500/20 text-yellow-400">
-                                            {{ ucfirst($transaction->status) }}
-                                        </span>
-                                    @elseif($transaction->status === 'processing')
-                                        <span class="px-2 py-1 rounded-full text-xs bg-blue-500/20 text-blue-400">
-                                            {{ ucfirst($transaction->status) }}
-                                        </span>
-                                    @else
-                                        <span class="px-2 py-1 rounded-full text-xs bg-red-500/20 text-red-400">
-                                            {{ ucfirst($transaction->status) }}
-                                        </span>
-                                    @endif
+                                @if($investment->active)
+                                    <span class="px-2 py-1 rounded-full text-xs bg-green-500/20 text-green-400">
+                                        Active
+                                    </span>
+                                @else
+                                    <span class="px-2 py-1 rounded-full text-xs bg-red-500/20 text-red-400">
+                                        Inactive
+                                    </span>
                                 @endif
                             </div>
                         </div>
                     </div>
-                    <span class="text-gray-400 text-sm">{{ $transaction->created_at->diffForHumans() }}</span>
+                    <span class="text-gray-400 text-sm">{{ $investment->created_at->diffForHumans() }}</span>
                 </div>
                 @empty
                 <div class="bg-eni-gray rounded-xl p-6 text-center">

@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -9,6 +8,7 @@ use App\Models\InvestmentPackage;
 use App\Models\Transaction;
 use App\Models\FranchiseApplication;
 use App\Models\DailyInterestLog;
+use App\Models\UserNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -870,6 +870,91 @@ class AdminDashboardController extends Controller
         $this->logAdminAction($action, null, $logMessage);
 
         return back()->with('success', $message);
+    }
+
+
+    /**
+     * Upgrade user to Growth Power package if eligible
+     */
+    public function upgradeUserToGrowthPower(User $user)
+    {
+        // Check if user is eligible (total investment >= 900)
+        $currentTotal = $user->totalInvestedAmount();
+        if ($currentTotal < 900) {
+            return back()->with('error', 'User is not eligible for upgrade. Total investment must be at least 900.');
+        }
+
+        // Check if user is already on Growth Power
+        $growthPowerPackage = InvestmentPackage::where('name', 'Growth Power')->first();
+        if (!$growthPowerPackage) {
+            return back()->with('error', 'Growth Power package not found.');
+        }
+
+        $existingGrowthPowerInvestment = $user->investments()
+            ->where('investment_package_id', $growthPowerPackage->id)
+            ->active()
+            ->first();
+
+        DB::transaction(function () use ($user, $growthPowerPackage, $currentTotal, $existingGrowthPowerInvestment) {
+            // Cancel all existing active investments (except existing Growth Power if any)
+            $user->investments()
+                ->active()
+                ->when($existingGrowthPowerInvestment, function ($query) use ($existingGrowthPowerInvestment) {
+                    return $query->where('id', '!=', $existingGrowthPowerInvestment->id);
+                })
+                ->update(['active' => false]);
+
+            // Reset all previous interest earned
+            $user->investments()->update(['total_interest_earned' => 0]);
+
+            // Delete all daily interest logs for this user
+            DailyInterestLog::whereHas('investment', function($query) use ($user) {
+                $query->where('user_id', $user->id);
+            })->delete();
+
+            if ($existingGrowthPowerInvestment) {
+                // Update existing Growth Power investment
+                $existingGrowthPowerInvestment->update([
+                    'amount' => $currentTotal,
+                    'daily_shares_rate' => $growthPowerPackage->daily_shares_rate,
+                    'remaining_days' => $growthPowerPackage->effective_days,
+                    'total_interest_earned' => 0,
+                    'active' => true,
+                    'started_at' => now(),
+                    'ends_at' => now()->addDays($growthPowerPackage->effective_days),
+                ]);
+            } else {
+                // Create new investment in Growth Power package
+                Investment::create([
+                    'user_id' => $user->id,
+                    'investment_package_id' => $growthPowerPackage->id,
+                    'amount' => $currentTotal,
+                    'daily_shares_rate' => $growthPowerPackage->daily_shares_rate,
+                    'remaining_days' => $growthPowerPackage->effective_days,
+                    'total_interest_earned' => 0,
+                    'active' => true,
+                    'started_at' => now(),
+                    'ends_at' => now()->addDays($growthPowerPackage->effective_days),
+                ]);
+            }
+        });
+
+        $this->logAdminAction('upgrade_user_to_growth_power', null, "Upgraded user {$user->email} to Growth Power package");
+
+        // Notify the user about the upgrade
+        UserNotification::create([
+            'user_id' => $user->id,
+            'title' => 'Package Upgraded!',
+            'message' => 'Congratulations! Your account has been upgraded to the Growth Power package. You now earn 0.7% daily interest on your investment.',
+            'category' => 'account',
+            'type' => 'success',
+            'priority' => 'high',
+            'action_url' => route('dashboard'),
+            'is_read' => false,
+            'is_active' => true,
+        ]);
+
+        return back()->with('success', 'User has been successfully upgraded to Growth Power package. All previous interest has been reset.');
     }
 
     private function logAdminAction($action, $transaction = null, $notes = null)
