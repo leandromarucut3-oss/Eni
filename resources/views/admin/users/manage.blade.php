@@ -226,6 +226,15 @@
                                                             </button>
                                                         </form>
                                                         @endif
+                                                        @if($user->role !== 'admin' && $user->total_active_deposit >= 7000)
+                                                        <form action="{{ route('admin.users.upgrade-capital-prime', $user) }}" method="POST" class="inline">
+                                                            @csrf
+                                                            @method('PATCH')
+                                                            <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-sm">
+                                                                Upgrade to Capital Prime
+                                                            </button>
+                                                        </form>
+                                                        @endif
                                     @if(!$user->email_verified_at)
                                     <form action="{{ route('admin.users.verify', $user) }}" method="POST" class="inline">
                                         @csrf

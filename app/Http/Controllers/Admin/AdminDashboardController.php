@@ -957,6 +957,90 @@ class AdminDashboardController extends Controller
         return back()->with('success', 'User has been successfully upgraded to Growth Power package. All previous interest has been reset.');
     }
 
+    /**
+     * Upgrade user to Capital Prime package if eligible
+     */
+    public function upgradeUserToCapitalPrime(User $user)
+    {
+        // Check if user is eligible (total investment >= 7000)
+        $currentTotal = $user->totalInvestedAmount();
+        if ($currentTotal < 7000) {
+            return back()->with('error', 'User is not eligible for upgrade. Total investment must be at least 7000.');
+        }
+
+        // Check if user is already on Capital Prime
+        $capitalPrimePackage = InvestmentPackage::where('name', 'Capital Prime')->first();
+        if (!$capitalPrimePackage) {
+            return back()->with('error', 'Capital Prime package not found.');
+        }
+
+        $existingCapitalPrimeInvestment = $user->investments()
+            ->where('investment_package_id', $capitalPrimePackage->id)
+            ->active()
+            ->first();
+
+        DB::transaction(function () use ($user, $capitalPrimePackage, $currentTotal, $existingCapitalPrimeInvestment) {
+            // Cancel all existing active investments (except existing Capital Prime if any)
+            $user->investments()
+                ->active()
+                ->when($existingCapitalPrimeInvestment, function ($query) use ($existingCapitalPrimeInvestment) {
+                    return $query->where('id', '!=', $existingCapitalPrimeInvestment->id);
+                })
+                ->update(['active' => false]);
+
+            // Reset all previous interest earned
+            $user->investments()->update(['total_interest_earned' => 0]);
+
+            // Delete all daily interest logs for this user
+            DailyInterestLog::whereHas('investment', function($query) use ($user) {
+                $query->where('user_id', $user->id);
+            })->delete();
+
+            if ($existingCapitalPrimeInvestment) {
+                // Update existing Capital Prime investment
+                $existingCapitalPrimeInvestment->update([
+                    'amount' => $currentTotal,
+                    'daily_shares_rate' => $capitalPrimePackage->daily_shares_rate,
+                    'remaining_days' => $capitalPrimePackage->effective_days,
+                    'total_interest_earned' => 0,
+                    'active' => true,
+                    'started_at' => now(),
+                    'ends_at' => now()->addDays($capitalPrimePackage->effective_days),
+                ]);
+            } else {
+                // Create new investment in Capital Prime package
+                Investment::create([
+                    'user_id' => $user->id,
+                    'investment_package_id' => $capitalPrimePackage->id,
+                    'amount' => $currentTotal,
+                    'daily_shares_rate' => $capitalPrimePackage->daily_shares_rate,
+                    'remaining_days' => $capitalPrimePackage->effective_days,
+                    'total_interest_earned' => 0,
+                    'active' => true,
+                    'started_at' => now(),
+                    'ends_at' => now()->addDays($capitalPrimePackage->effective_days),
+                ]);
+            }
+        });
+
+        $this->logAdminAction('upgrade_user_to_capital_prime', null, "Upgraded user {$user->email} to Capital Prime package");
+
+        // Notify the user about the upgrade
+        UserNotification::create([
+            'user_id' => $user->id,
+            'title' => 'Package Upgraded!',
+            'message' => 'Congratulations! Your account has been upgraded to the Capital Prime package. You now earn 0.9% daily interest on your investment.',
+            'category' => 'account',
+            'type' => 'success',
+            'priority' => 'high',
+            'action_url' => route('dashboard'),
+            'is_read' => false,
+            'is_active' => true,
+        ]);
+
+        return back()->with('success', 'User has been successfully upgraded to Capital Prime package. All previous interest has been reset.');
+    }
+
     private function logAdminAction($action, $transaction = null, $notes = null)
     {
         \Log::info('Admin Action', [
