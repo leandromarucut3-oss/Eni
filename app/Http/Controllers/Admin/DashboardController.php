@@ -569,8 +569,14 @@ class AdminDashboardController extends Controller
     public function manageUsers()
     {
         // Fetch all users without pagination
+
         $users = User::where('role', '!=', 'admin')
-            ->with(['referralReceived.referrer', 'investments'])
+            ->with([
+                'referralReceived.referrer',
+                'investments',
+                'transactions',
+                'investments.investmentPackage',
+            ])
             ->withSum('transactions as total_deposits', 'amount')
             ->withCount(['referrals as referrals_count'])
             ->latest()
@@ -579,15 +585,13 @@ class AdminDashboardController extends Controller
         // Add active deposit data and investment status to each user
         $users = $users->map(function($user) {
             // Calculate total active deposit (active investments with started_at)
-            $activeDeposits = $user->investments()
-                ->where('active', true)
-                ->whereNotNull('started_at')
-                ->sum('amount');
-
-            $user->total_active_deposit = $activeDeposits;
-            $user->has_investments = $user->investments()->exists();
-            $user->is_new_user = $user->investments()->doesntExist() && $user->created_at->diffInDays(now()) <= 7;
-
+            $activeInvestments = $user->investments->filter(function($inv) {
+                return $inv->active && $inv->started_at;
+            });
+            $user->total_active_deposit = $activeInvestments->sum('amount');
+            $user->has_investments = $activeInvestments->count() > 0;
+            $user->is_new_user = $user->investments->count() === 0 && $user->created_at->diffInDays(now()) <= 7;
+            $user->activeInvestments = $activeInvestments;
             return $user;
         });
 

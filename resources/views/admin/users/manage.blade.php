@@ -122,63 +122,6 @@
                     <tbody class="bg-white divide-y divide-gray-200">
                         @foreach($users as $user)
                         <tr class="hover:bg-gray-50 {{ !$user->has_investments ? 'bg-gray-700 bg-opacity-5' : '' }} cursor-pointer" onclick="showUserModal({{ $user->id }})">
-                            @foreach($users as $user)
-                            <!-- User Details Modal -->
-                            <div id="user-modal-{{ $user->id }}" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
-                                <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative" style="color: #111;">
-                                    <button onclick="closeUserModal({{ $user->id }})" class="absolute top-2 right-2 text-gray-700 hover:text-black text-2xl">&times;</button>
-                                    <h2 class="text-xl font-bold mb-2" style="color: #111;">User Details</h2>
-                                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Name:</span> {{ $user->name }}</div>
-                                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Email:</span> {{ $user->email }}</div>
-                                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Account ID:</span> {{ $user->account_id }}</div>
-                                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Role:</span> {{ ucfirst($user->role) }}</div>
-                                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Balance:</span> ${{ number_format($user->account_balance ?? 0, 2) }}</div>
-                                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Active Investment:</span> 
-                                        @if($user->activeInvestments && $user->activeInvestments->count())
-                                            @foreach($user->activeInvestments as $inv)
-                                                <div class="text-sm mb-1" style="color: #111;">{{ $inv->investmentPackage->name }} — ${{ number_format($inv->amount, 2) }} ({{ optional($inv->started_at)->format('M d, Y') }})</div>
-                                            @endforeach
-                                        @else
-                                            <span style="color: #555;">None</span>
-                                        @endif
-                                    </div>
-                                    <div class="flex gap-2 mt-4">
-                                        <form action="{{ route('admin.users.suspend', $user) }}" method="POST">
-                                            @csrf
-                                            @method('PATCH')
-                                            <button type="submit" class="px-3 py-1 rounded text-sm {{ $user->isSuspended() ? 'bg-yellow-600 hover:bg-yellow-700' : 'bg-red-600 hover:bg-red-700' }} text-white">
-                                                {{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}
-                                            </button>
-                                        </form>
-                                        {{-- Only show upgrade to Growth Power if not already on Growth Power --}}
-                                        @if($user->role !== 'admin' && $user->totalInvestedAmount() >= 900 && !$user->isOnGrowthPower())
-                                        <form action="{{ route('admin.users.upgrade', $user) }}" method="POST">
-                                            @csrf
-                                            @method('PATCH')
-                                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">Upgrade to Growth Power</button>
-                                        </form>
-                                        @endif
-                                        {{-- Only show upgrade to Capital Prime if not already on Capital Prime --}}
-                                        @if($user->role !== 'admin' && $user->totalInvestedAmount() >= 7000 && !$user->isOnCapitalPrime())
-                                        <form action="{{ route('admin.users.upgrade-capital-prime', $user) }}" method="POST">
-                                            @csrf
-                                            @method('PATCH')
-                                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">Upgrade to Capital Prime</button>
-                                        </form>
-                                        @endif
-                                    </div>
-                                </div>
-                            </div>
-                            @endforeach
-                            </div>
-                            <script>
-                            function showUserModal(userId) {
-                                document.getElementById('user-modal-' + userId).classList.remove('hidden');
-                            }
-                            function closeUserModal(userId) {
-                                document.getElementById('user-modal-' + userId).classList.add('hidden');
-                            }
-                            </script>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <div class="flex items-center">
                                     <div class="flex-shrink-0 h-10 w-10">
@@ -317,6 +260,68 @@
                     </tbody>
                 </table>
             </div>
+            <!-- User Modals -->
+            @foreach($users as $user)
+            <div id="user-modal-{{ $user->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-50">
+                <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative" style="color: #111;">
+                    <button onclick="closeUserModal({{ $user->id }})" class="absolute top-2 right-2 text-gray-700 hover:text-black text-2xl">&times;</button>
+                    <h2 class="text-xl font-bold mb-2" style="color: #111;">User Details</h2>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Name:</span> {{ $user->name }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Email:</span> {{ $user->email }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Account ID:</span> {{ $user->account_id }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Role:</span> {{ ucfirst($user->role) }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Balance:</span> ${{ number_format($user->account_balance ?? 0, 2) }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Active Investment:</span> 
+                        @if($user->activeInvestments && $user->activeInvestments->count())
+                            @foreach($user->activeInvestments as $inv)
+                                <div class="text-sm mb-1" style="color: #111;">{{ $inv->investmentPackage->name }} — ${{ number_format($inv->amount, 2) }} ({{ optional($inv->started_at)->format('M d, Y') }})</div>
+                            @endforeach
+                        @else
+                            <span style="color: #555;">None</span>
+                        @endif
+                    </div>
+                    <!-- Recent Deposit -->
+                    <div class="mb-2" style="color: #111;">
+                        <span class="font-semibold">Recent Deposit:</span>
+                        @php
+                            $recentDeposit = $user->transactions->where('type', 'deposit')->where('status', 'approved')->sortByDesc('processed_at')->first();
+                        @endphp
+                        @if($recentDeposit)
+                            <div class="text-sm mb-1" style="color: #111;">
+                                Amount: ${{ number_format($recentDeposit->amount, 2) }}<br>
+                                Date: {{ optional($recentDeposit->processed_at)->format('M d, Y H:i') }}<br>
+                                Ref: {{ $recentDeposit->reference ?? 'N/A' }}
+                            </div>
+                        @else
+                            <span style="color: #555;">No approved deposit found</span>
+                        @endif
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <form action="{{ route('admin.users.suspend', $user) }}" method="POST">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" class="px-3 py-1 rounded text-sm {{ $user->isSuspended() ? 'bg-yellow-600 hover:bg-yellow-700' : 'bg-red-600 hover:bg-red-700' }} text-white">
+                                {{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}
+                            </button>
+                        </form>
+                        @if($user->role !== 'admin' && $user->totalInvestedAmount() >= 900 && !$user->isOnGrowthPower())
+                        <form action="{{ route('admin.users.upgrade', $user) }}" method="POST">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">Upgrade to Growth Power</button>
+                        </form>
+                        @endif
+                        @if($user->role !== 'admin' && $user->totalInvestedAmount() >= 7000 && !$user->isOnCapitalPrime())
+                        <form action="{{ route('admin.users.upgrade-capital-prime', $user) }}" method="POST">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">Upgrade to Capital Prime</button>
+                        </form>
+                        @endif
+                    </div>
+                </div>
+            </div>
+            @endforeach
         @else
             <div class="text-center py-12">
                 <div class="text-gray-500 text-lg">No users found.</div>
