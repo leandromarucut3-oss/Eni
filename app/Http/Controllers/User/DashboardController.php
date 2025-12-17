@@ -31,8 +31,9 @@ class DashboardController extends Controller
         // Count active investments
         $active_investments = $user->investments()->active()->count();
 
-        // Get recent transactions
-        $recent_transactions = $user->transactions()
+        // Get recent investments
+        $recent_investments = $user->investments()
+            ->with('investmentPackage')
             ->latest()
             ->take(5)
             ->get();
@@ -80,7 +81,7 @@ class DashboardController extends Controller
             'total_referral_bonus',
             'account_balance',
             'active_investments',
-            'recent_transactions',
+            'recent_investments',
             'recent_notifications',
             'unread_notifications_count',
             'showAttendanceModal',
@@ -107,8 +108,9 @@ class DashboardController extends Controller
         // Count active investments
         $active_investments = $user->investments()->active()->count();
 
-        // Get recent transactions
-        $recent_transactions = $user->transactions()
+        // Get recent investments
+        $recent_investments = $user->investments()
+            ->with('investmentPackage')
             ->latest()
             ->take(5)
             ->get();
@@ -143,7 +145,7 @@ class DashboardController extends Controller
             'total_referral_bonus',
             'account_balance',
             'active_investments',
-            'recent_transactions',
+            'recent_investments',
             'recent_notifications',
             'unread_notifications_count',
             'showAttendanceModal',

@@ -37,6 +37,7 @@ Route::get('/approved-withdrawals', [AdminDashboardController::class, 'approvedW
     // User Management
     Route::get('/manage-users', [AdminDashboardController::class, 'manageUsers'])->name('users.manage');
     Route::patch('/users/{user}/verify', [AdminDashboardController::class, 'verifyUser'])->name('users.verify');
+    Route::patch('/users/{user}/upgrade', [AdminDashboardController::class, 'upgradeUserToGrowthPower'])->name('users.upgrade');
     Route::patch('/users/{user}/suspend', [AdminDashboardController::class, 'suspendUser'])->name('users.suspend');
     Route::delete('/users/{user}', [AdminDashboardController::class, 'deleteUser'])->name('users.delete');
 

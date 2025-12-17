@@ -321,4 +321,17 @@ class User extends Authenticatable
     {
         return !$this->hasLoggedInToday();
     }
+
+    /**
+     * Check if user has an active investment in the 'Growth Power' package
+     */
+    public function isOnGrowthPower(): bool
+    {
+        return $this->investments()
+            ->whereHas('investmentPackage', function($q) {
+                $q->where('name', 'Growth Power');
+            })
+            ->active()
+            ->exists();
+    }
 }

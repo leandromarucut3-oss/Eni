@@ -380,7 +380,7 @@
       <img src="{{ asset('ddd.png') }}" alt="Total Invested" class="absolute inset-0 w-full h-full object-cover opacity-30" />
       <div class="text-center w-full relative z-10">
         <p class="text-lg sm:text-xl md:text-2xl font-bold text-blue-900 break-all leading-tight">${{ number_format($total_invested, 2) }}</p>
-        <p class="text-[10px] sm:text-xs font-medium text-blue-900 mt-1.5 whitespace-nowrap">Total Invested</p>
+        <p class="text-[10px] sm:text-xs font-medium text-blue-900 mt-1.5 whitespace-nowrap">Active Deposit</p>
       </div>
     </div>
 
@@ -466,21 +466,23 @@
   <section class="px-6 mt-6 flex-1 overflow-y-auto mb-20">
     <h4 class="font-bold text-lg mb-3">Recent Activity</h4>
     <ul class="space-y-3">
-      @forelse($recent_transactions ?? [] as $transaction)
+      @forelse($recent_investments ?? [] as $investment)
       <li class="flex items-center justify-between bg-white/5 p-4 rounded-xl">
         <div>
-          <span class="capitalize">{{ str_replace('_', ' ', $transaction->type) }} — $@money($transaction->amount)</span>
-          @if($transaction->status !== 'completed')
-            <span class="ml-2 text-xs bg-yellow-600 px-2 py-1 rounded">{{ ucfirst($transaction->status) }}</span>
+          <span class="capitalize">Investment in {{ $investment->investmentPackage->name }} — $@money($investment->amount)</span>
+          @if($investment->active)
+            <span class="ml-2 text-xs bg-green-600 px-2 py-1 rounded">Active</span>
+          @else
+            <span class="ml-2 text-xs bg-red-600 px-2 py-1 rounded">Inactive</span>
           @endif
         </div>
-        <span class="text-xs {{ $transaction->type === 'withdrawal' ? 'text-red-400' : 'text-green-400' }}">
-          {{ $transaction->created_at->diffForHumans() }}
+        <span class="text-xs text-blue-400">
+          {{ $investment->created_at->diffForHumans() }}
         </span>
       </li>
       @empty
       <li class="flex items-center justify-center bg-white/5 p-4 rounded-xl text-white/50">
-        No recent transactions
+        No recent investments
       </li>
       @endforelse
     </ul>
@@ -823,7 +825,11 @@
   ])
 
   <!-- Daily Promo Popup -->
-  <div id="dailyPromoModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[9999] hidden items-center justify-center p-4">
+  <!--
+    The z-index here is set to the maximum allowed in browsers (2147483647) to guarantee the modal is always on top.
+    If you add new overlays, use a lower z-index or update this value accordingly.
+  -->
+  <div id="dailyPromoModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[2147483647] hidden items-center justify-center p-4">
     <div class="relative max-w-md w-full animate-bounce-in">
       <!-- Close Button -->
       <button onclick="closeDailyPromo()" class="absolute -top-3 -right-3 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors z-10">

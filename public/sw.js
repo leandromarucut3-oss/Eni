@@ -7,15 +7,16 @@
     - Navigation requests: network-first, fallback to cached '/' (or offline.html)
 */
 
-const PRECACHE = 'eni-precache-v2';
-const RUNTIME_IMAGE_CACHE = 'eni-images-v2';
-const RUNTIME_API_CACHE = 'eni-api-v2';
+const PRECACHE = 'eni-precache-v3';
+const RUNTIME_IMAGE_CACHE = 'eni-images-v3';
+const RUNTIME_API_CACHE = 'eni-api-v3';
 
 const PRECACHE_URLS = [
   '/',
   '/eni.png',
   '/offline.html',
-  '/Enilogo.png',
+  '/icons/PWA.png',
+  '/manifest.webmanifest',
   // Add the main CSS/JS bundles to precache if desired; Vite outputs fingerprinted names so consider runtime caching for them
 ];
 
