@@ -484,6 +484,7 @@ class AdminDashboardController extends Controller
         // Get all users without pagination, sorted by:
         // 1. Latest approved deposit (processed_at desc)
         // 2. Newest registrations (created_at desc)
+
         $users = User::where('role', '!=', 'admin')
             ->with(['referralReceived.referrer', 'transactions'])
             ->withSum('transactions as total_deposits', 'amount')
@@ -507,6 +508,14 @@ class AdminDashboardController extends Controller
                 // Fall back to creation date if no approved deposits
                 return $user->created_at;
             });
+
+        // Attach activeInvestments property for modal display
+        $users->each(function($user) {
+            $user->activeInvestments = $user->investments()
+                ->where('active', true)
+                ->with('investmentPackage')
+                ->get();
+        });
 
         // Calculate referral statistics
         $totalUsers = User::where('role', '!=', 'admin')->count();
