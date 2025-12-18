@@ -6,6 +6,7 @@
 <div class="container mx-auto px-6 py-8">
     <div class="mb-8">
         <h1 class="text-3xl font-bold text-gray-900">User Management</h1>
+
         <p class="mt-2 text-gray-600">Manage platform users and their accounts</p>
     </div>
 
@@ -103,10 +104,10 @@
         </div>
     </div>
 
-    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+    <div class="bg-white shadow-md rounded-lg overflow-hidden" style="color: #111;">
         @if($users->count() > 0)
             <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
+                    <table class="table-auto w-full">
                     <thead class="bg-gray-50">
                         <tr>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
@@ -121,144 +122,31 @@
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
                         @foreach($users as $user)
-                        <tr class="hover:bg-gray-50 {{ !$user->has_investments ? 'bg-gray-700 bg-opacity-5' : '' }} cursor-pointer" onclick="showUserModal({{ $user->id }})">
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="flex items-center">
-                                    <div class="flex-shrink-0 h-10 w-10">
-                                        <div class="h-10 w-10 rounded-full bg-gray-300 flex items-center justify-center">
-                                            <span class="text-sm font-medium text-gray-700">{{ substr($user->name, 0, 2) }}</span>
-                                        </div>
-                                    </div>
-                                    <div class="ml-4">
-                                        <div class="flex items-center gap-2">
-                                            <div class="text-sm font-medium text-gray-900">{{ $user->name }}</div>
-                                            @if($user->isSuspended())
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-800">
-                                                    <i class="fas fa-ban text-xs mr-1"></i>
-                                                    Suspended
-                                                </span>
-                                            @endif
-                                            @if(!$user->has_investments)
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-300 text-gray-700">
-                                                    <i class="fas fa-star-o text-xs mr-1"></i>
-                                                    New
-                                                </span>
-                                            @endif
-                                            @if($user->referrals_count > 0)
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-eni-yellow text-eni-dark">
-                                                    <i class="fas fa-users text-xs mr-1"></i>
-                                                    {{ $user->referrals_count }}
-                                                </span>
-                                            @endif
-                                        </div>
-                                        <div class="text-xs text-gray-400 mt-1">
-                                            @if($user->username)
-                                                <span class="inline-flex items-center">
-                                                    <i class="fas fa-at mr-1"></i>{{ $user->username }}
-                                                </span>
-                                            @endif
-                                        </div>
-                                        <div class="text-sm text-gray-500">{{ $user->email }}</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $user->role === 'admin' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800' }}">
-                                    {{ ucfirst($user->role ?? 'user') }}
-                                </span>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="text-sm font-medium text-gray-900">${{ number_format($user->account_balance ?? 0, 2) }}</div>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                @if($user->total_active_deposit > 0)
-                                    <div class="text-sm font-semibold text-green-600">${{ number_format($user->total_active_deposit, 2) }}</div>
-                                @else
-                                    <div class="text-sm text-gray-500">-</div>
-                                @endif
-                            </td>
+                        <tr class="cursor-pointer hover:bg-gray-100" style="color: #111;" onclick="openUserModal({{ $user->id }})">
+                            <td class="px-6 py-4 whitespace-nowrap">{{ $user->name }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap">{{ $user->role }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap">${{ number_format($user->account_balance ?? 0, 2) }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap">${{ number_format($user->total_active_deposit ?? 0, 2) }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 @if($user->referralReceived && $user->referralReceived->referrer)
-                                    <div class="flex items-center">
-                                        <div class="flex-shrink-0 h-6 w-6">
-                                            <div class="h-6 w-6 rounded-full bg-eni-yellow flex items-center justify-center">
-                                                <span class="text-xs font-medium text-eni-dark">{{ substr($user->referralReceived->referrer->name, 0, 1) }}</span>
-                                            </div>
-                                        </div>
-                                        <div class="ml-2">
-                                            <div class="text-sm font-medium text-gray-900">{{ $user->referralReceived->referrer->name }}</div>
-                                            <div class="text-xs text-gray-500">{{ $user->referralReceived->referrer->email }}</div>
-                                        </div>
-                                    </div>
+                                    {{ $user->referralReceived->referrer->name }}
                                 @else
-                                    <div class="text-sm text-gray-500 italic">Direct signup</div>
+                                    <span class="italic text-gray-400">Direct signup</span>
                                 @endif
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                {{ $user->created_at->format('M d, Y') }}
-                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">{{ $user->created_at ? $user->created_at->format('M d, Y') : '' }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="flex flex-col gap-2">
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $user->email_verified_at ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }} w-fit">
-                                        {{ $user->email_verified_at ? 'Verified' : 'Unverified' }}
-                                    </span>
-                                    @if($user->isSuspended())
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-600 text-white w-fit">
-                                            <i class="fas fa-ban mr-1"></i>
-                                            SUSPENDED
-                                        </span>
-                                    @endif
-                                </div>
-                                @if(config('app.debug'))
-                                    <div class="text-xs text-gray-500 mt-1">
-                                        ID: {{ $user->id }} | Verified: {{ $user->email_verified_at ? $user->email_verified_at->format('Y-m-d H:i:s') : 'NULL' }}
-                                    </div>
-                                @endif
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                <div class="flex space-x-2">
-                                                        @if($user->role !== 'admin' && $user->totalInvestedAmount() >= 900)
-                                                        <form action="{{ route('admin.users.upgrade', $user) }}" method="POST" class="inline">
-                                                            @csrf
-                                                            @method('PATCH')
-                                                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">
-                                                                Upgrade to Growth Power
-                                                            </button>
-                                                        </form>
-                                                        @endif
-                                                        @if($user->role !== 'admin' && $user->totalInvestedAmount() >= 7000)
-                                                        <form action="{{ route('admin.users.upgrade-capital-prime', $user) }}" method="POST" class="inline">
-                                                            @csrf
-                                                            @method('PATCH')
-                                                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">
-                                                                Upgrade to Capital Prime
-                                                            </button>
-                                                        </form>
-                                                        @endif
-                                    @if(!$user->email_verified_at)
-                                    <form action="{{ route('admin.users.verify', $user) }}" method="POST" class="inline">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button type="submit"
-                                                class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm">
-                                            Verify
-                                        </button>
-                                    </form>
-                                    @endif
-
-                                    @if($user->role !== 'admin')
-                                    <button type="button"
-                                            class="px-3 py-1 rounded text-sm {{ $user->isSuspended() ? 'bg-yellow-600 hover:bg-yellow-700' : 'bg-red-600 hover:bg-red-700' }} text-white"
-                                            onclick="showSuspendModal({{ $user->id }}, '{{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}', {{ $user->isSuspended() ? 'true' : 'false' }})">
-                                        {{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}
-                                    </button>
-                                    @endif
-                                </div>
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $user->email_verified_at ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }} w-fit">
+                                    {{ $user->email_verified_at ? 'Verified' : 'Unverified' }}
+                                </span>
                             </td>
                         </tr>
                         @endforeach
                     </tbody>
                 </table>
+            </div>
+            <div class="px-4 py-3 bg-white border-t">
+                {{ $users->links() }}
             </div>
             <!-- User Modals -->
             @foreach($users as $user)
@@ -271,18 +159,23 @@
                     <div class="mb-2" style="color: #111;"><span class="font-semibold">Account ID:</span> {{ $user->account_id }}</div>
                     <div class="mb-2" style="color: #111;"><span class="font-semibold">Role:</span> {{ ucfirst($user->role) }}</div>
                     <div class="mb-2" style="color: #111;"><span class="font-semibold">Balance:</span> ${{ number_format($user->account_balance ?? 0, 2) }}</div>
-                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Active Investment:</span> 
-                        @if($user->activeInvestments && $user->activeInvestments->count())
-                            @foreach($user->activeInvestments as $inv)
-                                <div class="text-sm mb-1" style="color: #111;">{{ $inv->investmentPackage->name }} — ${{ number_format($inv->amount, 2) }} ({{ optional($inv->started_at)->format('M d, Y') }})</div>
-                            @endforeach
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Active Deposit:</span> ${{ number_format($user->total_active_deposit ?? 0, 2) }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Referred By:</span> 
+                        @if($user->referralReceived && $user->referralReceived->referrer)
+                            {{ $user->referralReceived->referrer->name }}
                         @else
-                            <span style="color: #555;">None</span>
+                            <span class="italic text-gray-400">Direct signup</span>
                         @endif
                     </div>
-                    <!-- Recent Deposit -->
-                    <div class="mb-2" style="color: #111;">
-                        <span class="font-semibold">Recent Deposit:</span>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Joined:</span> {{ $user->created_at ? $user->created_at->format('M d, Y') : '' }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Status:</span> 
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $user->email_verified_at ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }} w-fit">
+                            {{ $user->email_verified_at ? 'Verified' : 'Unverified' }}
+                        </span>
+                    </div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Phone:</span> {{ $user->phone ?? '-' }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Address:</span> {{ $user->address ?? '-' }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Recent Deposit:</span>
                         @php
                             $recentDeposit = $user->transactions->where('type', 'deposit')->where('status', 'approved')->sortByDesc('processed_at')->first();
                         @endphp
@@ -304,19 +197,24 @@
                                 {{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}
                             </button>
                         </form>
-                        @if($user->role !== 'admin' && $user->totalInvestedAmount() >= 900 && !$user->isOnGrowthPower())
-                        <form action="{{ route('admin.users.upgrade', $user) }}" method="POST">
-                            @csrf
-                            @method('PATCH')
-                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">Upgrade to Growth Power</button>
-                        </form>
-                        @endif
-                        @if($user->role !== 'admin' && $user->totalInvestedAmount() >= 7000 && !$user->isOnCapitalPrime())
-                        <form action="{{ route('admin.users.upgrade-capital-prime', $user) }}" method="POST">
-                            @csrf
-                            @method('PATCH')
-                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">Upgrade to Capital Prime</button>
-                        </form>
+                        {{-- Upgrade logic: Only show upgrade buttons if not already on Capital Prime --}}
+                        @php
+                            $hasActiveBalance = ($user->account_balance ?? 0) > 0;
+                        @endphp
+                        @if($user->role !== 'admin' && !$user->isOnCapitalPrime())
+                            @if($user->totalInvestedAmount() >= 7000 && $hasActiveBalance && !$user->isOnCapitalPrime())
+                                <form action="{{ route('admin.users.upgrade-capital-prime', $user) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">Upgrade to Capital Prime</button>
+                                </form>
+                            @elseif($user->totalInvestedAmount() >= 900 && $hasActiveBalance && !$user->isOnGrowthPower())
+                                <form action="{{ route('admin.users.upgrade', $user) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">Upgrade to Growth Power</button>
+                                </form>
+                            @endif
                         @endif
                     </div>
                 </div>
@@ -329,7 +227,7 @@
             </div>
         @endif
     </div>
-</div>
+<!-- User Details Modal and script remain here, outside the table and loop. -->
 
 <script>
 // Filter and search functionality
@@ -389,6 +287,23 @@ function resetFilters() {
     });
 }
 
+// User modal open/close logic
+function openUserModal(userId) {
+    const modal = document.getElementById('user-modal-' + userId);
+    if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.style.display = 'flex';
+    }
+}
+function closeUserModal(userId) {
+    const modal = document.getElementById('user-modal-' + userId);
+    if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.style.display = 'none';
+    }
+}
 // Suspend/Unsuspend modal functionality
 function showSuspendModal(userId, action, isSuspended) {
     const modal = document.getElementById('suspendModal');

@@ -485,6 +485,7 @@ class AdminDashboardController extends Controller
         // 1. Latest approved deposit (processed_at desc)
         // 2. Newest registrations (created_at desc)
 
+
         $users = User::where('role', '!=', 'admin')
             ->with(['referralReceived.referrer', 'transactions'])
             ->withSum('transactions as total_deposits', 'amount')
@@ -492,22 +493,27 @@ class AdminDashboardController extends Controller
             ->withSum(['investments as total_active_deposit' => function ($query) {
                 $query->where('active', true);
             }], 'amount')
-            ->get()
-            ->sortByDesc(function ($user) {
-                // Get the latest approved deposit date for this user
-                $latestApprovedDeposit = $user->transactions()
+            ->orderByDesc(
+                User::select('processed_at')
+                    ->from('transactions')
+                    ->whereColumn('user_id', 'users.id')
                     ->where('type', 'deposit')
                     ->where('status', 'approved')
                     ->orderByDesc('processed_at')
-                    ->first();
+                    ->limit(1)
+            )
+            ->orderByDesc('created_at')
+            ->paginate(20);
 
-                if ($latestApprovedDeposit) {
-                    return $latestApprovedDeposit->processed_at ?? $latestApprovedDeposit->created_at;
-                }
-
-                // Fall back to creation date if no approved deposits
-                return $user->created_at;
-            });
+        // Attach activeInvestments property for modal display
+        $users->setCollection(
+            $users->getCollection()->each(function($user) {
+                $user->activeInvestments = $user->investments()
+                    ->where('active', true)
+                    ->with('investmentPackage')
+                    ->get();
+            })
+        );
 
         // Attach activeInvestments property for modal display
         $users->each(function($user) {
