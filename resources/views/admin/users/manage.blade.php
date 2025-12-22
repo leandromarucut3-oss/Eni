@@ -448,11 +448,14 @@ document.addEventListener('DOMContentLoaded', function() {
             @csrf
             @method('PATCH')
 
-            <div class="mb-4">
-                <label for="suspensionPassword" class="block text-sm font-medium text-gray-300 mb-2">
-                    Suspension Password
-                </label>
-                <input type="password"
+
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">User Management</h1>
+                <div class="mt-2 text-gray-600 flex items-center gap-4">
+                    <span>Manage platform users and their accounts</span>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-eni-yellow/20 text-eni-dark font-semibold text-sm">Total Users: {{ number_format($totalUsers) }}</span>
+                </div>
+            </div>
                        id="suspensionPassword"
                        name="suspension_password"
                        class="w-full px-3 py-2 bg-eni-dark border border-gray-600 rounded text-white focus:outline-none focus:border-eni-yellow"
