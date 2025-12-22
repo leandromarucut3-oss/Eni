@@ -1,77 +1,127 @@
+                        <div class="footer-headings-row flex flex-row flex-wrap justify-center items-start w-full mb-2">
+                            <div class="footer-heading text-eni-yellow font-bold text-sm sm:text-base mx-2 mb-1">Company</div>
+                            <div class="footer-heading text-eni-yellow font-bold text-sm sm:text-base mx-2 mb-1">Legal & Compliance</div>
+                            <div class="footer-heading text-eni-yellow font-bold text-sm sm:text-base mx-2 mb-1">Investor Relations</div>
+                            <div class="footer-heading text-eni-yellow font-bold text-sm sm:text-base mx-2 mb-1">Sustainability</div>
+                        </div>
+                        <div class="footer-links-row flex flex-row flex-wrap justify-center items-start w-full">
+                            <div class="footer-links-col flex flex-col items-center mx-2 mb-2" style="min-width:110px;">
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">About ENI</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Leadership</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Global Presence</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Careers</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">News & Media</a>
+                            </div>
+                            <div class="footer-links-col flex flex-col items-center mx-2 mb-2" style="min-width:110px;">
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Terms of Service</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Privacy Policy</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Anti-Corruption</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Human Rights</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Code of Ethics</a>
+                            </div>
+                            <div class="footer-links-col flex flex-col items-center mx-2 mb-2" style="min-width:110px;">
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Stock Info (BIT: ENI)</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">NYSE: E</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Annual Reports</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Financial Calendar</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Shareholder Info</a>
+                            </div>
+                            <div class="footer-links-col flex flex-col items-center mx-2 mb-2" style="min-width:110px;">
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">ESG Strategy</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Renewable Energy</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Net Zero Roadmap</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Carbon Capture</a>
+                                <a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-xs sm:text-sm mb-1">Sustainability Report</a>
+                            </div>
+                        </div>
+                <style>
+                @media (max-width: 640px) {
+                    footer .grid {
+                        grid-template-columns: 1fr !important;
+                    }
+                    footer .grid > div {
+                        text-align: center !important;
+                    }
+                    footer h3 {
+                        justify-content: center !important;
+                        text-align: center !important;
+                    }
+                }
+                </style>
+            }
+            footer ul li a {
+                font-size: 0.92rem !important;
+                padding: 0.05rem 0 !important;
+            }
+            footer ul li {
+                margin-bottom: 0.1rem !important;
+            }
+        }
+        </style>
+    <style>
+    @media (max-width: 640px) {
+        footer .grid {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            gap: 0.5rem !important;
+        }
+        footer .grid > div {
+            width: 100% !important;
+            max-width: 320px;
+            margin: 0 auto !important;
+            text-align: center !important;
+        }
+        footer h3 {
+            justify-content: center !important;
+            text-align: center !important;
+            font-size: 1.08rem !important;
+            margin-bottom: 0.7rem !important;
+        }
+        footer ul {
+            margin-bottom: 1.2rem !important;
+        }
+        footer ul li a {
+            font-size: 0.98rem !important;
+            padding: 0.1rem 0 !important;
+        }
+    }
+    </style>
 <!-- Professional Corporate Footer - ENI S.p.A. -->
 <footer class="relative bg-[#0B1B3D] border-t border-eni-yellow/20 mt-0">
     <div class="container mx-auto px-6">
 
         <!-- MAIN CONTENT AREA - Columns Centered -->
         <div class="py-16">
-            <div class="flex justify-center">
-
-                <!-- Main Link Columns (4 columns) - Centered -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-16">
-
-                        <!-- COMPANY Column -->
-                        <div>
-                            <h3 class="text-eni-yellow font-bold text-base mb-6 flex items-center">
-                                <i class="fas fa-building mr-2"></i>
-                                Company
-                            </h3>
-                            <ul class="space-y-3">
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">About ENI</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Leadership</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Global Presence</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Careers</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">News & Media</a></li>
-                            </ul>
-                        </div>
-
-                        <!-- LEGAL & COMPLIANCE Column -->
-                        <div>
-                            <h3 class="text-eni-yellow font-bold text-base mb-6 flex items-center">
-                                <i class="fas fa-gavel mr-2"></i>
-                                Legal & Compliance
-                            </h3>
-                            <ul class="space-y-3">
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Terms of Service</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Privacy Policy</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Anti-Corruption</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Human Rights</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Code of Ethics</a></li>
-                            </ul>
-                        </div>
-
-                        <!-- INVESTOR RELATIONS Column -->
-                        <div>
-                            <h3 class="text-eni-yellow font-bold text-base mb-6 flex items-center">
-                                <i class="fas fa-chart-line mr-2"></i>
-                                Investor Relations
-                            </h3>
-                            <ul class="space-y-3">
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Stock Info (BIT: ENI)</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">NYSE: E</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Annual Reports</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Financial Calendar</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Shareholder Info</a></li>
-                            </ul>
-                        </div>
-
-                        <!-- SUSTAINABILITY Column -->
-                        <div>
-                            <h3 class="text-eni-yellow font-bold text-base mb-6 flex items-center">
-                                <i class="fas fa-leaf mr-2"></i>
-                                Sustainability
-                            </h3>
-                            <ul class="space-y-3">
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">ESG Strategy</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Renewable Energy</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Net Zero Roadmap</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Carbon Capture</a></li>
-                                <li><a href="#" class="text-white/90 hover:text-eni-yellow transition-colors text-sm">Sustainability Report</a></li>
-                            </ul>
-                        </div>
-
-                </div>
-
+            <div class="w-full flex flex-col items-center justify-center">
+                <ul class="footer-mobile-list w-full max-w-xs mx-auto text-center">
+                    <li class="text-eni-yellow font-bold text-lg mb-2 mt-2">Company</li>
+                    <li class="text-white/90 mb-1">About ENI</li>
+                    <li class="text-white/90 mb-1">Leadership</li>
+                    <li class="text-white/90 mb-1">Global Presence</li>
+                    <li class="text-white/90 mb-1">Careers</li>
+                    <li class="text-white/90 mb-3">News & Media</li>
+                    <li class="text-eni-yellow font-bold text-lg mb-2 mt-2">Legal & Compliance</li>
+                    <li class="text-white/90 mb-1">Terms of Service</li>
+                    <li class="text-white/90 mb-1">Privacy Policy</li>
+                    <li class="text-white/90 mb-1">Anti-Corruption</li>
+                    <li class="text-white/90 mb-1">Human Rights</li>
+                    <li class="text-white/90 mb-3">Code of Ethics</li>
+                    <li class="text-eni-yellow font-bold text-lg mb-2 mt-2">Investor Relations</li>
+                    <li class="text-white/90 mb-1">Stock Info (BIT: ENI)</li>
+                    <li class="text-white/90 mb-1">NYSE: E</li>
+                    <li class="text-white/90 mb-1">Annual Reports</li>
+                    <li class="text-white/90 mb-1">Financial Calendar</li>
+                    <li class="text-white/90 mb-3">Shareholder Info</li>
+                    <li class="text-eni-yellow font-bold text-lg mb-2 mt-2">Sustainability</li>
+                    <li class="text-white/90 mb-1">ESG Strategy</li>
+                    <li class="text-white/90 mb-1">Renewable Energy</li>
+                    <li class="text-white/90 mb-1">Net Zero Roadmap</li>
+                    <li class="text-white/90 mb-1">Carbon Capture</li>
+                    <li class="text-white/90 mb-3">Sustainability Report</li>
+                </ul>
             </div>
+        </div>
         </div>
 
         <!-- CERTIFICATIONS, SOCIAL & HEADQUARTERS - Stacked Vertically -->

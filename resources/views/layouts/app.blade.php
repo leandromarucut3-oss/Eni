@@ -50,6 +50,10 @@
                 @endisset
             </main>
 
+            @include('components.customer-support-float')
+
+    @include('components.customer-support-modal')
+
             <!-- Global Footer -->
             @include('components.footer')
         </div>
