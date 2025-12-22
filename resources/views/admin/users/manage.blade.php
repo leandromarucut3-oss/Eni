@@ -1,3 +1,8 @@
+@extends('admin.layout')
+
+@section('title', 'User Management')
+
+@section('content')
 
 @foreach($users as $user)
 <div id="user-modal-{{ $user->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-50">
@@ -471,5 +476,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </form>
     </div>
 </div>
+
 @endsection
 
