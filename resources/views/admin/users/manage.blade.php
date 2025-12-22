@@ -1,63 +1,148 @@
-@extends('admin.layout')
 
-@section('title', 'User Management')
-
-@section('content')
-<div class="container mx-auto px-6 py-8">
-    <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-900">User Management</h1>
-
-        <p class="mt-2 text-gray-600">Manage platform users and their accounts</p>
+@foreach($users as $user)
+<div id="user-modal-{{ $user->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-50">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl p-0 relative border border-gray-200 flex flex-col" style="color: #111; min-height: 600px;">
+        <button onclick="closeUserModal({{ $user->id }})" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-3xl font-light">&times;</button>
+        <div class="flex flex-col md:flex-row">
+            <div class="md:w-1/3 bg-gradient-to-b from-eni-yellow/10 to-white border-r border-gray-100 p-8 flex flex-col items-center justify-center">
+                <div class="w-24 h-24 rounded-full bg-eni-yellow/20 flex items-center justify-center mb-4">
+                    <i class="fas fa-user text-eni-yellow text-5xl"></i>
+                </div>
+                <div class="text-xl font-bold mb-1">{{ $user->name }}</div>
+                <div class="text-sm text-gray-500 mb-2">{{ $user->email }}</div>
+                <div class="text-xs text-gray-400 mb-2">ID: {{ $user->account_id }}</div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-2 {{ $user->email_verified_at ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">
+                    {{ $user->email_verified_at ? 'Verified' : 'Unverified' }}
+                </span>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-2 bg-gray-100 text-gray-700">{{ ucfirst($user->role) }}</span>
+                <div class="text-xs text-gray-400 mb-2">Joined: {{ $user->created_at ? $user->created_at->format('M d, Y') : '-' }}</div>
+                <div class="text-xs text-gray-400 mb-2">Username: {{ $user->username ?? '-' }}</div>
+                <div class="text-xs text-gray-400 mb-2">Referred By: @if($user->referralReceived && $user->referralReceived->referrer) {{ $user->referralReceived->referrer->name }} @else <span class="italic text-gray-400">Direct signup</span> @endif</div>
+                <div class="flex gap-2 mt-4">
+                    <button class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition-colors text-xs" onclick="showSuspendModal({{ $user->id }}, '{{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}', {{ $user->isSuspended() ? 'true' : 'false' }}, '{{ route('admin.users.suspend', $user) }}')">{{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}</button>
+                </div>
+            </div>
+            <div class="md:w-2/3 p-8">
+                <div class="mb-6 border-b border-gray-200 pb-2 flex gap-4">
+                    <button class="modal-tab active" onclick="showUserTab({{ $user->id }}, 'profile')">Profile</button>
+                    <button class="modal-tab" onclick="showUserTab({{ $user->id }}, 'bank')">Bank</button>
+                    <button class="modal-tab" onclick="showUserTab({{ $user->id }}, 'investments')">Investments</button>
+                    <button class="modal-tab" onclick="showUserTab({{ $user->id }}, 'activity')">Activity</button>
+                </div>
+                <div id="user-modal-profile-{{ $user->id }}" class="user-modal-tab">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 mb-6">
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Name</span><span class="text-base font-medium">{{ $user->name }}</span></div>
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Email</span><span class="text-base font-medium">{{ $user->email }}</span></div>
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Username</span><span class="text-base font-medium">{{ $user->username ?? '-' }}</span></div>
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Account ID</span><span class="text-base font-medium">{{ $user->account_id }}</span></div>
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Role</span><span class="text-base font-medium">{{ ucfirst($user->role) }}</span></div>
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Joined</span><span class="text-base font-medium">{{ $user->created_at ? $user->created_at->format('M d, Y') : '-' }}</span></div>
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Status</span>
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $user->email_verified_at ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }} w-fit">
+                                {{ $user->email_verified_at ? 'Verified' : 'Unverified' }}
+                            </span>
+                        </div>
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Referred By</span>
+                            @if($user->referralReceived && $user->referralReceived->referrer)
+                                <span class="text-base font-medium">{{ $user->referralReceived->referrer->name }}</span>
+                            @else
+                                <span class="italic text-gray-400">Direct signup</span>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+                <div id="user-modal-bank-{{ $user->id }}" class="user-modal-tab hidden">
+                    <h3 class="text-lg font-semibold mb-2">Bank Account Details</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Bank Name</span><span class="text-base font-medium">{{ $user->bank_name ?? '-' }}</span></div>
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Account Number</span><span class="text-base font-medium">{{ $user->account_number ?? '-' }}</span></div>
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Account Holder</span><span class="text-base font-medium">{{ $user->account_holder_name ?? '-' }}</span></div>
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Routing Number</span><span class="text-base font-medium">{{ $user->routing_number ?? '-' }}</span></div>
+                        <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">SWIFT Code</span><span class="text-base font-medium">{{ $user->swift_code ?? '-' }}</span></div>
+                    </div>
+                </div>
+                <div id="user-modal-investments-{{ $user->id }}" class="user-modal-tab hidden">
+                    <h3 class="text-lg font-semibold mb-2">Investments</h3>
+                    @if($user->investments->count() > 0)
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 mb-4">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Package</th>
+                                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
+                                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Active</th>
+                                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Started</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-100">
+                                    @foreach($user->investments as $inv)
+                                    <tr>
+                                        <td class="px-4 py-2">{{ $inv->investmentPackage->name ?? '-' }}</td>
+                                        <td class="px-4 py-2">${{ number_format($inv->amount, 2) }}</td>
+                                        <td class="px-4 py-2">{!! $inv->active ? '<span class="text-green-600 font-semibold">Yes</span>' : '<span class="text-red-500">No</span>' !!}</td>
+                                        <td class="px-4 py-2">{{ $inv->started_at ? $inv->started_at->format('M d, Y') : '-' }}</td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @else
+                        <div class="text-gray-500">No investments found.</div>
+                    @endif
+                </div>
+                <div id="user-modal-activity-{{ $user->id }}" class="user-modal-tab hidden">
+                    <h3 class="text-lg font-semibold mb-2">Recent Activity</h3>
+                    @php
+                        $recentTransactions = $user->transactions->sortByDesc('created_at')->take(5);
+                    @endphp
+                    @if($recentTransactions->count() > 0)
+                        <ul class="divide-y divide-gray-100">
+                            @foreach($recentTransactions as $tx)
+                            <li class="py-2 flex items-center gap-3">
+                                <span class="inline-block w-2 h-2 rounded-full {{ $tx->type === 'deposit' ? 'bg-green-400' : ($tx->type === 'withdrawal' ? 'bg-red-400' : 'bg-blue-400') }}"></span>
+                                <span class="text-xs text-gray-500">{{ ucfirst($tx->type) }}</span>
+                                <span class="text-sm font-semibold">${{ number_format($tx->amount, 2) }}</span>
+                                <span class="text-xs text-gray-400 ml-auto">{{ $tx->created_at ? $tx->created_at->format('M d, Y H:i') : '-' }}</span>
+                                <span class="text-xs px-2 py-1 rounded {{ $tx->status === 'approved' ? 'bg-green-100 text-green-700' : ($tx->status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700') }}">{{ ucfirst($tx->status) }}</span>
+                            </li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <div class="text-gray-500">No recent activity found.</div>
+                    @endif
+                </div>
+            </div>
+        </div>
     </div>
+</div>
+@endforeach
 
-    @if(session('success'))
-        <div class="mb-6 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
-            {{ session('success') }}
-        </div>
-    @endif
+<style>
+.modal-tab {
+    @apply px-4 py-2 rounded-t font-semibold text-sm text-gray-600 bg-gray-100 hover:bg-eni-yellow/20 focus:outline-none transition;
+}
+.modal-tab.active {
+    @apply bg-eni-yellow text-eni-dark shadow;
+}
+.user-modal-tab { display: block; }
+.user-modal-tab.hidden { display: none; }
+</style>
 
-    @if(session('error'))
-        <div class="mb-6 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-            {{ session('error') }}
-        </div>
-    @endif
-
-    <!-- Referral Statistics -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <div class="bg-white rounded-lg shadow p-6">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-8 h-8 bg-blue-100 rounded-md flex items-center justify-center">
-                        <i class="fas fa-users text-blue-600"></i>
-                    </div>
-                </div>
-                <div class="ml-3">
-                    <p class="text-sm font-medium text-gray-500">Total Users</p>
-                    <p class="text-2xl font-semibold text-gray-900">{{ number_format($totalUsers) }}</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-lg shadow p-6">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-8 h-8 bg-green-100 rounded-md flex items-center justify-center">
-                        <i class="fas fa-user-plus text-green-600"></i>
-                    </div>
-                </div>
-                <div class="ml-3">
-                    <p class="text-sm font-medium text-gray-500">Referred Users</p>
-                    <p class="text-2xl font-semibold text-gray-900">{{ number_format($referredUsers) }}</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-lg shadow p-6">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-8 h-8 bg-purple-100 rounded-md flex items-center justify-center">
-                        <i class="fas fa-handshake text-purple-600"></i>
-                    </div>
+<script>
+function showUserTab(userId, tab) {
+    const tabs = ['profile', 'bank', 'investments', 'activity'];
+    tabs.forEach(function(t) {
+        const el = document.getElementById(`user-modal-${t}-${userId}`);
+        if (el) el.classList.add('hidden');
+        const btn = document.querySelector(`#user-modal-${userId} .modal-tab[onclick*="'${t}'"]`);
+        if (btn) btn.classList.remove('active');
+    });
+    const activeTab = document.getElementById(`user-modal-${tab}-${userId}`);
+    if (activeTab) activeTab.classList.remove('hidden');
+    const activeBtn = document.querySelector(`#user-modal-${userId} .modal-tab[onclick*="'${tab}'"]`);
+    if (activeBtn) activeBtn.classList.add('active');
+}
+</script>
                 </div>
                 <div class="ml-3">
                     <p class="text-sm font-medium text-gray-500">Active Referrers</p>
@@ -145,9 +230,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="px-4 py-3 bg-white border-t">
-                {{ $users->links() }}
-            </div>
+            <!-- No pagination: all users shown on one page -->
             <!-- User Modals -->
             @foreach($users as $user)
             <div id="user-modal-{{ $user->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-50">

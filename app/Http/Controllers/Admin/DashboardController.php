@@ -568,8 +568,8 @@ class AdminDashboardController extends Controller
      */
     public function manageUsers()
     {
-        // Fetch all users without pagination
 
+        // Fetch all users, newest to oldest (by created_at desc), no pagination
         $users = User::where('role', '!=', 'admin')
             ->with([
                 'referralReceived.referrer',
@@ -579,12 +579,11 @@ class AdminDashboardController extends Controller
             ])
             ->withSum('transactions as total_deposits', 'amount')
             ->withCount(['referrals as referrals_count'])
-            ->latest()
+            ->orderByDesc('created_at')
             ->get();
 
         // Add active deposit data and investment status to each user
         $users = $users->map(function($user) {
-            // Calculate total active deposit (active investments with started_at)
             $activeInvestments = $user->investments->filter(function($inv) {
                 return $inv->active && $inv->started_at;
             });
