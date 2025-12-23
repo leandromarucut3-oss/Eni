@@ -70,10 +70,10 @@
                         {{-- Array Of Links --}}
                         @if (is_array($element))
                             @foreach ($element as $page => $url)
-                                @if ($page == $paginator->currentPage())
-                                    <span aria-current="page">
-                                        <span class="relative inline-flex items-center px-4 py-2 -ml-px text-base font-bold text-eni-dark bg-eni-yellow border-2 border-eni-yellow shadow-lg cursor-default leading-5 rounded-md">{{ $page }}</span>
-                                    </span>
+                                    @if ($page == $paginator->currentPage())
+                                        <span aria-current="page">
+                                            <span class="relative z-10 inline-flex items-center px-4 py-2 -ml-px text-base font-bold bg-yellow-400 text-black border border-yellow-400 rounded shadow cursor-default leading-5">{{ $page }}</span>
+                                        </span>
                                 @else
                                     <a href="{{ $url }}" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-white bg-white/10 border border-white/10 leading-5 hover:bg-white/20 focus:z-10 focus:outline-none focus:ring ring-white/20 focus:border-white/30 active:bg-white/30 active:text-white transition ease-in-out duration-150" aria-label="{{ __('Go to page :page', ['page' => $page]) }}">
                                         {{ $page }}
