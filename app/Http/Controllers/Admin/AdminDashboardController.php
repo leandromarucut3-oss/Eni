@@ -496,13 +496,15 @@ class AdminDashboardController extends Controller
             }], 'amount')
             ->get();
 
-        // Mark users with a new active deposit (created in the last 24 hours)
+
+        // Mark users with a new active deposit (created in the last 24 hours) and new user (registered in last 24 hours)
         $now = now();
         foreach ($users as $user) {
             $user->has_new_active_deposit = $user->investments()
                 ->where('active', true)
                 ->where('started_at', '>=', $now->copy()->subDay())
                 ->exists();
+            $user->is_new_user = $user->created_at && $user->created_at->greaterThanOrEqualTo($now->copy()->subDay());
         }
 
         // Sort users: new active deposit first, then by latest deposit, then by registration

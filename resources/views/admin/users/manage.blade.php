@@ -123,7 +123,12 @@
                     <tbody class="bg-white divide-y divide-gray-200">
                         @foreach($users as $user)
                         <tr class="cursor-pointer hover:bg-gray-100 {{ $user->has_new_active_deposit ? 'bg-green-50' : '' }}" style="color: #111;" onclick="openUserModal({{ $user->id }})">
-                            <td class="px-6 py-4 whitespace-nowrap">{{ $user->name }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                {{ $user->name }}
+                                @if($user->is_new_user)
+                                    <span class="ml-2 inline-block px-2 py-1 text-xs font-semibold rounded bg-blue-200 text-blue-800">New User</span>
+                                @endif
+                            </td>
                             <td class="px-6 py-4 whitespace-nowrap">{{ $user->role }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">${{ number_format($user->account_balance ?? 0, 2) }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
@@ -150,7 +155,9 @@
                     </tbody>
                 </table>
             </div>
-            <!-- No pagination: all users shown on one page -->
+            <div class="px-4 py-3 bg-white border-t">
+                {{ $users->links() }}
+            </div>
             <!-- User Modals -->
             @foreach($users as $user)
             <div id="user-modal-{{ $user->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-50">
