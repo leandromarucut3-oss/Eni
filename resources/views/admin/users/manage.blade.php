@@ -149,111 +149,71 @@
             <!-- User Modals -->
             @foreach($users as $user)
             <div id="user-modal-{{ $user->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-50">
-                <div class="bg-white rounded-xl shadow-2xl w-full max-w-3xl p-0 flex relative" style="color: #111; min-height: 420px;">
-                    <!-- Left Profile Panel -->
-                    <div class="w-1/3 bg-yellow-50 flex flex-col items-center justify-center py-10 px-6 border-r border-gray-200">
-                        <div class="mb-6">
-                            <div class="w-24 h-24 rounded-full bg-yellow-200 flex items-center justify-center mx-auto mb-4">
-                                <i class="fas fa-user text-yellow-600 text-5xl"></i>
+                <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative" style="color: #111;">
+                    <button onclick="closeUserModal({{ $user->id }})" class="absolute top-2 right-2 text-gray-700 hover:text-black text-2xl">&times;</button>
+                    <h2 class="text-xl font-bold mb-2" style="color: #111;">User Details</h2>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Name:</span> {{ $user->name }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Email:</span> {{ $user->email }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Account ID:</span> {{ $user->account_id }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Role:</span> {{ ucfirst($user->role) }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Balance:</span> ${{ number_format($user->account_balance ?? 0, 2) }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Active Deposit:</span> ${{ number_format($user->total_active_deposit ?? 0, 2) }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Referred By:</span> 
+                        @if($user->referralReceived && $user->referralReceived->referrer)
+                            {{ $user->referralReceived->referrer->name }}
+                        @else
+                            <span class="italic text-gray-400">Direct signup</span>
+                        @endif
+                    </div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Joined:</span> {{ $user->created_at ? $user->created_at->format('M d, Y') : '' }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Status:</span> 
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $user->email_verified_at ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }} w-fit">
+                            {{ $user->email_verified_at ? 'Verified' : 'Unverified' }}
+                        </span>
+                    </div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Phone:</span> {{ $user->phone ?? '-' }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Address:</span> {{ $user->address ?? '-' }}</div>
+                    <div class="mb-2" style="color: #111;"><span class="font-semibold">Recent Deposit:</span>
+                        @php
+                            $recentDeposit = $user->transactions->where('type', 'deposit')->where('status', 'approved')->sortByDesc('processed_at')->first();
+                        @endphp
+                        @if($recentDeposit)
+                            <div class="text-sm mb-1" style="color: #111;">
+                                Amount: ${{ number_format($recentDeposit->amount, 2) }}<br>
+                                Date: {{ optional($recentDeposit->processed_at)->format('M d, Y H:i') }}<br>
+                                Ref: {{ $recentDeposit->reference ?? 'N/A' }}
                             </div>
-                            <div class="text-xl font-bold text-gray-900 text-center">{{ $user->name }}</div>
-                            <div class="text-gray-600 text-center text-sm">{{ $user->email }}</div>
-                            <div class="mt-2 text-xs text-gray-500 text-center">ID: {{ $user->account_id }}</div>
-                            <div class="mt-2 flex justify-center">
-                                <span class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-semibold">{{ ucfirst($user->role) }}</span>
-                            </div>
-                        </div>
-                        <div class="mt-2 text-xs text-gray-500 text-center">Joined: {{ $user->created_at ? $user->created_at->format('M d, Y') : '-' }}</div>
-                        <div class="mt-2 text-xs text-gray-500 text-center">Username: {{ $user->username ?? '-' }}</div>
-                        <div class="mt-2 text-xs text-gray-500 text-center">Referred By: @if($user->referralReceived && $user->referralReceived->referrer){{ $user->referralReceived->referrer->name }}@else - @endif</div>
-                        <form action="{{ route('admin.users.suspend', $user) }}" method="POST" class="mt-8">
+                        @else
+                            <span style="color: #555;">No approved deposit found</span>
+                        @endif
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <form action="{{ route('admin.users.suspend', $user) }}" method="POST">
                             @csrf
                             @method('PATCH')
-                            <button type="submit" class="px-5 py-2 rounded bg-red-500 hover:bg-red-600 text-white font-semibold text-base w-full">Suspend</button>
+                            <button type="submit" class="px-3 py-1 rounded text-sm {{ $user->isSuspended() ? 'bg-yellow-600 hover:bg-yellow-700' : 'bg-red-600 hover:bg-red-700' }} text-white">
+                                {{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}
+                            </button>
                         </form>
-                    </div>
-                    <!-- Right Info Tabs -->
-                    <div class="w-2/3 px-8 py-8 relative">
-                        <button onclick="closeUserModal({{ $user->id }})" class="absolute top-6 right-8 text-gray-400 hover:text-gray-700 text-2xl font-light">&times;</button>
-                        <div class="border-b mb-6">
-                            <nav class="flex space-x-8" aria-label="Tabs">
-                                <button class="tab-link font-semibold text-gray-700 border-b-2 border-transparent py-2 px-1" onclick="showTab(this, 'profile-{{ $user->id }}')">Profile</button>
-                                <button class="tab-link font-semibold text-gray-700 border-b-2 border-transparent py-2 px-1" onclick="showTab(this, 'bank-{{ $user->id }}')">Bank</button>
-                                <button class="tab-link font-semibold text-gray-700 border-b-2 border-transparent py-2 px-1" onclick="showTab(this, 'investments-{{ $user->id }}')">Investments</button>
-                                <button class="tab-link font-semibold text-gray-700 border-b-2 border-transparent py-2 px-1" onclick="showTab(this, 'activity-{{ $user->id }}')">Activity</button>
-                            </nav>
-                        </div>
-                        <!-- Profile Tab -->
-                        <div id="profile-{{ $user->id }}" class="tab-content">
-                            <div class="grid grid-cols-2 gap-x-8 gap-y-3 mb-6">
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Name</span><span class="text-base font-medium">{{ $user->name }}</span></div>
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Email</span><span class="text-base font-medium">{{ $user->email }}</span></div>
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Username</span><span class="text-base font-medium">{{ $user->username ?? '-' }}</span></div>
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Account ID</span><span class="text-base font-medium">{{ $user->account_id }}</span></div>
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Role</span><span class="text-base font-medium">{{ ucfirst($user->role) }}</span></div>
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Joined</span><span class="text-base font-medium">{{ $user->created_at ? $user->created_at->format('M d, Y') : '-' }}</span></div>
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Status</span>
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $user->email_verified_at ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }} w-fit">
-                                        {{ $user->email_verified_at ? 'Verified' : 'Unverified' }}
-                                    </span>
-                                </div>
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Referred By</span>
-                                    @if($user->referralReceived && $user->referralReceived->referrer)
-                                        <span class="text-base font-medium">{{ $user->referralReceived->referrer->name }}</span>
-                                    @else
-                                        <span class="italic text-gray-400">Direct signup</span>
-                                    @endif
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Bank Tab -->
-                        <div id="bank-{{ $user->id }}" class="tab-content hidden">
-                            <div class="grid grid-cols-2 gap-x-8 gap-y-3 mb-6">
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Bank Name</span><span class="text-base font-medium">{{ $user->bank_name ?? '-' }}</span></div>
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Account Number</span><span class="text-base font-medium">{{ $user->account_number ?? '-' }}</span></div>
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Account Holder</span><span class="text-base font-medium">{{ $user->account_holder_name ?? '-' }}</span></div>
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Routing Number</span><span class="text-base font-medium">{{ $user->routing_number ?? '-' }}</span></div>
-                                <div><span class="block text-xs text-gray-500 uppercase font-semibold mb-1">SWIFT Code</span><span class="text-base font-medium">{{ $user->swift_code ?? '-' }}</span></div>
-                            </div>
-                        </div>
-                        <!-- Investments Tab -->
-                        <div id="investments-{{ $user->id }}" class="tab-content hidden">
-                            <div class="mb-3 font-semibold text-gray-700">Active Deposit: ${{ number_format($user->total_active_deposit ?? 0, 2) }}</div>
-                            <div class="mb-3 font-semibold text-gray-700">Balance: ${{ number_format($user->account_balance ?? 0, 2) }}</div>
-                            <div class="mb-3 font-semibold text-gray-700">Recent Deposit:
-                                @php
-                                    $recentDeposit = $user->transactions->where('type', 'deposit')->where('status', 'approved')->sortByDesc('processed_at')->first();
-                                @endphp
-                                @if($recentDeposit)
-                                    <div class="text-sm mb-1 text-gray-900">
-                                        <span class="font-semibold">Amount:</span> ${{ number_format($recentDeposit->amount, 2) }}<br>
-                                        <span class="font-semibold">Date:</span> {{ optional($recentDeposit->processed_at)->format('M d, Y H:i') }}<br>
-                                        <span class="font-semibold">Ref:</span> {{ $recentDeposit->reference ?? 'N/A' }}
-                                    </div>
-                                @else
-                                    <span class="text-gray-500">No approved deposit found</span>
-                                @endif
-                            </div>
-                        </div>
-                        <!-- Activity Tab -->
-                        <div id="activity-{{ $user->id }}" class="tab-content hidden">
-                            <div class="mb-3 font-semibold text-gray-700">Phone: <span class="font-normal">{{ $user->phone ?? '-' }}</span></div>
-                            <div class="mb-3 font-semibold text-gray-700">Address: <span class="font-normal">{{ $user->address ?? '-' }}</span></div>
-                        </div>
-                        <script>
-                        function showTab(btn, tabId) {
-                            const modal = btn.closest('.w-2\/3');
-                            modal.querySelectorAll('.tab-link').forEach(link => link.classList.remove('border-yellow-500', 'text-yellow-700'));
-                            btn.classList.add('border-yellow-500', 'text-yellow-700');
-                            modal.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
-                            modal.querySelector('#' + tabId).classList.remove('hidden');
-                        }
-                        // Default to Profile tab
-                        document.querySelectorAll('[id^="user-modal-"]').forEach(modal => {
-                            const firstTab = modal.querySelector('.tab-link');
-                            if (firstTab) firstTab.click();
-                        });
-                        </script>
+                        {{-- Upgrade logic: Only show upgrade buttons if not already on Capital Prime --}}
+                        @php
+                            $hasActiveBalance = ($user->account_balance ?? 0) > 0;
+                        @endphp
+                        @if($user->role !== 'admin' && !$user->isOnCapitalPrime())
+                            @if($user->totalInvestedAmount() >= 7000 && $hasActiveBalance && !$user->isOnCapitalPrime())
+                                <form action="{{ route('admin.users.upgrade-capital-prime', $user) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">Upgrade to Capital Prime</button>
+                                </form>
+                            @elseif($user->totalInvestedAmount() >= 900 && $hasActiveBalance && !$user->isOnGrowthPower())
+                                <form action="{{ route('admin.users.upgrade', $user) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">Upgrade to Growth Power</button>
+                                </form>
+                            @endif
+                        @endif
                     </div>
                 </div>
             </div>
