@@ -95,7 +95,7 @@
             </div>
             <div class="flex items-center gap-2">
                 <input type="text" placeholder="Search by name or email..."
-                       class="border border-gray-300 rounded-md px-3 py-1 text-sm w-64"
+                       class="border border-gray-300 rounded-md px-3 py-1 text-sm w-64" style="color: #111;"
                        id="searchInput">
             </div>
             <button onclick="resetFilters()" class="px-4 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-md text-sm">
@@ -251,18 +251,26 @@ document.addEventListener('DOMContentLoaded', function() {
         const searchValue = searchInput.value.toLowerCase();
 
         tableRows.forEach(row => {
-            const nameCell = row.querySelector('td:first-child .text-gray-900');
-            const emailCell = row.querySelector('td:first-child .text-gray-500');
-            const referredByCell = row.querySelector('td:nth-child(4)');
-            const referralBadge = row.querySelector('.bg-eni-yellow');
+            // Get the name and email from the first cell (name cell)
+            const nameCell = row.querySelector('td:first-child');
+            let name = '';
+            let email = '';
+            if (nameCell) {
+                // Try to extract name and email from the cell's text
+                const cellText = nameCell.textContent.toLowerCase();
+                name = cellText;
+                // Try to extract email if present in a data attribute or similar (customize if needed)
+                // If you want to add a hidden span with email, you can do so for more accuracy
+            }
+            // For now, only search by name (and email if you add it to the cell)
 
-            const name = nameCell ? nameCell.textContent.toLowerCase() : '';
-            const email = emailCell ? emailCell.textContent.toLowerCase() : '';
+            const referredByCell = row.querySelector('td:nth-child(5)');
             const hasReferrer = referredByCell && !referredByCell.textContent.includes('Direct signup');
+            const referralBadge = row.querySelector('.bg-eni-yellow');
             const isReferrer = referralBadge !== null;
 
             // Search filter
-            const matchesSearch = name.includes(searchValue) || email.includes(searchValue);
+            const matchesSearch = name.includes(searchValue);
 
             // Category filter
             let matchesFilter = true;
