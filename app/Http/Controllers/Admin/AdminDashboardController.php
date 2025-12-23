@@ -486,6 +486,7 @@ class AdminDashboardController extends Controller
         // 2. Newest registrations (created_at desc)
 
 
+
         $users = User::where('role', '!=', 'admin')
             ->with(['referralReceived.referrer', 'transactions'])
             ->withSum('transactions as total_deposits', 'amount')
@@ -493,26 +494,31 @@ class AdminDashboardController extends Controller
             ->withSum(['investments as total_active_deposit' => function ($query) {
                 $query->where('active', true);
             }], 'amount')
-            ->orderByDesc(
-                User::select('processed_at')
-                    ->from('transactions')
-                    ->whereColumn('user_id', 'users.id')
-                    ->where('type', 'deposit')
-                    ->where('status', 'approved')
-                    ->orderByDesc('processed_at')
-                    ->limit(1)
-            )
-            ->orderByDesc('created_at')
-            ->paginate(20);
+            ->get();
 
-        // Attach activeInvestments property for modal display
-        $users->setCollection(
-            $users->getCollection()->each(function($user) {
-                $user->activeInvestments = $user->investments()
-                    ->where('active', true)
-                    ->with('investmentPackage')
-                    ->get();
-            })
+        // Mark users with a new active deposit (created in the last 24 hours)
+        $now = now();
+        foreach ($users as $user) {
+            $user->has_new_active_deposit = $user->investments()
+                ->where('active', true)
+                ->where('started_at', '>=', $now->copy()->subDay())
+                ->exists();
+        }
+
+        // Sort users: new active deposit first, then by latest deposit, then by registration
+        $users = $users->sortByDesc(function($user) {
+            return [$user->has_new_active_deposit, optional($user->transactions->where('type', 'deposit')->where('status', 'approved')->sortByDesc('processed_at')->first())->processed_at, $user->created_at];
+        })->values();
+
+        // Paginate manually (20 per page)
+        $perPage = 20;
+        $page = request()->get('page', 1);
+        $users = new \Illuminate\Pagination\LengthAwarePaginator(
+            $users->forPage($page, $perPage),
+            $users->count(),
+            $perPage,
+            $page,
+            ['path' => request()->url(), 'query' => request()->query()]
         );
 
         // Attach activeInvestments property for modal display
