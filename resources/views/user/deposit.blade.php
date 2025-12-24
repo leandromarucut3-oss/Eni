@@ -112,7 +112,7 @@
                     <label class="block text-white/80 font-semibold mb-3">Payment Receipt (Optional)</label>
                     <input type="file" name="receipt" accept=".jpg,.jpeg,.png,.pdf"
                            class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-4 text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-eni-yellow file:text-eni-dark file:font-semibold hover:file:bg-yellow-400">
-                    <p class="text-white/60 text-sm mt-2">Upload proof of payment (JPG, PNG, PDF - Max 2MB)</p>
+                    <p class="text-white/60 text-sm mt-2">Upload proof of payment (JPG, PNG, PDF - Max 10MB)</p>
                 </div>
 
                 <!-- Submit Button -->

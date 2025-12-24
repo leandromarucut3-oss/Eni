@@ -310,7 +310,7 @@ class DashboardController extends Controller
                 'amount' => 'required|numeric|min:10',
                 'payment_method' => 'required|string',
                 'package_id' => 'nullable|exists:investment_packages,id',
-                'receipt' => 'nullable|file|mimetypes:image/jpeg,image/png,application/pdf|max:2048',
+                'receipt' => 'nullable|file|mimetypes:image/jpeg,image/png,application/pdf|max:10240',
                 'selected_bank' => 'nullable|string|in:landbank,bpi,rcbc'
             ]);
 
