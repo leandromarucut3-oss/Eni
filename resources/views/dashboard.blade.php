@@ -252,7 +252,7 @@
     }
 
     #congratsText {
-      animation: slideLeft 5s linear;
+      animation: slideLeft 10s linear;
       border-radius: 0 0 12px 12px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     }
@@ -888,10 +888,10 @@
           // Force a reflow to reset the animation
           void text.offsetWidth;
           // Re-apply animation
-          text.style.animation = 'slideLeft 5s linear';
+          text.style.animation = 'slideLeft 10s linear';
           
           // Wait for animation to complete then run next iteration
-          setTimeout(slideIteration, 5000);
+          setTimeout(slideIteration, 10000);
         } else {
           // After 4 slides, fade out and hide
           setTimeout(function() {
@@ -901,7 +901,7 @@
               container.classList.remove('fade-out');
               slideCount = 0; // Reset for next time
             }, 500); // Wait for fade out animation
-          }, 5000); // Wait for last slide to complete
+          }, 10000); // Wait for last slide to complete
         }
       }
 
