@@ -258,56 +258,6 @@
                         <button type="button" class="px-4 py-2 rounded text-sm {{ $user->isSuspended() ? 'bg-yellow-600 hover:bg-yellow-700' : 'bg-red-600 hover:bg-red-700' }} text-white font-semibold" onclick="openSuspendModal({{ $user->id }}, '{{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}', '{{ route('admin.users.suspend', $user) }}')">
                             {{ $user->isSuspended() ? 'Unsuspend' : 'Suspend' }}
                         </button>
-                        <!-- Suspend/Unsuspend Modal -->
-                        <div id="suspendModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center" style="display: none;">
-                            <div class="bg-white border border-gray-200 rounded-xl p-8 w-full max-w-md mx-auto shadow-2xl relative">
-                                <button onclick="closeSuspendModal()" class="absolute top-4 right-4 text-gray-500 hover:text-black text-2xl font-bold">&times;</button>
-                                <h3 id="modalTitle" class="text-xl font-bold text-eni-yellow mb-4">Suspend User</h3>
-                                <p id="modalMessage" class="text-gray-700 mb-6">To <span id="modalAction">suspend</span> this user, please enter your admin password:</p>
-                                <form id="suspendForm" method="POST">
-                                    @csrf
-                                    @method('PATCH')
-                                    <div class="mb-4">
-                                        <label for="suspensionPassword" class="block text-sm font-medium text-gray-700 mb-2">
-                                            Admin Password
-                                        </label>
-                                        <input type="password"
-                                               id="suspensionPassword"
-                                               name="admin_password"
-                                               class="w-full px-3 py-2 border border-gray-400 rounded text-gray-900 focus:outline-none focus:border-eni-yellow"
-                                               placeholder="Enter your admin password"
-                                               required>
-                                    </div>
-                                    <div class="flex justify-end space-x-3">
-                                        <button type="button"
-                                                onclick="closeSuspendModal()"
-                                                class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded">
-                                            Cancel
-                                        </button>
-                                        <button type="submit"
-                                                id="suspendButton"
-                                                class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded font-semibold">
-                                            <span id="modalActionBtn">Suspend</span>
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                        <script>
-                        function openSuspendModal(userId, action, formAction) {
-                            document.getElementById('suspendModal').style.display = 'flex';
-                            document.getElementById('modalTitle').textContent = action + ' User';
-                            document.getElementById('modalMessage').innerHTML = 'To <span id="modalAction">' + action.toLowerCase() + '</span> this user, please enter your admin password:';
-                            document.getElementById('modalActionBtn').textContent = action;
-                            document.getElementById('suspendForm').action = formAction;
-                            document.getElementById('suspensionPassword').value = '';
-                            setTimeout(function() { document.getElementById('suspensionPassword').focus(); }, 200);
-                        }
-                        function closeSuspendModal() {
-                            document.getElementById('suspendModal').style.display = 'none';
-                            document.getElementById('suspensionPassword').value = '';
-                        }
-                        </script>
                         @php $hasActiveBalance = ($user->account_balance ?? 0) > 0; @endphp
                         @if($user->role !== 'admin' && !$user->isOnCapitalPrime())
                             @if($user->totalInvestedAmount() >= 7000 && $hasActiveBalance && !$user->isOnCapitalPrime())
@@ -328,6 +278,42 @@
                 </div>
             </div>
             @endforeach
+
+            <!-- Suspend/Unsuspend Modal (Shared for all users) -->
+            <div id="suspendModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center" style="display: none;">
+                <div class="bg-white border border-gray-200 rounded-xl p-8 w-full max-w-md mx-auto shadow-2xl relative">
+                    <button onclick="closeSuspendModal()" class="absolute top-4 right-4 text-gray-500 hover:text-black text-2xl font-bold">&times;</button>
+                    <h3 id="modalTitle" class="text-xl font-bold text-eni-yellow mb-4">Suspend User</h3>
+                    <p id="modalMessage" class="text-gray-700 mb-6">To <span id="modalAction">suspend</span> this user, please enter your admin password:</p>
+                    <form id="suspendForm" method="POST">
+                        @csrf
+                        @method('PATCH')
+                        <div class="mb-4">
+                            <label for="suspensionPassword" class="block text-sm font-medium text-gray-700 mb-2">
+                                Admin Password
+                            </label>
+                            <input type="password"
+                                   id="suspensionPassword"
+                                   name="admin_password"
+                                   class="w-full px-3 py-2 border border-gray-400 rounded text-gray-900 focus:outline-none focus:border-eni-yellow"
+                                   placeholder="Enter your admin password"
+                                   required>
+                        </div>
+                        <div class="flex justify-end space-x-3">
+                            <button type="button"
+                                    onclick="closeSuspendModal()"
+                                    class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded">
+                                Cancel
+                            </button>
+                            <button type="submit"
+                                    id="suspendButton"
+                                    class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded font-semibold">
+                                <span id="modalActionBtn">Suspend</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         @else
             <div class="text-center py-12">
                 <div class="text-gray-500 text-lg">No users found.</div>
@@ -419,6 +405,22 @@ function closeUserModal(userId) {
         modal.classList.remove('flex');
         modal.style.display = 'none';
     }
+}
+
+// Suspend modal functions
+function openSuspendModal(userId, action, formAction) {
+    document.getElementById('suspendModal').style.display = 'flex';
+    document.getElementById('modalTitle').textContent = action + ' User';
+    document.getElementById('modalMessage').innerHTML = 'To <span id="modalAction">' + action.toLowerCase() + '</span> this user, please enter your admin password:';
+    document.getElementById('modalActionBtn').textContent = action;
+    document.getElementById('suspendForm').action = formAction;
+    document.getElementById('suspensionPassword').value = '';
+    setTimeout(function() { document.getElementById('suspensionPassword').focus(); }, 200);
+}
+
+function closeSuspendModal() {
+    document.getElementById('suspendModal').style.display = 'none';
+    document.getElementById('suspensionPassword').value = '';
 }
 </script>
 
