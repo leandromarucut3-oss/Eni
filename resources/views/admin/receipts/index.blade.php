@@ -72,7 +72,7 @@
                         <!-- Actions -->
                         <div class="flex items-center gap-3 pt-4 border-t border-white/10">
                             @if($transaction->receipt_path)
-                                <a href="{{ route('transaction.receipt.file', $transaction) }}" target="_blank"
+                                <a href="{{ route('admin.receipts.view', $transaction) }}" target="_blank"
                                    class="inline-flex items-center px-4 py-2 bg-blue-600/80 hover:bg-blue-600 text-white rounded-lg text-sm font-medium transition-colors">
                                     <i class="fas fa-eye mr-2"></i>View Receipt
                                 </a>

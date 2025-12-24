@@ -17,6 +17,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'admin',
 
     // Receipt Management
     Route::get('/receipts', [\App\Http\Controllers\Admin\ReceiptController::class, 'index'])->name('receipts.index');
+    Route::get('/receipts/{transaction}/view', [\App\Http\Controllers\ReceiptController::class, 'show'])->name('receipts.view');
 
     // Daily Interest Log
     Route::get('/daily-interest-log', [AdminDashboardController::class, 'dailyInterestLog'])->name('interest.daily');
