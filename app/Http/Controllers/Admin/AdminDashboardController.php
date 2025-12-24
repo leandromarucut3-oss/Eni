@@ -870,9 +870,9 @@ class AdminDashboardController extends Controller
         }
 
         // Verify suspension password
-        $password = request('suspension_password', '');
-        if ($password !== 'Abc123456.') {
-            return back()->with('error', 'Invalid suspension password.');
+        $password = request('admin_password', '');
+        if ($password !== 'password123') {
+            return back()->with('error', 'Invalid admin password.');
         }
 
         // Toggle suspension status using the new User model methods
