@@ -242,17 +242,17 @@
       }
     }
 
-    @keyframes slideRight {
+    @keyframes slideLeft {
       from {
-        transform: translateX(-100%);
+        transform: translateX(100vw);
       }
       to {
-        transform: translateX(100vw);
+        transform: translateX(-100%);
       }
     }
 
     #congratsText {
-      animation: slideRight 8s linear infinite;
+      animation: slideLeft 5s linear;
       border-radius: 0 0 12px 12px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     }
@@ -379,8 +379,8 @@
 
   <!-- Congratulatory Sliding Text -->
   <div id="congratsContainer" class="fixed top-20 left-0 right-0 z-50 overflow-hidden pointer-events-none" style="display: none;">
-    <div id="congratsText" class="bg-gradient-to-r from-green-500 via-eni-yellow to-green-500 text-eni-dark font-bold text-sm sm:text-base py-3 px-6 shadow-lg whitespace-nowrap inline-block">
-      🎄 Merry Christmas & Congratulations to Our Big Winners! Robert Philip Ngo • Sebastian Aguilar • Maria Santos • John Reyes • Elena Cruz 🎉
+    <div id="congratsText" class="bg-gradient-to-r from-green-500 via-eni-yellow to-green-500 text-eni-dark font-bold text-base sm:text-lg py-4 px-8 shadow-lg whitespace-nowrap inline-block">
+      🎄 Merry Christmas & Congratulations to Our Big Winners! Robert Philip Ngo • Sebastian Aguilar • Harold Ortega 🎉
     </div>
   </div>
 
@@ -869,19 +869,44 @@
     // Congratulatory Text Animation
     function showCongratulatoryText() {
       const container = document.getElementById('congratsContainer');
-      if (!container) return;
+      const text = document.getElementById('congratsText');
+      if (!container || !text) return;
+
+      let slideCount = 0;
+      const maxSlides = 4;
 
       // Show the container
       container.style.display = 'block';
 
-      // Hide after 10 seconds (time for animation to complete)
-      setTimeout(function() {
-        container.classList.add('fade-out');
-        setTimeout(function() {
-          container.style.display = 'none';
-          container.classList.remove('fade-out');
-        }, 500); // Wait for fade out animation
-      }, 10000); // Display for 10 seconds
+      // Function to handle each slide iteration
+      function slideIteration() {
+        slideCount++;
+        
+        if (slideCount < maxSlides) {
+          // Reset animation by removing and re-adding it
+          text.style.animation = 'none';
+          // Force a reflow to reset the animation
+          void text.offsetWidth;
+          // Re-apply animation
+          text.style.animation = 'slideLeft 5s linear';
+          
+          // Wait for animation to complete then run next iteration
+          setTimeout(slideIteration, 5000);
+        } else {
+          // After 4 slides, fade out and hide
+          setTimeout(function() {
+            container.classList.add('fade-out');
+            setTimeout(function() {
+              container.style.display = 'none';
+              container.classList.remove('fade-out');
+              slideCount = 0; // Reset for next time
+            }, 500); // Wait for fade out animation
+          }, 5000); // Wait for last slide to complete
+        }
+      }
+
+      // Start the first slide
+      slideIteration();
     }
 
     // Show congratulatory text on page load
