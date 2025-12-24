@@ -2847,7 +2847,8 @@
 
             // Add the receipt file if selected
             if (receiptInput.files.length > 0) {
-                formData.set('receipt', receiptInput.files[0]);
+                // Use append() instead of set() for better browser compatibility with files
+                formData.append('receipt', receiptInput.files[0], receiptInput.files[0].name);
             }
 
             // Submit via fetch

@@ -315,8 +315,9 @@ class DashboardController extends Controller
             ]);
 
             $user = Auth::user();
-
-            // If package_id is provided, validate investment amount against package limits
+            
+            // Fetch package once if package_id is provided, to avoid redundant queries
+            $package = null;
             if ($request->package_id) {
                 $package = InvestmentPackage::findOrFail($request->package_id);
                 \Log::info('Package found', ['package' => $package->toArray()]);
@@ -415,8 +416,9 @@ class DashboardController extends Controller
                 $reference .= ' (' . $bankNames[$request->selected_bank] . ')';
             }
 
-            $description = $request->package_id
-                ? 'Investment in ' . InvestmentPackage::find($request->package_id)->name . ' package'
+            // Build description - reuse the package we already fetched
+            $description = $package
+                ? 'Investment in ' . $package->name . ' package'
                 : 'Deposit request - awaiting approval';
 
 
@@ -436,7 +438,7 @@ class DashboardController extends Controller
             }
 
             // Wrap critical operations in a DB transaction to keep state consistent
-            $result = DB::transaction(function () use ($user, $request, $reference, $description, $isAccountBalancePayment, $receiptPath, $receiptMime, $receiptSize, $receiptChecksum, $receiptUploadedAt) {
+            $result = DB::transaction(function () use ($user, $request, $reference, $description, $isAccountBalancePayment, $receiptPath, $receiptMime, $receiptSize, $receiptChecksum, $receiptUploadedAt, $package) {
                 // If paying from account balance, deduct before creating transaction to avoid approved transactions on insufficient funds
                 if ($isAccountBalancePayment) {
                     // Use an atomic conditional decrement to avoid race conditions where
@@ -468,8 +470,8 @@ class DashboardController extends Controller
                     'processed_at' => $isAccountBalancePayment ? now() : null,
                 ]);
 
-                // Create notification for deposit submission
-                $packageName = $request->package_id ? InvestmentPackage::find($request->package_id)->name : null;
+                // Create notification for deposit submission - reuse the package we already fetched
+                $packageName = $package ? $package->name : null;
                 $notificationTitle = $isAccountBalancePayment ? 'Investment Activated' : 'Deposit Submitted';
                 $notificationMessage = $isAccountBalancePayment 
                     ? 'Your investment of $' . number_format($request->amount, 2) . ($packageName ? ' in ' . $packageName . ' package' : '') . ' has been activated successfully.'
@@ -497,12 +499,11 @@ class DashboardController extends Controller
                 }
 
                 // If this is a package investment, create the investment record (auto-approved if account balance)
-                if ($request->package_id) {
-                    $package = InvestmentPackage::find($request->package_id);
+                if ($package) {
                     $isAutoApproved = $isAccountBalancePayment ? true : false;
 
                     $investment = $user->investments()->create([
-                        'investment_package_id' => $request->package_id,
+                        'investment_package_id' => $package->id,
                         'amount' => $request->amount,
                         'daily_shares_rate' => $package->daily_shares_rate,
                         'remaining_days' => $package->effective_days,
@@ -871,8 +872,14 @@ class DashboardController extends Controller
             ])->withInput();
         }
 
+        // Fetch package once if needed, before the transaction
+        $package = null;
+        if ($request->package_id) {
+            $package = InvestmentPackage::findOrFail($request->package_id);
+        }
+
         try {
-            \DB::transaction(function () use ($user, $recipient, $amount, $request) {
+            \DB::transaction(function () use ($user, $recipient, $amount, $request, $package) {
                 // Deduct from sender
                 $user->decrement('account_balance', $amount);
 
@@ -923,9 +930,7 @@ class DashboardController extends Controller
                 ]);
 
                 // If package_id is provided, create investment automatically
-                if ($request->package_id) {
-                    $package = InvestmentPackage::findOrFail($request->package_id);
-
+                if ($package) {
                     // Validate investment amount against package limits
                     if ($amount >= $package->min_amount && $amount <= $package->max_amount) {
                         // Create investment for recipient (automatically active since paid from transfer)
@@ -971,8 +976,8 @@ class DashboardController extends Controller
                 'description' => $request->description,
                 'date' => now()->format('M d, Y'),
                 'time' => now()->format('H:i:s'),
-                'package_investment' => $request->package_id ? true : false,
-                'package_name' => $request->package_id ? InvestmentPackage::find($request->package_id)->name : null
+                'package_investment' => $package ? true : false,
+                'package_name' => $package ? $package->name : null
             ];
 
             return redirect()->route('dashboard.transfer')
