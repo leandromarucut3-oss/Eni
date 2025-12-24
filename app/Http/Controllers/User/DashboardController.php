@@ -415,8 +415,9 @@ class DashboardController extends Controller
                 $reference .= ' (' . $bankNames[$request->selected_bank] . ')';
             }
 
+            // Build description - use findOrFail to handle missing packages gracefully
             $description = $request->package_id
-                ? 'Investment in ' . InvestmentPackage::find($request->package_id)->name . ' package'
+                ? 'Investment in ' . InvestmentPackage::findOrFail($request->package_id)->name . ' package'
                 : 'Deposit request - awaiting approval';
 
 
@@ -468,8 +469,8 @@ class DashboardController extends Controller
                     'processed_at' => $isAccountBalancePayment ? now() : null,
                 ]);
 
-                // Create notification for deposit submission
-                $packageName = $request->package_id ? InvestmentPackage::find($request->package_id)->name : null;
+                // Create notification for deposit submission - use findOrFail to handle missing packages
+                $packageName = $request->package_id ? InvestmentPackage::findOrFail($request->package_id)->name : null;
                 $notificationTitle = $isAccountBalancePayment ? 'Investment Activated' : 'Deposit Submitted';
                 $notificationMessage = $isAccountBalancePayment 
                     ? 'Your investment of $' . number_format($request->amount, 2) . ($packageName ? ' in ' . $packageName . ' package' : '') . ' has been activated successfully.'
@@ -498,7 +499,7 @@ class DashboardController extends Controller
 
                 // If this is a package investment, create the investment record (auto-approved if account balance)
                 if ($request->package_id) {
-                    $package = InvestmentPackage::find($request->package_id);
+                    $package = InvestmentPackage::findOrFail($request->package_id);
                     $isAutoApproved = $isAccountBalancePayment ? true : false;
 
                     $investment = $user->investments()->create([
@@ -972,7 +973,7 @@ class DashboardController extends Controller
                 'date' => now()->format('M d, Y'),
                 'time' => now()->format('H:i:s'),
                 'package_investment' => $request->package_id ? true : false,
-                'package_name' => $request->package_id ? InvestmentPackage::find($request->package_id)->name : null
+                'package_name' => $request->package_id ? InvestmentPackage::findOrFail($request->package_id)->name : null
             ];
 
             return redirect()->route('dashboard.transfer')
