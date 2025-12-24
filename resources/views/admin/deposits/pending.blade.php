@@ -77,7 +77,7 @@
                         <!-- Action Buttons -->
                         <div class="flex items-center space-x-3">
                             @if($deposit->receipt_path)
-                                <a href="{{ route('transaction.receipt.file', $deposit) }}" target="_blank"
+                                <a href="{{ route('admin.receipts.view', $deposit) }}" target="_blank"
                                    class="bg-white/10 hover:bg-white/20 border border-white/20 text-white/80 px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center">
                                     <i class="fas fa-eye mr-2 text-white/60"></i>View Receipt
                                 </a>
