@@ -380,7 +380,7 @@
   <!-- Congratulatory Sliding Text -->
   <div id="congratsContainer" class="fixed top-20 left-0 right-0 z-50 overflow-hidden pointer-events-none" style="display: none;">
     <div id="congratsText" class="bg-gradient-to-r from-green-500 via-eni-yellow to-green-500 text-eni-dark font-bold text-sm sm:text-base py-3 px-6 shadow-lg whitespace-nowrap inline-block">
-      🎉 Congratulations {{ Auth::user()->name }}! You're doing amazing with your investments! Keep up the great work! 🎉
+      🎄 Merry Christmas & Congratulations to Our Big Winners! Robert Philip Ngo • Sebastian Aguilar • Maria Santos • John Reyes • Elena Cruz 🎉
     </div>
   </div>
 
