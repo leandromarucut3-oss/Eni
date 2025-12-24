@@ -225,6 +225,51 @@
     #floatingNav > div {
       max-width: calc(100vw - 2rem);
     }
+
+    /* Congratulatory Sliding Text Styles */
+    #congratsContainer {
+      animation: slideDown 0.5s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideRight {
+      from {
+        transform: translateX(-100%);
+      }
+      to {
+        transform: translateX(100vw);
+      }
+    }
+
+    #congratsText {
+      animation: slideRight 8s linear infinite;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Fade out animation */
+    @keyframes fadeOut {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+
+    .fade-out {
+      animation: fadeOut 0.5s ease-out forwards;
+    }
   </style>
 </head>
 <body class="bg-eni-charcoal min-h-screen text-white flex flex-col pb-20 sm:pb-8">
@@ -331,6 +376,13 @@
 
   <!-- Christmas Snowfall Effect -->
   <div class="christmas-snowfall" id="snowContainer"></div>
+
+  <!-- Congratulatory Sliding Text -->
+  <div id="congratsContainer" class="fixed top-20 left-0 right-0 z-50 overflow-hidden pointer-events-none" style="display: none;">
+    <div id="congratsText" class="bg-gradient-to-r from-green-500 via-eni-yellow to-green-500 text-eni-dark font-bold text-sm sm:text-base py-3 px-6 shadow-lg whitespace-nowrap inline-block">
+      🎄 Merry Christmas & Congratulations to Our Big Winners! Robert Philip Ngo • Sebastian Aguilar • Maria Santos • John Reyes • Elena Cruz 🎉
+    </div>
+  </div>
 
   <!-- Hero Balance Card - Optimized Compact Design -->
   <section class="px-4 sm:px-6 mt-4">
@@ -813,6 +865,33 @@
 
     // Initialize snowflakes on page load
     document.addEventListener('DOMContentLoaded', createSnowflakes);
+
+    // Congratulatory Text Animation
+    function showCongratulatoryText() {
+      const container = document.getElementById('congratsContainer');
+      if (!container) return;
+
+      // Show the container
+      container.style.display = 'block';
+
+      // Hide after 10 seconds (time for animation to complete)
+      setTimeout(function() {
+        container.classList.add('fade-out');
+        setTimeout(function() {
+          container.style.display = 'none';
+          container.classList.remove('fade-out');
+        }, 500); // Wait for fade out animation
+      }, 10000); // Display for 10 seconds
+    }
+
+    // Show congratulatory text on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      // Show immediately on load
+      setTimeout(showCongratulatoryText, 1000); // Show after 1 second
+
+      // Show every minute (60000 milliseconds)
+      setInterval(showCongratulatoryText, 60000);
+    });
   </script>
 
   <!-- Attendance Modal Component -->
