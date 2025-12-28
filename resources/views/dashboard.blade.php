@@ -377,12 +377,6 @@
   <!-- Christmas Snowfall Effect -->
   <div class="christmas-snowfall" id="snowContainer"></div>
 
-  <!-- Congratulatory Sliding Text -->
-  <div id="congratsContainer" class="fixed top-20 left-0 right-0 z-50 overflow-hidden pointer-events-none" style="display: none;">
-    <div id="congratsText" class="bg-gradient-to-r from-green-500 via-eni-yellow to-green-500 text-eni-dark font-bold text-base sm:text-lg py-4 px-8 shadow-lg whitespace-nowrap inline-block">
-      🎄 Merry Christmas & Congratulations to Our Big Winners! Robert Philip Ngo • Sebastian Aguilar • Harold Ortega 🎉
-    </div>
-  </div>
 
   <!-- Hero Balance Card - Optimized Compact Design -->
   <section class="px-4 sm:px-6 mt-4">
