@@ -482,8 +482,8 @@ class AdminDashboardController extends Controller
     public function manageUsers()
     {
         // Get all users without pagination, sorted by:
-        // 1. Latest approved deposit (processed_at desc)
-        // 2. Newest registrations (created_at desc)
+        // 1. Users with new deposits (approved deposits in last 24 hours) - top priority
+        // 2. Chronological order by registration date (newest first)
 
 
 
