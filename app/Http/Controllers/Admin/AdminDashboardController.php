@@ -497,19 +497,43 @@ class AdminDashboardController extends Controller
             ->get();
 
 
-        // Mark users with a new active deposit (created in the last 24 hours) and new user (registered in last 24 hours)
+        // Mark users with a new deposit (approved in the last 24 hours) and new user (registered in last 24 hours)
         $now = now();
         foreach ($users as $user) {
+            // Check for new deposits: approved deposits with processed_at in last 24 hours
+            $user->has_new_deposit = $user->transactions
+                ->where('type', 'deposit')
+                ->where('status', 'approved')
+                ->filter(function($transaction) use ($now) {
+                    return $transaction->processed_at && $transaction->processed_at->greaterThanOrEqualTo($now->copy()->subDay());
+                })
+                ->isNotEmpty();
+            
+            // Keep existing check for new active investments (for display badge)
             $user->has_new_active_deposit = $user->investments()
                 ->where('active', true)
                 ->where('started_at', '>=', $now->copy()->subDay())
                 ->exists();
+            
             $user->is_new_user = $user->created_at && $user->created_at->greaterThanOrEqualTo($now->copy()->subDay());
         }
 
-        // Sort users: new active deposit first, then by latest deposit, then by registration
-        $users = $users->sortByDesc(function($user) {
-            return [$user->has_new_active_deposit, optional($user->transactions->where('type', 'deposit')->where('status', 'approved')->sortByDesc('processed_at')->first())->processed_at, $user->created_at];
+        // Sort users: new deposits first (last 24h), then chronologically by registration (newest first)
+        $users = $users->sort(function($a, $b) {
+            // First priority: users with new deposits go to top
+            if ($a->has_new_deposit && !$b->has_new_deposit) {
+                return -1;
+            }
+            if (!$a->has_new_deposit && $b->has_new_deposit) {
+                return 1;
+            }
+            
+            // Second priority: sort by registration date (newest first)
+            if ($a->created_at && $b->created_at) {
+                return $b->created_at->timestamp <=> $a->created_at->timestamp;
+            }
+            
+            return 0;
         })->values();
 
         // Paginate manually (20 per page)

@@ -122,7 +122,7 @@
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
                         @foreach($users as $user)
-                        <tr class="cursor-pointer hover:bg-gray-100 {{ $user->has_new_active_deposit ? 'bg-green-50' : '' }}" style="color: #111;" onclick="openUserModal({{ $user->id }})">
+                        <tr class="cursor-pointer hover:bg-gray-100 {{ $user->has_new_deposit ? 'bg-green-50' : '' }}" style="color: #111;" onclick="openUserModal({{ $user->id }})">
                             <td class="px-6 py-4 whitespace-nowrap">
                                 {{ $user->name }}
                                 @if($user->is_new_user)
@@ -133,7 +133,7 @@
                             <td class="px-6 py-4 whitespace-nowrap">${{ number_format($user->account_balance ?? 0, 2) }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 ${{ number_format($user->total_active_deposit ?? 0, 2) }}
-                                @if($user->has_new_active_deposit)
+                                @if($user->has_new_deposit)
                                     <span class="ml-2 inline-block px-2 py-1 text-xs font-semibold rounded bg-green-200 text-green-800">New Deposit</span>
                                 @endif
                             </td>
