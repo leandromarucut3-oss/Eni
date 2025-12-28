@@ -499,23 +499,25 @@ class AdminDashboardController extends Controller
 
         // Mark users with a new deposit (approved in the last 24 hours) and new user (registered in last 24 hours)
         $now = now();
+        $oneDayAgo = $now->copy()->subDay();
+        
         foreach ($users as $user) {
             // Check for new deposits: approved deposits with processed_at in last 24 hours
             $user->has_new_deposit = $user->transactions
                 ->where('type', 'deposit')
                 ->where('status', 'approved')
-                ->filter(function($transaction) use ($now) {
-                    return $transaction->processed_at && $transaction->processed_at->greaterThanOrEqualTo($now->copy()->subDay());
+                ->filter(function($transaction) use ($oneDayAgo) {
+                    return $transaction->processed_at && $transaction->processed_at->greaterThanOrEqualTo($oneDayAgo);
                 })
                 ->isNotEmpty();
             
             // Keep existing check for new active investments (for display badge)
             $user->has_new_active_deposit = $user->investments()
                 ->where('active', true)
-                ->where('started_at', '>=', $now->copy()->subDay())
+                ->where('started_at', '>=', $oneDayAgo)
                 ->exists();
             
-            $user->is_new_user = $user->created_at && $user->created_at->greaterThanOrEqualTo($now->copy()->subDay());
+            $user->is_new_user = $user->created_at && $user->created_at->greaterThanOrEqualTo($oneDayAgo);
         }
 
         // Sort users: new deposits first (last 24h), then chronologically by registration (newest first)
