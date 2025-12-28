@@ -511,12 +511,6 @@ class AdminDashboardController extends Controller
                 })
                 ->isNotEmpty();
             
-            // Keep existing check for new active investments (for display badge)
-            $user->has_new_active_deposit = $user->investments()
-                ->where('active', true)
-                ->where('started_at', '>=', $oneDayAgo)
-                ->exists();
-            
             $user->is_new_user = $user->created_at && $user->created_at->greaterThanOrEqualTo($oneDayAgo);
         }
 
