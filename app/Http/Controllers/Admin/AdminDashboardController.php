@@ -481,12 +481,7 @@ class AdminDashboardController extends Controller
      */
     public function manageUsers()
     {
-        // Get all users without pagination, sorted by:
-        // 1. Latest approved deposit (processed_at desc)
-        // 2. Newest registrations (created_at desc)
-
-
-
+        // Get all users except admins, with related data
         $users = User::where('role', '!=', 'admin')
             ->with(['referralReceived.referrer', 'transactions'])
             ->withSum('transactions as total_deposits', 'amount')
@@ -496,20 +491,27 @@ class AdminDashboardController extends Controller
             }], 'amount')
             ->get();
 
-
-        // Mark users with a new active deposit (created in the last 24 hours) and new user (registered in last 24 hours)
         $now = now();
+        // Mark users with a new active deposit (created in the last 24 hours)
         foreach ($users as $user) {
             $user->has_new_active_deposit = $user->investments()
                 ->where('active', true)
                 ->where('started_at', '>=', $now->copy()->subDay())
                 ->exists();
+            // Optionally, mark new user (not used in sort, but available)
             $user->is_new_user = $user->created_at && $user->created_at->greaterThanOrEqualTo($now->copy()->subDay());
         }
 
-        // Sort users: new active deposit first, then by latest deposit, then by registration
+        // Sort users:
+        // 1. Users with a new active deposit in the last 24 hours (on top)
+        // 2. Then by latest approved deposit (processed_at desc)
+        // 3. Then by registration date (created_at desc)
         $users = $users->sortByDesc(function($user) {
-            return [$user->has_new_active_deposit, optional($user->transactions->where('type', 'deposit')->where('status', 'approved')->sortByDesc('processed_at')->first())->processed_at, $user->created_at];
+            return [
+                $user->has_new_active_deposit ? 1 : 0,
+                optional($user->transactions->where('type', 'deposit')->where('status', 'approved')->sortByDesc('processed_at')->first())->processed_at,
+                $user->created_at
+            ];
         })->values();
 
         // Paginate manually (20 per page)
@@ -541,6 +543,7 @@ class AdminDashboardController extends Controller
             ->count();
         $referralRate = $totalUsers > 0 ? ($referredUsers / $totalUsers) * 100 : 0;
 
+        // Return the view with sorted and marked users
         return view('admin.users.manage', compact('users', 'totalUsers', 'referredUsers', 'activeReferrers', 'referralRate'));
     }
 
