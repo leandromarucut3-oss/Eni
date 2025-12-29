@@ -482,7 +482,6 @@ class AdminDashboardController extends Controller
     public function manageUsers()
     {
         // Get all users and sort chronologically from newest to oldest by registration date
-
         $users = User::where('role', '!=', 'admin')
             ->with(['referralReceived.referrer', 'transactions'])
             ->withSum('transactions as total_deposits', 'amount')
@@ -491,7 +490,6 @@ class AdminDashboardController extends Controller
                 $query->where('active', true);
             }], 'amount')
             ->get();
-
 
         // Mark users with a new active deposit (created in the last 24 hours) and new user (registered in last 24 hours)
         $now = now();
