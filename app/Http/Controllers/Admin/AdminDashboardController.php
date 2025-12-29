@@ -481,11 +481,7 @@ class AdminDashboardController extends Controller
      */
     public function manageUsers()
     {
-        // Get all users without pagination, sorted by:
-        // 1. Latest approved deposit (processed_at desc)
-        // 2. Newest registrations (created_at desc)
-
-
+        // Get all users and sort chronologically from newest to oldest by registration date
 
         $users = User::where('role', '!=', 'admin')
             ->with(['referralReceived.referrer', 'transactions'])
@@ -507,10 +503,8 @@ class AdminDashboardController extends Controller
             $user->is_new_user = $user->created_at && $user->created_at->greaterThanOrEqualTo($now->copy()->subDay());
         }
 
-        // Sort users: new active deposit first, then by latest deposit, then by registration
-        $users = $users->sortByDesc(function($user) {
-            return [$user->has_new_active_deposit, optional($user->transactions->where('type', 'deposit')->where('status', 'approved')->sortByDesc('processed_at')->first())->processed_at, $user->created_at];
-        })->values();
+        // Sort users chronologically from newest to oldest (by registration date)
+        $users = $users->sortByDesc('created_at')->values();
 
         // Paginate manually (20 per page)
         $perPage = 20;
