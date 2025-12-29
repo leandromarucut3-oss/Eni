@@ -528,17 +528,6 @@ class AdminDashboardController extends Controller
             return 0;
         })->values();
 
-        // Paginate manually (20 per page)
-        $perPage = 20;
-        $page = request()->get('page', 1);
-        $users = new \Illuminate\Pagination\LengthAwarePaginator(
-            $users->forPage($page, $perPage),
-            $users->count(),
-            $perPage,
-            $page,
-            ['path' => request()->url(), 'query' => request()->query()]
-        );
-
         // Attach activeInvestments property for modal display
         $users->each(function($user) {
             $user->activeInvestments = $user->investments()
@@ -557,7 +546,7 @@ class AdminDashboardController extends Controller
             ->count();
         $referralRate = $totalUsers > 0 ? ($referredUsers / $totalUsers) * 100 : 0;
 
-        // Return the view with sorted and marked users
+        // Return the view with sorted and marked users (all on one page)
         return view('admin.users.manage', compact('users', 'totalUsers', 'referredUsers', 'activeReferrers', 'referralRate'));
     }
 
