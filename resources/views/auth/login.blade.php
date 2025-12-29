@@ -258,6 +258,26 @@
     
     <div class="login-container">
         <div class="login-card">
+                        <!-- Location/IP Permission Notice -->
+                        <div id="ip-permission-notice" style="background:rgba(255,205,0,0.12);border:1px solid #FFCD00;color:#0B2241;padding:12px 16px;border-radius:8px;margin-bottom:18px;font-size:14px;display:block;text-align:center;">
+                            <strong>Notice:</strong> For your security, we collect your IP address on login to help monitor for unusual activity. <br>
+                            By signing in, you consent to this. <br>
+                            <span id="geo-permission-message"></span>
+                        </div>
+                <script>
+                // Optionally ask for geolocation permission (browser support)
+                window.addEventListener('DOMContentLoaded', function() {
+                    if (navigator.geolocation) {
+                        navigator.geolocation.getCurrentPosition(function(position) {
+                            document.getElementById('geo-permission-message').textContent = 'Location access granted.';
+                        }, function(error) {
+                            document.getElementById('geo-permission-message').textContent = 'Location access denied or unavailable.';
+                        });
+                    } else {
+                        document.getElementById('geo-permission-message').textContent = 'Location access not supported by your browser.';
+                    }
+                });
+                </script>
             <!-- ENI Logo -->
             <div class="eni-logo">
                 <img src="{{ asset('images/eni-logo.svg') }}" alt="ENI Logo" />
