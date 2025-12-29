@@ -156,9 +156,6 @@
                 </table>
             </div>
         </div>
-        <div class="w-full flex justify-center bg-white py-4 border-t">
-            {{ $users->links() }}
-        </div>
             <!-- User Modals -->
             @foreach($users as $user)
             <div id="user-modal-{{ $user->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-50">
