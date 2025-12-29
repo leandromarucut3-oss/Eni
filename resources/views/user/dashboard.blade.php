@@ -39,17 +39,7 @@
             </div>
 
             <!-- Main Primary CTA (Above Fold) -->
-            <div class="mb-8 bg-gradient-to-r from-eni-yellow to-yellow-500 text-eni-dark p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h2 class="text-2xl font-bold mb-2">Grow Your $@money($stats['account_balance']) Balance Now</h2>
-                        <p class="text-eni-dark/80">Start investing in high-yield packages or fuel franchises</p>
-                    </div>
-                    <a href="{{ route('investments.index') }}" class="bg-eni-dark text-eni-yellow px-6 py-3 rounded-lg font-semibold hover:bg-black transition-colors whitespace-nowrap ml-4">
-                        Browse Packages →
-                    </a>
-                </div>
-            </div>
+            <!-- Removed congratulatory/sliding text section as requested -->
 
             <!-- Stats Cards with Real-Time Animation -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">

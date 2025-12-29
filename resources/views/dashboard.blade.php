@@ -440,27 +440,7 @@
     </div>
   </section>
 
-  <!-- Christmas Investment Banner -->
-  <section class="px-4 sm:px-6 mt-6">
-    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/30 text-white relative" style="background-image: url('{{ asset('christmas.png') }}'); min-height: 180px;">
-      <div class="absolute inset-0 bg-black/60"></div>
-      <div class="p-4 sm:p-5 relative z-10">
-        <div class="flex items-start gap-3 mb-3">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-eni-yellow/30 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
-            <i class="fas fa-gift text-xl sm:text-2xl text-eni-yellow drop-shadow-lg"></i>
-          </div>
-          <div class="flex-1">
-            <h3 class="text-lg sm:text-xl font-bold text-eni-yellow leading-tight drop-shadow-lg">Holiday Investment Promo</h3>
-          </div>
-        </div>
-        <p class="text-xs sm:text-sm text-white leading-snug mb-3 pl-1 drop-shadow-md">Celebrate the season with exclusive investment packages. Don't miss our special holiday offers and bonuses!</p>
-        <a href="{{ route('dashboard.packages') }}" class="inline-flex items-center gap-2 bg-blue-900 text-white px-5 sm:px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-blue-800 hover:shadow-lg active:scale-95 transition-all shadow-lg">
-          <i class="fas fa-arrow-right text-xs"></i>
-          Check Promo
-        </a>
-      </div>
-    </div>
-  </section>
+  <!-- Christmas Investment Banner removed as requested -->
 
   <!-- ENI Card -->
   <section class="px-4 sm:px-6 mt-6">

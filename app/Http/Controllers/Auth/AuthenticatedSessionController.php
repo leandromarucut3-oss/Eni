@@ -48,8 +48,11 @@ class AuthenticatedSessionController extends Controller
 
         $user = Auth::user();
 
-        // Update last login timestamp
-        $user->update(['last_login_at' => now()]);
+        // Update last login timestamp and IP address
+        $user->update([
+            'last_login_at' => now(),
+            'last_login_ip' => $request->ip(),
+        ]);
 
         // Redirect admin users to admin dashboard
         if ($user->role === 'admin') {
