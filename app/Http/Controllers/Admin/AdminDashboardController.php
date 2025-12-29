@@ -484,9 +484,6 @@ class AdminDashboardController extends Controller
         // Get all users without pagination, sorted by:
         // 1. Users with new deposits (approved deposits in last 24 hours) - top priority
         // 2. Chronological order by registration date (newest first)
-
-
-
         $users = User::where('role', '!=', 'admin')
             ->with(['referralReceived.referrer', 'transactions'])
             ->withSum('transactions as total_deposits', 'amount')
@@ -495,7 +492,6 @@ class AdminDashboardController extends Controller
                 $query->where('active', true);
             }], 'amount')
             ->get();
-
 
         // Mark users with a new deposit (approved in the last 24 hours) and new user (registered in last 24 hours)
         $now = now();
@@ -561,6 +557,7 @@ class AdminDashboardController extends Controller
             ->count();
         $referralRate = $totalUsers > 0 ? ($referredUsers / $totalUsers) * 100 : 0;
 
+        // Return the view with sorted and marked users
         return view('admin.users.manage', compact('users', 'totalUsers', 'referredUsers', 'activeReferrers', 'referralRate'));
     }
 

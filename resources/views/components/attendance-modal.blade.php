@@ -1,31 +1,29 @@
 <!-- Attendance Modal Component -->
 <div id="attendance-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
-    <div class="flex items-center justify-center min-h-screen p-4">
-        <div class="bg-gradient-to-br from-eni-dark/95 to-eni-charcoal/95 backdrop-blur-xl border border-eni-yellow/20 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl shadow-eni-yellow/10">
-            <!-- Header -->
-            <div class="bg-gradient-to-r from-eni-yellow/20 to-eni-yellow/10 p-6 border-b border-eni-yellow/10">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 bg-eni-yellow/20 border border-eni-yellow/30 rounded-xl flex items-center justify-center">
-                            <svg class="w-7 h-7 text-eni-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h2 class="text-2xl font-bold text-white">Daily Attendance</h2>
-                            <p class="text-white/70">You've earned a raffle ticket for the iPhone Air! 📱🎫</p>
-                        </div>
-                    </div>
-                    <button onclick="closeAttendanceModal()" class="text-white/60 hover:text-eni-yellow transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+    <div class="flex items-center justify-center min-h-screen p-2 sm:p-4">
+        <div class="bg-gradient-to-br from-eni-dark/95 to-eni-charcoal/95 backdrop-blur-xl border border-eni-yellow/20 rounded-3xl max-w-2xl w-full max-h-[90vh] shadow-2xl shadow-eni-yellow/10 flex flex-col">
+            <!-- Header with sticky close button -->
+            <div class="bg-gradient-to-r from-eni-yellow/20 to-eni-yellow/10 p-6 border-b border-eni-yellow/10 sticky top-0 z-20 flex items-center justify-between" style="min-height:56px;">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-eni-yellow/20 border border-eni-yellow/30 rounded-xl flex items-center justify-center">
+                        <svg class="w-7 h-7 text-eni-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                    </button>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Daily Attendance</h2>
+                        <p class="text-white/70">You've earned a raffle ticket for the iPhone Air! 📱🎫</p>
+                    </div>
                 </div>
+                <button onclick="closeAttendanceModal()" class="text-white/60 hover:text-eni-yellow transition-colors focus:outline-none focus:ring-2 focus:ring-eni-yellow rounded-full bg-eni-dark/60 p-1 ml-2" style="box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
             </div>
 
             <!-- Content -->
-            <div class="p-6 overflow-y-auto max-h-[calc(90vh-200px)]">
+            <div class="p-6 overflow-y-auto flex-1 min-h-0" style="max-height:calc(90vh-56px);">
                 <!-- Current Month Stats -->
                 <div class="bg-eni-dark/30 rounded-2xl p-6 mb-6 border border-eni-yellow/10">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
