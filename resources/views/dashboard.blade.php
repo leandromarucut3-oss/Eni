@@ -22,196 +22,7 @@
       scrollbar-width: none;
     }
 
-    /* Christmas Decorations */
-    .christmas-snowfall {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
 
-    .snowflake {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      background: white;
-      border-radius: 50%;
-      opacity: 0.8;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      0% {
-        transform: translateY(-10vh) rotate(0deg);
-        opacity: 1;
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(100vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    /* Christmas Garland Top Border */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #DC2626 0%, #16A34A 25%, #DC2626 50%, #16A34A 75%, #DC2626 100%);
-      z-index: 100;
-    }
-
-    /* Christmas Garland Top Border */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #DC2626 0%, #16A34A 25%, #DC2626 50%, #16A34A 75%, #DC2626 100%);
-      z-index: 100;
-    }
-
-    /* Christmas Holly Decoration */
-    .holly-decoration {
-      display: inline-block;
-      margin: 0 0.5rem;
-    }
-
-    .holly-decoration::before {
-      content: '🎄';
-      font-size: 1.2rem;
-    }
-
-    /* Christmas Banner */
-    .christmas-decorations {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      background: linear-gradient(135deg, #0B2241 0%, #1e3a8a 50%, #0B2241 100%);
-      border-radius: 12px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .christmas-decorations::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: repeating-linear-gradient(
-        90deg,
-        rgba(220, 38, 38, 0.05) 0px,
-        rgba(16, 185, 129, 0.05) 10px,
-        rgba(220, 38, 38, 0.05) 20px
-      );
-      animation: shimmer 3s infinite;
-    }
-
-    @keyframes shimmer {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
-    }
-
-    .decoration-item {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      flex: 1;
-    }
-
-    .ornament {
-      font-size: 2.5rem;
-      animation: float 3s ease-in-out infinite;
-      display: inline-block;
-    }
-
-    .ornament.red {
-      animation-delay: 0s;
-    }
-
-    .ornament.green {
-      animation-delay: 0.5s;
-    }
-
-    .ornament.gold {
-      animation-delay: 1s;
-    }
-
-    .nutcracker {
-      font-size: 2.5rem;
-      animation: sway 2s ease-in-out infinite;
-      display: inline-block;
-    }
-
-    .snowglobe {
-      font-size: 2.5rem;
-      animation: shake 1.5s ease-in-out infinite;
-      display: inline-block;
-    }
-
-    .stocking {
-      font-size: 2.5rem;
-      animation: swing 2.5s ease-in-out infinite;
-      display: inline-block;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-15px) rotate(5deg); }
-    }
-
-    @keyframes sway {
-      0%, 100% { transform: rotate(-5deg); }
-      50% { transform: rotate(5deg); }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0px); }
-      25% { transform: translateX(-3px); }
-      75% { transform: translateX(3px); }
-    }
-
-    @keyframes swing {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(10deg); }
-    }
-
-    .decoration-label {
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.7);
-      margin-top: 0.5rem;
-      text-transform: uppercase;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    /* Holiday Card Styling */
-    .holiday-card {
-      border: 2px solid #DC2626;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(22, 163, 74, 0.1) 100%);
-      padding: 1rem;
-    }
-
-    .holiday-card:hover {
-      box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
-      transform: translateY(-2px);
-      transition: all 0.3s ease;
     }
 
     /* Mobile safe area considerations */
@@ -283,10 +94,6 @@
       </div>
     </div>
     <div class="flex items-center gap-2 sm:gap-3 relative z-50">
-      <!-- Santa Sleigh at Top Right Corner -->
-      <div class="absolute -top-6 -right-4 h-20 sm:h-28">
-        <img src="{{ asset('image.jpg') }}" alt="Santa Sleigh" class="h-20 sm:h-28 w-auto block" />
-      </div>
       <div class="relative">
         <button onclick="toggleNotifications()" class="relative p-1.5 sm:p-2 rounded-full hover:bg-white/10 transition-colors" aria-label="notifications">
           <img src="{{ asset('9004844.png') }}" alt="notifications" class="w-8 h-8 sm:w-10 sm:h-10" />
@@ -374,18 +181,9 @@
     </div>
   </header>
 
-  <!-- Christmas Snowfall Effect -->
-  <div class="christmas-snowfall" id="snowContainer"></div>
-
-
   <!-- Hero Balance Card - Optimized Compact Design -->
   <section class="px-4 sm:px-6 mt-4">
     <div class="bg-gradient-to-br from-eni-yellow via-yellow-400 to-yellow-500 text-eni-dark rounded-2xl p-4 sm:p-5 shadow-[0_8px_30px_rgba(255,205,0,0.4)] relative overflow-hidden">
-      <!-- Christmas Village Background -->
-      <div class="absolute bottom-0 right-0 opacity-40 pointer-events-none w-full h-full">
-        <img src="{{ asset('da.png') }}" alt="Christmas Village" class="w-full h-full object-cover" />
-      </div>
-
       <!-- Balance Display -->
       <div class="mb-4 relative z-10">
         <h2 class="text-[10px] sm:text-xs uppercase font-bold tracking-wide text-eni-dark/70 mb-1">Account Balance</h2>
@@ -437,28 +235,6 @@
       </div>
       <p class="text-base sm:text-lg font-bold text-eni-yellow leading-tight">${{ number_format($total_referral_bonus ?? 0, 2) }}</p>
       <p class="text-[10px] sm:text-xs text-white/70 leading-tight mt-1">Referral<br>Bonus</p>
-    </div>
-  </section>
-
-  <!-- Christmas Investment Banner -->
-  <section class="px-4 sm:px-6 mt-6">
-    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/30 text-white relative" style="background-image: url('{{ asset('christmas.png') }}'); min-height: 180px;">
-      <div class="absolute inset-0 bg-black/60"></div>
-      <div class="p-4 sm:p-5 relative z-10">
-        <div class="flex items-start gap-3 mb-3">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-eni-yellow/30 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
-            <i class="fas fa-gift text-xl sm:text-2xl text-eni-yellow drop-shadow-lg"></i>
-          </div>
-          <div class="flex-1">
-            <h3 class="text-lg sm:text-xl font-bold text-eni-yellow leading-tight drop-shadow-lg">Holiday Investment Promo</h3>
-          </div>
-        </div>
-        <p class="text-xs sm:text-sm text-white leading-snug mb-3 pl-1 drop-shadow-md">Celebrate the season with exclusive investment packages. Don't miss our special holiday offers and bonuses!</p>
-        <a href="{{ route('dashboard.packages') }}" class="inline-flex items-center gap-2 bg-blue-900 text-white px-5 sm:px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-blue-800 hover:shadow-lg active:scale-95 transition-all shadow-lg">
-          <i class="fas fa-arrow-right text-xs"></i>
-          Check Promo
-        </a>
-      </div>
     </div>
   </section>
 
@@ -837,28 +613,6 @@
         floatingNav.style.transform = 'translateY(0)';
       }, 1500); // Show nav 1.5 seconds after scrolling stops
     });
-
-    // Christmas Snowfall Animation
-    function createSnowflakes() {
-      const container = document.getElementById('snowContainer');
-      if (!container) return;
-
-      for (let i = 0; i < 30; i++) {
-        const snowflake = document.createElement('div');
-        snowflake.className = 'snowflake';
-        snowflake.style.left = Math.random() * 100 + '%';
-        snowflake.style.animationDuration = (Math.random() * 10 + 10) + 's';
-        snowflake.style.animationDelay = Math.random() * 5 + 's';
-        snowflake.style.opacity = Math.random() * 0.5 + 0.5;
-        snowflake.style.width = (Math.random() * 8 + 5) + 'px';
-        snowflake.style.height = snowflake.style.width;
-
-        container.appendChild(snowflake);
-      }
-    }
-
-    // Initialize snowflakes on page load
-    document.addEventListener('DOMContentLoaded', createSnowflakes);
 
     // Congratulatory Text Animation
     function showCongratulatoryText() {
