@@ -172,7 +172,7 @@
     }
   </style>
 </head>
-<body class="bg-eni-charcoal min-h-screen text-white flex flex-col pb-20 sm:pb-8">
+<body class="min-h-screen text-white flex flex-col pb-20 sm:pb-8" style="background: linear-gradient(180deg, #0B2241 0%, #1a1f2e 50%, #0a0e1a 100%);">
   <!-- Header -->
   <header class="px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between shadow-md relative z-40 bg-cover bg-center" style="background-image: linear-gradient(rgba(11, 34, 65, 0.85), rgba(11, 34, 65, 0.85)), url('{{ asset('ENi.jpg') }}');">
     <div class="flex items-center gap-3">
@@ -302,49 +302,59 @@
   </section>
 
   <!-- Stats Cards - Uniform Height & Spacing -->
-  <section class="grid grid-cols-3 gap-3 sm:gap-4 px-4 sm:px-6 mt-6">
+  <section class="grid grid-cols-2 gap-3 sm:gap-4 px-4 sm:px-6 mt-6">
     <!-- Active Investments -->
-    <a href="{{ route('user.active-investment') }}" class="bg-white/5 backdrop-blur rounded-2xl p-3 sm:p-4 text-center flex flex-col items-center justify-center min-h-[130px] hover:bg-white/10 transition-all hover:scale-105">
-      <div class="mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full border-4 border-eni-yellow flex items-center justify-center font-extrabold text-base sm:text-lg mb-2">
+    <a href="{{ route('user.active-investment') }}" class="bg-white rounded-2xl p-2.5 sm:p-3 text-center flex flex-col items-center justify-center min-h-[100px] hover:bg-white/90 transition-all hover:scale-105 shadow-md relative overflow-hidden isolate">
+      <img src="{{ asset('ENi.jpg') }}" alt="Active Investments" class="absolute inset-0 w-full h-full object-cover opacity-5 pointer-events-none" />
+      <div class="absolute inset-0 bg-gradient-to-br from-white/80 to-gray-50/60 pointer-events-none"></div>
+      <div class="mx-auto w-12 h-12 sm:w-14 sm:h-14 rounded-full border-4 border-eni-yellow flex items-center justify-center font-extrabold text-base sm:text-lg mb-1.5 text-blue-900 relative z-10 bg-white shadow-sm">
         {{ ($active_investments ?? 0) }}
       </div>
-      <p class="text-[10px] sm:text-xs text-white/70 leading-tight">Active<br>Investments</p>
+      <p class="text-[10px] sm:text-xs text-blue-900 leading-tight font-medium relative z-10">Active<br>Investments</p>
     </a>
 
     <!-- Total Invested -->
-    <a href="{{ route('user.active-investment') }}" class="bg-eni-yellow rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center min-h-[130px] hover:shadow-lg transition-all hover:scale-105 relative overflow-hidden isolate">
-      <img src="{{ asset('ddd.png') }}" alt="Total Invested" class="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none" />
+    <a href="{{ route('user.active-investment') }}" class="bg-eni-yellow rounded-2xl p-2.5 sm:p-3 flex flex-col items-center justify-center min-h-[100px] hover:shadow-lg transition-all hover:scale-105 relative overflow-hidden isolate">
+      <img src="{{ asset('ENi.jpg') }}" alt="Total Invested" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" />
+      <div class="absolute inset-0 bg-gradient-to-br from-eni-yellow/60 to-yellow-600/40 pointer-events-none"></div>
       <div class="text-center w-full relative z-10">
-        <p class="text-lg sm:text-xl md:text-2xl font-bold text-blue-900 break-all leading-tight">${{ number_format($total_invested, 2) }}</p>
-        <p class="text-[10px] sm:text-xs font-medium text-blue-900 mt-1.5 whitespace-nowrap">Active Deposit</p>
+        <p class="text-base sm:text-xl md:text-2xl font-bold text-blue-900 leading-tight whitespace-nowrap overflow-hidden text-ellipsis px-1">${{ number_format($total_invested, 2) }}</p>
+        <p class="text-[10px] sm:text-xs font-medium text-blue-900 mt-1 whitespace-nowrap">Total Deposit</p>
       </div>
     </a>
-
-    <!-- Referral Bonus -->
-    <div class="bg-white/5 backdrop-blur rounded-2xl p-3 sm:p-4 text-center flex flex-col items-center justify-center min-h-[130px] hover:bg-white/10 transition-all hover:scale-105">
-      <div class="mx-auto w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center mb-2">
-        <img src="{{ asset('box.png') }}" alt="Referral Bonus" class="w-full h-full object-contain" />
-      </div>
-      <p class="text-base sm:text-lg font-bold text-eni-yellow leading-tight">${{ number_format($total_referral_bonus ?? 0, 2) }}</p>
-      <p class="text-[10px] sm:text-xs text-white/70 leading-tight mt-1">Referral<br>Bonus</p>
-    </div>
   </section>
 
+  <!-- Divider -->
+  <div class="px-4 sm:px-6 mt-6">
+    <div class="border-t border-white/10"></div>
+  </div>
+
+  <!-- Promotional Cards Section with Background -->
+  <div class="relative mt-6 py-6 overflow-hidden" style="background: linear-gradient(180deg, rgba(11, 34, 65, 0.2) 0%, rgba(26, 31, 46, 0.3) 100%);">
+    <!-- Wave Pattern SVG -->
+    <div class="absolute inset-0 opacity-20">
+      <svg class="absolute bottom-0 w-full" viewBox="0 0 1200 120" preserveAspectRatio="none" style="height: 100%; width: 100%;">
+        <path d="M0,0 C150,50 350,0 600,30 C850,60 1050,20 1200,40 L1200,120 L0,120 Z" fill="rgba(255, 205, 0, 0.3)"/>
+        <path d="M0,20 C200,70 400,30 600,60 C800,90 1000,50 1200,80 L1200,120 L0,120 Z" fill="rgba(11, 34, 65, 0.4)"/>
+        <path d="M0,40 C250,90 450,50 600,80 C750,110 950,70 1200,100 L1200,120 L0,120 Z" fill="rgba(255, 205, 0, 0.2)"/>
+      </svg>
+    </div>
+    
   <!-- Christmas Investment Banner -->
-  <section class="px-4 sm:px-6 mt-6 relative z-0">
-    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/30 text-white relative isolate" style="background-image: url('{{ asset('christmas.png') }}'); min-height: 180px;">
+  <section class="px-4 sm:px-6 relative z-0">
+    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/30 text-white relative isolate" style="background-image: url('{{ asset('christmas.png') }}'); min-height: 140px;">
       <div class="absolute inset-0 bg-black/60 pointer-events-none"></div>
-      <div class="p-4 sm:p-5 relative z-10">
-        <div class="flex items-start gap-3 mb-3">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-eni-yellow/30 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
-            <i class="fas fa-gift text-xl sm:text-2xl text-eni-yellow drop-shadow-lg"></i>
+      <div class="p-3 sm:p-4 relative z-10">
+        <div class="flex items-start gap-2 mb-2">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 bg-eni-yellow/30 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
+            <i class="fas fa-gift text-base sm:text-lg text-eni-yellow drop-shadow-lg"></i>
           </div>
           <div class="flex-1">
-            <h3 class="text-lg sm:text-xl font-bold text-eni-yellow leading-tight drop-shadow-lg">Start Strong with Smart Investments</h3>
+            <h3 class="text-base sm:text-lg font-bold text-eni-yellow leading-tight drop-shadow-lg">Start Strong with Smart Investments</h3>
           </div>
         </div>
-        <p class="text-xs sm:text-sm text-white leading-snug mb-3 pl-1 drop-shadow-md">Begin the year with exclusive investment packages tailored to help you grow and secure your future.</p>
-        <a href="{{ route('dashboard.packages') }}" class="inline-flex items-center gap-2 bg-blue-900 text-white px-5 sm:px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-blue-800 hover:shadow-lg active:scale-95 transition-all shadow-lg">
+        <p class="text-xs sm:text-sm text-white leading-snug mb-2 pl-1 drop-shadow-md">Begin the year with exclusive investment packages tailored to help you grow and secure your future.</p>
+        <a href="{{ route('dashboard.packages') }}" class="inline-flex items-center gap-2 bg-blue-900 text-white px-4 sm:px-5 py-2 rounded-full font-semibold text-xs hover:bg-blue-800 hover:shadow-lg active:scale-95 transition-all shadow-lg">
           <i class="fas fa-arrow-right text-xs"></i>
           Check Promo
         </a>
@@ -354,21 +364,21 @@
 
   <!-- ENI Card -->
   <section class="px-4 sm:px-6 mt-6">
-    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/30 text-white relative" style="background-image: url('{{ asset('PHILIPPINES (1).png') }}'); min-height: 200px;">
+    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/30 text-white relative" style="background-image: url('{{ asset('PHILIPPINES (1).png') }}'); min-height: 150px;">
       <div class="absolute inset-0 bg-black/60"></div>
       <!-- New Badge - Top Right Corner -->
-      <span class="absolute top-3 right-3 z-20 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide animate-pulse shadow-lg">New</span>
-      <div class="p-4 sm:p-5 relative z-10">
-        <div class="flex items-start gap-3 mb-3">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-eni-yellow/30 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
-            <i class="fas fa-credit-card text-xl sm:text-2xl text-eni-yellow drop-shadow-lg"></i>
+      <span class="absolute top-2 right-2 z-20 bg-red-500 text-white px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide animate-pulse shadow-lg">New</span>
+      <div class="p-3 sm:p-4 relative z-10">
+        <div class="flex items-start gap-2 mb-2">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 bg-eni-yellow/30 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
+            <i class="fas fa-credit-card text-base sm:text-lg text-eni-yellow drop-shadow-lg"></i>
           </div>
           <div class="flex-1">
-            <h3 class="text-lg sm:text-xl font-bold text-eni-yellow leading-tight drop-shadow-lg">ENI Card</h3>
+            <h3 class="text-base sm:text-lg font-bold text-eni-yellow leading-tight drop-shadow-lg">ENI Card</h3>
           </div>
         </div>
-        <p class="text-xs sm:text-sm text-white leading-snug mb-4 pl-1 drop-shadow-md">Get your ENI Card and unlock exclusive benefits, cashback rewards, and special privileges for all ENI members.</p>
-        <a href="{{ route('user.eni-card') }}" class="inline-flex items-center justify-center gap-2 bg-blue-900 text-white px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-blue-800 hover:shadow-lg active:scale-95 transition-all touch-manipulation shadow-lg">
+        <p class="text-xs sm:text-sm text-white leading-snug mb-2.5 pl-1 drop-shadow-md">Get your ENI Card and unlock exclusive benefits, cashback rewards, and special privileges for all ENI members.</p>
+        <a href="{{ route('user.eni-card') }}" class="inline-flex items-center justify-center gap-2 bg-blue-900 text-white px-4 py-2 rounded-full font-semibold text-xs hover:bg-blue-800 hover:shadow-lg active:scale-95 transition-all touch-manipulation shadow-lg">
           <i class="fas fa-arrow-right text-xs"></i>
           Learn More
         </a>
@@ -378,25 +388,32 @@
 
   <!-- Franchise Opportunity - Compact Design -->
   <section class="px-4 sm:px-6 mt-6">
-    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/20 text-white relative" style="background-image: url('{{ asset('FRANCHISE.png') }}'); min-height: 180px;">
+    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/20 text-white relative" style="background-image: url('{{ asset('FRANCHISE.png') }}'); min-height: 140px;">
       <div class="absolute inset-0 bg-black/60"></div>
-      <div class="p-4 sm:p-5 relative z-10">
-        <div class="flex items-start gap-3 mb-3">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-eni-yellow/30 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
-            <i class="fas fa-gas-pump text-xl sm:text-2xl text-eni-yellow drop-shadow-lg"></i>
+      <div class="p-3 sm:p-4 relative z-10">
+        <div class="flex items-start gap-2 mb-2">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 bg-eni-yellow/30 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
+            <i class="fas fa-gas-pump text-base sm:text-lg text-eni-yellow drop-shadow-lg"></i>
           </div>
           <div class="flex-1">
-            <h3 class="text-lg sm:text-xl font-bold text-eni-yellow leading-tight drop-shadow-lg">ENI Fuel Station Franchise</h3>
+            <h3 class="text-base sm:text-lg font-bold text-eni-yellow leading-tight drop-shadow-lg">ENI Fuel Station Franchise</h3>
           </div>
         </div>
-        <p class="text-xs sm:text-sm text-white leading-snug mb-3 pl-1 drop-shadow-md">Open your own ENI fuel station. Join our network of service stations with proven business model and ongoing support.</p>
-        <button onclick="window.location.href='{{ route('dashboard.franchise') }}'" class="inline-flex items-center gap-2 bg-eni-yellow text-eni-dark px-5 sm:px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-yellow-400 hover:shadow-lg active:scale-95 transition-all shadow-lg">
+        <p class="text-xs sm:text-sm text-white leading-snug mb-2 pl-1 drop-shadow-md">Open your own ENI fuel station. Join our network of service stations with proven business model and ongoing support.</p>
+        <button onclick="window.location.href='{{ route('dashboard.franchise') }}'" class="inline-flex items-center gap-2 bg-eni-yellow text-eni-dark px-4 sm:px-5 py-2 rounded-full font-semibold text-xs hover:bg-yellow-400 hover:shadow-lg active:scale-95 transition-all shadow-lg">
           <i class="fas fa-arrow-right text-xs"></i>
           Learn More
         </button>
       </div>
     </div>
   </section>
+  </div>
+  <!-- End Promotional Cards Section -->
+
+  <!-- Divider -->
+  <div class="px-4 sm:px-6 mt-6">
+    <div class="border-t border-white/10"></div>
+  </div>
 
   <!-- Activity Timeline -->
   <section class="px-6 mt-6 flex-1 overflow-y-auto mb-20">
@@ -430,33 +447,45 @@
       <div class="bg-eni-dark/95 backdrop-blur border border-eni-yellow/20 shadow-lg shadow-black/25 rounded-2xl overflow-hidden relative">
         <div class="px-2 sm:px-6 py-2.5 sm:py-3 flex gap-1 sm:gap-4 text-xs sm:text-sm font-medium items-center justify-around sm:justify-center">
           <!-- Home -->
-          <a href="{{ route('dashboard') }}" class="text-green-500 flex flex-col items-center gap-1 hover:text-green-400 hover:bg-white/10 active:bg-white/20 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
-            <i class="fas fa-home text-base sm:text-lg"></i>
+          <a href="{{ route('dashboard') }}" class="text-eni-yellow flex flex-col items-center gap-1 hover:text-yellow-300 hover:bg-white/10 active:bg-white/20 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </svg>
             <span class="text-[9px] sm:text-xs font-medium whitespace-nowrap">Home</span>
           </a>
           <!-- Invest -->
-          <a href="{{ route('dashboard.packages') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
-            <i class="fas fa-chart-line text-base sm:text-lg"></i>
+          <a href="{{ route('dashboard.packages') }}" class="text-eni-yellow hover:text-yellow-300 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+            </svg>
             <span class="text-[9px] sm:text-xs font-medium whitespace-nowrap">Invest</span>
           </a>
           <!-- Refer -->
-          <a href="{{ route('dashboard.referrals') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
-            <i class="fas fa-users text-base sm:text-lg"></i>
+          <a href="{{ route('dashboard.referrals') }}" class="text-eni-yellow hover:text-yellow-300 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+            </svg>
             <span class="text-[9px] sm:text-xs font-medium whitespace-nowrap">Refer</span>
           </a>
           <!-- Fuel -->
-          <a href="{{ route('dashboard.franchise') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
-            <i class="fas fa-gas-pump text-base sm:text-lg"></i>
+          <a href="{{ route('dashboard.franchise') }}" class="text-eni-yellow hover:text-yellow-300 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
             <span class="text-[9px] sm:text-xs font-medium whitespace-nowrap">Fuel</span>
           </a>
           <!-- Send -->
-          <a href="{{ route('dashboard.transfer') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
-            <i class="fas fa-exchange-alt text-base sm:text-lg"></i>
+          <a href="{{ route('dashboard.transfer') }}" class="text-eni-yellow hover:text-yellow-300 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            </svg>
             <span class="text-[9px] sm:text-xs font-medium whitespace-nowrap">Send</span>
           </a>
           <!-- History -->
-          <a href="{{ route('dashboard.transactions') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
-            <i class="fas fa-history text-base sm:text-lg"></i>
+          <a href="{{ route('dashboard.transactions') }}" class="text-eni-yellow hover:text-yellow-300 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
             <span class="text-[9px] sm:text-xs font-medium whitespace-nowrap">History</span>
           </a>
         </div>
