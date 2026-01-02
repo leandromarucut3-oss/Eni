@@ -481,7 +481,9 @@ class AdminDashboardController extends Controller
      */
     public function manageUsers()
     {
-        // Get all users except admins, with related data
+        // Get all users without pagination, sorted by:
+        // 1. Users with new deposits (approved deposits in last 24 hours) - top priority
+        // 2. Chronological order by registration date (newest first)
         $users = User::where('role', '!=', 'admin')
             ->with(['referralReceived.referrer', 'transactions'])
             ->withSum('transactions as total_deposits', 'amount')
@@ -491,39 +493,40 @@ class AdminDashboardController extends Controller
             }], 'amount')
             ->get();
 
+        // Mark users with a new deposit (approved in the last 24 hours) and new user (registered in last 24 hours)
         $now = now();
-        // Mark users with a new active deposit (created in the last 24 hours)
+        $oneDayAgo = $now->copy()->subDay();
+        
         foreach ($users as $user) {
-            $user->has_new_active_deposit = $user->investments()
-                ->where('active', true)
-                ->where('started_at', '>=', $now->copy()->subDay())
-                ->exists();
-            // Optionally, mark new user (not used in sort, but available)
-            $user->is_new_user = $user->created_at && $user->created_at->greaterThanOrEqualTo($now->copy()->subDay());
+            // Check for new deposits: approved deposits with processed_at in last 24 hours
+            $user->has_new_deposit = $user->transactions
+                ->where('type', 'deposit')
+                ->where('status', 'approved')
+                ->filter(function($transaction) use ($oneDayAgo) {
+                    return $transaction->processed_at && $transaction->processed_at->greaterThanOrEqualTo($oneDayAgo);
+                })
+                ->isNotEmpty();
+            
+            $user->is_new_user = $user->created_at && $user->created_at->greaterThanOrEqualTo($oneDayAgo);
         }
 
-        // Sort users:
-        // 1. Users with a new active deposit in the last 24 hours (on top)
-        // 2. Then by latest approved deposit (processed_at desc)
-        // 3. Then by registration date (created_at desc)
-        $users = $users->sortByDesc(function($user) {
-            return [
-                $user->has_new_active_deposit ? 1 : 0,
-                optional($user->transactions->where('type', 'deposit')->where('status', 'approved')->sortByDesc('processed_at')->first())->processed_at,
-                $user->created_at
-            ];
+        // Sort users: new deposits first (last 24h), then chronologically by registration (newest first)
+        $users = $users->sort(function($a, $b) {
+            // First priority: users with new deposits go to top
+            if ($a->has_new_deposit && !$b->has_new_deposit) {
+                return -1;
+            }
+            if (!$a->has_new_deposit && $b->has_new_deposit) {
+                return 1;
+            }
+            
+            // Second priority: sort by registration date (newest first)
+            if ($a->created_at && $b->created_at) {
+                return $b->created_at->timestamp <=> $a->created_at->timestamp;
+            }
+            
+            return 0;
         })->values();
-
-        // Paginate manually (20 per page)
-        $perPage = 20;
-        $page = request()->get('page', 1);
-        $users = new \Illuminate\Pagination\LengthAwarePaginator(
-            $users->forPage($page, $perPage),
-            $users->count(),
-            $perPage,
-            $page,
-            ['path' => request()->url(), 'query' => request()->query()]
-        );
 
         // Attach activeInvestments property for modal display
         $users->each(function($user) {
@@ -543,7 +546,7 @@ class AdminDashboardController extends Controller
             ->count();
         $referralRate = $totalUsers > 0 ? ($referredUsers / $totalUsers) * 100 : 0;
 
-        // Return the view with sorted and marked users
+        // Return the view with sorted and marked users (all on one page)
         return view('admin.users.manage', compact('users', 'totalUsers', 'referredUsers', 'activeReferrers', 'referralRate'));
     }
 
