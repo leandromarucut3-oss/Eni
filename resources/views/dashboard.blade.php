@@ -310,8 +310,8 @@
     </a>
 
     <!-- Total Invested -->
-    <a href="{{ route('user.active-investment') }}" class="bg-eni-yellow rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center min-h-[130px] hover:shadow-lg transition-all hover:scale-105 relative overflow-hidden">
-      <img src="{{ asset('ddd.png') }}" alt="Total Invested" class="absolute inset-0 w-full h-full object-cover opacity-30" />
+    <a href="{{ route('user.active-investment') }}" class="bg-eni-yellow rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center min-h-[130px] hover:shadow-lg transition-all hover:scale-105 relative overflow-hidden isolate">
+      <img src="{{ asset('ddd.png') }}" alt="Total Invested" class="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none" />
       <div class="text-center w-full relative z-10">
         <p class="text-lg sm:text-xl md:text-2xl font-bold text-blue-900 break-all leading-tight">${{ number_format($total_invested, 2) }}</p>
         <p class="text-[10px] sm:text-xs font-medium text-blue-900 mt-1.5 whitespace-nowrap">Active Deposit</p>
@@ -329,9 +329,9 @@
   </section>
 
   <!-- Christmas Investment Banner -->
-  <section class="px-4 sm:px-6 mt-6">
-    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/30 text-white relative" style="background-image: url('{{ asset('christmas.png') }}'); min-height: 180px;">
-      <div class="absolute inset-0 bg-black/60"></div>
+  <section class="px-4 sm:px-6 mt-6 relative z-0">
+    <div class="rounded-2xl overflow-hidden bg-cover bg-center border border-eni-yellow/30 text-white relative isolate" style="background-image: url('{{ asset('christmas.png') }}'); min-height: 180px;">
+      <div class="absolute inset-0 bg-black/60 pointer-events-none"></div>
       <div class="p-4 sm:p-5 relative z-10">
         <div class="flex items-start gap-3 mb-3">
           <div class="w-10 h-10 sm:w-12 sm:h-12 bg-eni-yellow/30 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
