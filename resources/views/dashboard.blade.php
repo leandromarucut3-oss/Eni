@@ -21,83 +21,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
-    /* Christmas Decorations */
-    .christmas-snowfall {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .snowflake {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      background: white;
-      border-radius: 50%;
-      opacity: 0.8;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      0% {
-        transform: translateY(-10vh) rotate(0deg);
-        opacity: 1;
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(100vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    /* Christmas Garland Top Border */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #DC2626 0%, #16A34A 25%, #DC2626 50%, #16A34A 75%, #DC2626 100%);
-      z-index: 100;
-    }
-
-    /* Christmas Garland Top Border */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #DC2626 0%, #16A34A 25%, #DC2626 50%, #16A34A 75%, #DC2626 100%);
-      z-index: 100;
-    }
-
-    /* Christmas Holly Decoration */
-    .holly-decoration {
-      display: inline-block;
-      margin: 0 0.5rem;
-    }
-
-    .holly-decoration::before {
-      content: '🎄';
-      font-size: 1.2rem;
-    }
-
-    /* Christmas Banner */
-    .christmas-decorations {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
       background: linear-gradient(135deg, #0B2241 0%, #1e3a8a 50%, #0B2241 100%);
@@ -191,29 +114,6 @@
       50% { transform: rotate(10deg); }
     }
 
-    .decoration-label {
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.7);
-      margin-top: 0.5rem;
-      text-transform: uppercase;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    /* Holiday Card Styling */
-    .holiday-card {
-      border: 2px solid #DC2626;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(22, 163, 74, 0.1) 100%);
-      padding: 1rem;
-    }
-
-    .holiday-card:hover {
-      box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
-      transform: translateY(-2px);
-      transition: all 0.3s ease;
-    }
-
     /* Mobile safe area considerations */
     @media (max-width: 640px) {
       #floatingNav {
@@ -283,10 +183,6 @@
       </div>
     </div>
     <div class="flex items-center gap-2 sm:gap-3 relative z-50">
-      <!-- Santa Sleigh at Top Right Corner -->
-      <div class="absolute -top-6 -right-4 h-20 sm:h-28">
-        <img src="{{ asset('image.jpg') }}" alt="Santa Sleigh" class="h-20 sm:h-28 w-auto block" />
-      </div>
       <div class="relative">
         <button onclick="toggleNotifications()" class="relative p-1.5 sm:p-2 rounded-full hover:bg-white/10 transition-colors" aria-label="notifications">
           <img src="{{ asset('9004844.png') }}" alt="notifications" class="w-8 h-8 sm:w-10 sm:h-10" />
@@ -374,18 +270,10 @@
     </div>
   </header>
 
-  <!-- Christmas Snowfall Effect -->
-  <div class="christmas-snowfall" id="snowContainer"></div>
-
 
   <!-- Hero Balance Card - Optimized Compact Design -->
   <section class="px-4 sm:px-6 mt-4">
     <div class="bg-gradient-to-br from-eni-yellow via-yellow-400 to-yellow-500 text-eni-dark rounded-2xl p-4 sm:p-5 shadow-[0_8px_30px_rgba(255,205,0,0.4)] relative overflow-hidden">
-      <!-- Christmas Village Background -->
-      <div class="absolute bottom-0 right-0 opacity-40 pointer-events-none w-full h-full">
-        <img src="{{ asset('da.png') }}" alt="Christmas Village" class="w-full h-full object-cover" />
-      </div>
-
       <!-- Balance Display -->
       <div class="mb-4 relative z-10">
         <h2 class="text-[10px] sm:text-xs uppercase font-bold tracking-wide text-eni-dark/70 mb-1">Account Balance</h2>
@@ -450,10 +338,10 @@
             <i class="fas fa-gift text-xl sm:text-2xl text-eni-yellow drop-shadow-lg"></i>
           </div>
           <div class="flex-1">
-            <h3 class="text-lg sm:text-xl font-bold text-eni-yellow leading-tight drop-shadow-lg">Holiday Investment Promo</h3>
+            <h3 class="text-lg sm:text-xl font-bold text-eni-yellow leading-tight drop-shadow-lg">Start Strong with Smart Investments</h3>
           </div>
         </div>
-        <p class="text-xs sm:text-sm text-white leading-snug mb-3 pl-1 drop-shadow-md">Celebrate the season with exclusive investment packages. Don't miss our special holiday offers and bonuses!</p>
+        <p class="text-xs sm:text-sm text-white leading-snug mb-3 pl-1 drop-shadow-md">Begin the year with exclusive investment packages tailored to help you grow and secure your future.</p>
         <a href="{{ route('dashboard.packages') }}" class="inline-flex items-center gap-2 bg-blue-900 text-white px-5 sm:px-6 py-2.5 rounded-full font-semibold text-xs sm:text-sm hover:bg-blue-800 hover:shadow-lg active:scale-95 transition-all shadow-lg">
           <i class="fas fa-arrow-right text-xs"></i>
           Check Promo
@@ -535,45 +423,39 @@
   </section>
 
   <!-- Floating Navigation -->
-  <nav id="floatingNav" class="fixed bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-0 flex justify-center z-40 transform transition-transform duration-300 ease-in-out" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
-    <div class="relative w-full">
+  <nav id="floatingNav" class="fixed bottom-3 left-3 right-3 sm:bottom-6 sm:left-auto sm:right-auto sm:inset-x-0 flex justify-center z-40 transform transition-transform duration-300 ease-in-out" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+    <div class="relative w-full sm:max-w-2xl">
       <div class="bg-eni-dark/95 backdrop-blur border border-eni-yellow/20 shadow-lg shadow-black/25 rounded-2xl overflow-hidden relative">
-        <!-- Top Velvet Ribbon -->
-        <div class="absolute top-0 left-0 right-0 h-1.5" style="background: linear-gradient(90deg, #DC2626 0%, #DC2626 15%, #16A34A 15%, #16A34A 30%, #DC2626 30%, #DC2626 45%, #16A34A 45%, #16A34A 60%, #DC2626 60%, #DC2626 75%, #16A34A 75%, #16A34A 100%); box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>
-
-        <!-- Bottom Velvet Ribbon -->
-        <div class="absolute bottom-0 left-0 right-0 h-1.5" style="background: linear-gradient(90deg, #DC2626 0%, #DC2626 15%, #16A34A 15%, #16A34A 30%, #DC2626 30%, #DC2626 45%, #16A34A 45%, #16A34A 60%, #DC2626 60%, #DC2626 75%, #16A34A 75%, #16A34A 100%); box-shadow: 0 -2px 4px rgba(0,0,0,0.3);"></div>
-
-        <div class="px-3 sm:px-6 py-3 flex gap-2 sm:gap-4 text-xs sm:text-sm font-medium overflow-x-auto max-w-full items-center justify-center flex-wrap">
+        <div class="px-2 sm:px-6 py-2.5 sm:py-3 flex gap-1 sm:gap-4 text-xs sm:text-sm font-medium items-center justify-around sm:justify-center">
           <!-- Home -->
-          <a href="{{ route('dashboard') }}" class="text-green-500 flex flex-col items-center gap-1.5 hover:text-green-400 hover:bg-white/10 active:bg-white/20 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
+          <a href="{{ route('dashboard') }}" class="text-green-500 flex flex-col items-center gap-1 hover:text-green-400 hover:bg-white/10 active:bg-white/20 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
             <i class="fas fa-home text-base sm:text-lg"></i>
-            <span class="text-[10px] sm:text-xs font-medium">Home</span>
+            <span class="text-[9px] sm:text-xs font-medium whitespace-nowrap">Home</span>
           </a>
           <!-- Invest -->
-          <a href="{{ route('dashboard.packages') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
+          <a href="{{ route('dashboard.packages') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
             <i class="fas fa-chart-line text-base sm:text-lg"></i>
-            <span class="text-[10px] sm:text-xs font-medium">Invest</span>
+            <span class="text-[9px] sm:text-xs font-medium whitespace-nowrap">Invest</span>
           </a>
           <!-- Refer -->
-          <a href="{{ route('dashboard.referrals') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
+          <a href="{{ route('dashboard.referrals') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
             <i class="fas fa-users text-base sm:text-lg"></i>
-            <span class="text-[10px] sm:text-xs font-medium">Refer</span>
+            <span class="text-[9px] sm:text-xs font-medium whitespace-nowrap">Refer</span>
           </a>
           <!-- Fuel -->
-          <a href="{{ route('dashboard.franchise') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
+          <a href="{{ route('dashboard.franchise') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
             <i class="fas fa-gas-pump text-base sm:text-lg"></i>
-            <span class="text-[10px] sm:text-xs font-medium">Fuel</span>
+            <span class="text-[9px] sm:text-xs font-medium whitespace-nowrap">Fuel</span>
           </a>
           <!-- Send -->
-          <a href="{{ route('dashboard.transfer') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
+          <a href="{{ route('dashboard.transfer') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
             <i class="fas fa-exchange-alt text-base sm:text-lg"></i>
-            <span class="text-[10px] sm:text-xs font-medium">Send</span>
+            <span class="text-[9px] sm:text-xs font-medium whitespace-nowrap">Send</span>
           </a>
           <!-- History -->
-          <a href="{{ route('dashboard.transactions') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1.5 transition-all duration-200 py-2 px-2.5 sm:px-3 rounded-lg touch-manipulation min-w-[50px]">
+          <a href="{{ route('dashboard.transactions') }}" class="text-green-500 hover:text-green-400 hover:bg-white/10 active:bg-white/20 flex flex-col items-center gap-1 transition-all duration-200 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg touch-manipulation flex-1 sm:flex-initial max-w-[60px] sm:max-w-none">
             <i class="fas fa-history text-base sm:text-lg"></i>
-            <span class="text-[10px] sm:text-xs font-medium">History</span>
+            <span class="text-[9px] sm:text-xs font-medium whitespace-nowrap">History</span>
           </a>
         </div>
       </div>
