@@ -315,8 +315,7 @@
 
     <!-- Total Invested -->
     <a href="{{ route('user.active-investment') }}" class="bg-eni-yellow rounded-2xl p-2.5 sm:p-3 flex flex-col items-center justify-center min-h-[100px] hover:shadow-lg transition-all hover:scale-105 relative overflow-hidden isolate">
-      <img src="{{ asset('ENi.jpg') }}" alt="Total Invested" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" />
-      <div class="absolute inset-0 bg-gradient-to-br from-eni-yellow/60 to-yellow-600/40 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-br from-eni-yellow to-yellow-500"></div>
       <div class="text-center w-full relative z-10">
         <p class="text-base sm:text-xl md:text-2xl font-bold text-blue-900 leading-tight whitespace-nowrap overflow-hidden text-ellipsis px-1">${{ number_format($total_invested, 2) }}</p>
         <p class="text-[10px] sm:text-xs font-medium text-blue-900 mt-1 whitespace-nowrap">Total Deposit</p>
