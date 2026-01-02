@@ -37,7 +37,7 @@
             justify-content: center;
             position: relative;
             overflow-x: hidden;
-            padding-bottom: 80px;
+            padding-bottom: 40px;
         }
         
         /* Background Pattern */
@@ -87,8 +87,8 @@
             position: relative;
             z-index: 100;
             width: 100%;
-            max-width: 320px;
-            padding: 0 20px;
+            max-width: 280px;
+            padding: 0 16px;
         }
         
         /* Hide elements */
@@ -107,33 +107,33 @@
         .checkbox-container {
             display: flex !important;
             align-items: center;
-            margin-bottom: 16px;
-            margin-top: 8px;
+            margin-bottom: 8px;
+            margin-top: 4px;
         }
         
         .checkbox-input {
-            margin-right: 8px;
-            width: 16px;
-            height: 16px;
+            margin-right: 6px;
+            width: 14px;
+            height: 14px;
             cursor: pointer;
         }
         
         .checkbox-label {
             color: rgba(255, 255, 255, 0.9);
-            font-size: 13px;
+            font-size: 11px;
             cursor: pointer;
         }
         
         .forgot-password {
             text-align: center;
-            margin-top: 16px;
-            margin-bottom: 8px;
+            margin-top: 8px;
+            margin-bottom: 4px;
         }
         
         .forgot-password a {
             color: var(--eni-yellow);
             text-decoration: none;
-            font-size: 13px;
+            font-size: 11px;
             font-weight: 500;
         }
         
@@ -143,11 +143,11 @@
         
         .register-link {
             text-align: center;
-            margin-top: 12px;
-            padding-top: 12px;
+            margin-top: 6px;
+            padding-top: 6px;
             border-top: 1px solid rgba(255, 255, 255, 0.15);
             color: rgba(255, 255, 255, 0.8);
-            font-size: 13px;
+            font-size: 11px;
         }
         
         .register-link a {
@@ -165,15 +165,15 @@
             background: rgba(34, 197, 94, 0.1);
             border: 1px solid rgba(34, 197, 94, 0.3);
             color: #22c55e;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            font-size: 12px;
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 11px;
         }
         
         /* Form Styles */
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 10px;
         }
         
         .form-label {
@@ -182,12 +182,12 @@
         
         .form-input {
             width: 100%;
-            padding: 12px 14px;
+            padding: 10px 12px;
             background: rgba(0, 0, 0, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: 8px;
+            border-radius: 6px;
             color: #ffffff;
-            font-size: 15px;
+            font-size: 14px;
             transition: all 0.3s ease;
         }
         
@@ -205,24 +205,24 @@
         /* Error Messages */
         .error-message {
             color: #ff6b6b;
-            font-size: 12px;
-            margin-top: 5px;
+            font-size: 10px;
+            margin-top: 4px;
         }
         
         /* Login Button */
         .login-button {
             display: block;
             width: auto;
-            padding: 10px 28px;
+            padding: 9px 24px;
             background: var(--eni-yellow);
             color: var(--eni-dark-blue);
             border: none;
-            border-radius: 8px;
-            font-size: 13px;
+            border-radius: 6px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
-            margin: 12px auto 0 auto;
+            margin: 8px auto 0 auto;
         }
         
         .login-button:hover {
@@ -238,21 +238,21 @@
         /* Responsive */
         @media (max-width: 480px) {
             body {
-                padding-bottom: 60px;
+                padding-bottom: 30px;
             }
             
             .login-container {
-                max-width: 280px;
+                max-width: 260px;
             }
             
             .form-input {
-                padding: 11px 12px;
-                font-size: 14px;
+                padding: 9px 11px;
+                font-size: 13px;
             }
             
             .login-button {
-                padding: 9px 24px;
-                font-size: 12px;
+                padding: 8px 20px;
+                font-size: 11px;
             }
         }
     </style>
@@ -279,7 +279,7 @@
         
         <!-- Suspension Error -->
         @error('suspended')
-            <div class="error-message" style="margin-bottom: 16px; padding: 10px; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; border-radius: 8px; color: #ef4444; text-align: center; font-size: 12px;">
+            <div class="error-message" style="margin-bottom: 10px; padding: 8px; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; border-radius: 6px; color: #ef4444; text-align: center; font-size: 11px;">
                 {{ $message }}
             </div>
         @enderror
