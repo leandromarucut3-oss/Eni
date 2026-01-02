@@ -49,8 +49,8 @@
         
         .pin-dot-ring {
             position: absolute;
-            inset: -4px;
-            border-radius: 16px;
+            inset: -3px;
+            border-radius: 12px;
             border: 2px solid transparent;
             transition: all 0.3s ease;
         }
@@ -162,38 +162,38 @@
 <body class="text-white">
     <div class="bg-pattern"></div>
     
-    <div class="min-h-screen flex flex-col items-center justify-center px-6 py-8 relative z-10">
+    <div class="min-h-screen flex flex-col items-center justify-center px-6 py-4 relative z-10">
         <!-- Logo & Header -->
-        <div class="text-center mb-8 animate-slide-up">
-            <div class="flex justify-center mb-6">
+        <div class="text-center mb-4 animate-slide-up">
+            <div class="flex justify-center mb-3">
                 <div class="relative">
-                    <div class="absolute inset-0 bg-eni-yellow/20 blur-3xl rounded-full scale-150"></div>
-                    <img src="{{ asset('images/eni-logo.svg') }}" alt="ENI" class="h-20 w-auto relative z-10">
+                    <div class="absolute inset-0 bg-eni-yellow/20 blur-2xl rounded-full scale-150"></div>
+                    <img src="{{ asset('images/eni-logo.svg') }}" alt="ENI" class="h-12 w-auto relative z-10">
                 </div>
             </div>
-            <h1 class="text-3xl font-bold text-white mb-2">Welcome Back</h1>
-            <p class="text-white/50 text-sm">Enter your PIN to access your account</p>
+            <h1 class="text-xl font-bold text-white mb-1">Welcome Back</h1>
+            <p class="text-white/50 text-xs">Enter your PIN to access your account</p>
         </div>
         
         <!-- User Card -->
-        <div class="w-full max-w-sm mb-8 animate-slide-up delay-100">
-            <div class="glass-card rounded-2xl p-5 glow-yellow">
-                <div class="flex items-center gap-4">
+        <div class="w-full max-w-sm mb-4 animate-slide-up delay-100">
+            <div class="glass-card rounded-xl p-3 glow-yellow">
+                <div class="flex items-center gap-3">
                     <div class="relative">
-                        <div class="w-16 h-16 bg-gradient-to-br from-eni-yellow to-yellow-600 rounded-2xl flex items-center justify-center shadow-lg shadow-eni-yellow/30">
+                        <div class="w-12 h-12 bg-gradient-to-br from-eni-yellow to-yellow-600 rounded-xl flex items-center justify-center shadow-lg shadow-eni-yellow/30">
                             @if($user->profile_picture)
-                                <img src="{{ asset('storage/' . $user->profile_picture) }}" alt="{{ $user->name }}" class="w-full h-full rounded-2xl object-cover">
+                                <img src="{{ asset('storage/' . $user->profile_picture) }}" alt="{{ $user->name }}" class="w-full h-full rounded-xl object-cover">
                             @else
-                                <span class="text-2xl font-bold text-eni-dark">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
+                                <span class="text-lg font-bold text-eni-dark">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
                             @endif
                         </div>
-                        <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-lg border-2 border-[#0B2241] flex items-center justify-center">
-                            <i class="fas fa-check text-[10px] text-white"></i>
+                        <div class="absolute -bottom-0.5 -right-0.5 w-5 h-5 bg-green-500 rounded-lg border-2 border-[#0B2241] flex items-center justify-center">
+                            <i class="fas fa-check text-[8px] text-white"></i>
                         </div>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <h3 class="text-white font-bold text-xl truncate">{{ $user->name }}</h3>
-                        <p class="text-white/40 text-sm truncate">{{ $user->email }}</p>
+                        <h3 class="text-white font-bold text-base truncate">{{ $user->name }}</h3>
+                        <p class="text-white/40 text-xs truncate">{{ $user->email }}</p>
                     </div>
                 </div>
             </div>
@@ -205,22 +205,22 @@
             <input type="hidden" name="pin" id="pin-input" value="">
             
             <!-- PIN Display -->
-            <div class="mb-10 animate-slide-up delay-200">
-                <p class="text-center text-white/60 text-sm mb-6">Enter your 4-digit PIN</p>
-                <div class="flex justify-center gap-4" id="pin-dots">
+            <div class="mb-5 animate-slide-up delay-200">
+                <p class="text-center text-white/60 text-xs mb-3">Enter your 4-digit PIN</p>
+                <div class="flex justify-center gap-3" id="pin-dots">
                     @for($i = 1; $i <= 4; $i++)
-                    <div class="pin-dot-container w-16 h-16 rounded-2xl bg-white/5 border-2 border-white/10 flex items-center justify-center transition-all duration-300" data-index="{{ $i }}">
-                        <div class="pin-dot-ring rounded-2xl"></div>
-                        <div class="pin-dot w-4 h-4 rounded-full bg-eni-yellow opacity-0 transform scale-0 transition-all duration-200"></div>
+                    <div class="pin-dot-container w-12 h-12 rounded-xl bg-white/5 border-2 border-white/10 flex items-center justify-center transition-all duration-300" data-index="{{ $i }}">
+                        <div class="pin-dot-ring rounded-xl"></div>
+                        <div class="pin-dot w-3 h-3 rounded-full bg-eni-yellow opacity-0 transform scale-0 transition-all duration-200"></div>
                     </div>
                     @endfor
                 </div>
                 
                 @error('pin')
-                <div class="mt-6 text-center">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/20">
-                        <i class="fas fa-exclamation-circle text-red-400"></i>
-                        <p class="text-red-400 text-sm">{{ $message }}</p>
+                <div class="mt-3 text-center">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/20">
+                        <i class="fas fa-exclamation-circle text-red-400 text-xs"></i>
+                        <p class="text-red-400 text-xs">{{ $message }}</p>
                     </div>
                 </div>
                 @enderror
@@ -228,9 +228,9 @@
             
             <!-- Number Pad -->
             <div class="animate-slide-up delay-300">
-                <div class="grid grid-cols-3 gap-4 max-w-[300px] mx-auto mb-8">
+                <div class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto mb-4">
                     @foreach([1, 2, 3, 4, 5, 6, 7, 8, 9] as $num)
-                    <button type="button" class="dial-btn aspect-square rounded-2xl bg-white/5 hover:bg-eni-yellow/20 border border-white/10 hover:border-eni-yellow/50 text-white text-2xl font-semibold transition-all duration-200 flex items-center justify-center" data-number="{{ $num }}">
+                    <button type="button" class="dial-btn aspect-square rounded-xl bg-white/5 hover:bg-eni-yellow/20 border border-white/10 hover:border-eni-yellow/50 text-white text-xl font-semibold transition-all duration-200 flex items-center justify-center" data-number="{{ $num }}">
                         {{ $num }}
                     </button>
                     @endforeach
@@ -239,13 +239,13 @@
                     <div class="aspect-square"></div>
                     
                     <!-- Zero -->
-                    <button type="button" class="dial-btn aspect-square rounded-2xl bg-white/5 hover:bg-eni-yellow/20 border border-white/10 hover:border-eni-yellow/50 text-white text-2xl font-semibold transition-all duration-200 flex items-center justify-center" data-number="0">
+                    <button type="button" class="dial-btn aspect-square rounded-xl bg-white/5 hover:bg-eni-yellow/20 border border-white/10 hover:border-eni-yellow/50 text-white text-xl font-semibold transition-all duration-200 flex items-center justify-center" data-number="0">
                         0
                     </button>
                     
                     <!-- Backspace -->
-                    <button type="button" id="clear-btn" class="aspect-square rounded-2xl bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-white/60 hover:text-red-400 transition-all duration-200 flex items-center justify-center">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <button type="button" id="clear-btn" class="aspect-square rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-white/60 hover:text-red-400 transition-all duration-200 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z"></path>
                         </svg>
                     </button>
@@ -255,24 +255,24 @@
             <!-- Submit Button -->
             <div class="animate-slide-up delay-400">
                 <button type="submit" id="login-btn" disabled
-                        class="w-full py-4 rounded-2xl bg-gradient-to-r from-eni-yellow to-yellow-500 text-eni-dark font-bold text-lg shadow-lg shadow-eni-yellow/25 hover:shadow-eni-yellow/40 transition-all duration-300 disabled:opacity-40 disabled:shadow-none disabled:cursor-not-allowed flex items-center justify-center gap-3">
+                        class="w-full py-3 rounded-xl bg-gradient-to-r from-eni-yellow to-yellow-500 text-eni-dark font-bold text-base shadow-lg shadow-eni-yellow/25 hover:shadow-eni-yellow/40 transition-all duration-300 disabled:opacity-40 disabled:shadow-none disabled:cursor-not-allowed flex items-center justify-center gap-2">
                     <span id="btn-text">
-                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        <i class="fas fa-sign-in-alt mr-1.5"></i>
                         Login with PIN
                     </span>
                     <div id="btn-spinner" class="spinner hidden"></div>
                 </button>
                 
                 <!-- Alternative Options -->
-                <div class="flex gap-3 mt-4">
+                <div class="flex gap-2 mt-3">
                     <button type="button" onclick="window.location.href='{{ route('login') }}'"
-                            class="flex-1 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white/70 hover:text-white text-sm font-medium transition-all duration-200">
-                        <i class="fas fa-key mr-2"></i>
+                            class="flex-1 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white/70 hover:text-white text-xs font-medium transition-all duration-200">
+                        <i class="fas fa-key mr-1.5"></i>
                         Use Password
                     </button>
                     <button type="button" onclick="window.location.href='{{ route('pin.clear') }}'"
-                            class="flex-1 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white/70 hover:text-white text-sm font-medium transition-all duration-200">
-                        <i class="fas fa-user-circle mr-2"></i>
+                            class="flex-1 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white/70 hover:text-white text-xs font-medium transition-all duration-200">
+                        <i class="fas fa-user-circle mr-1.5"></i>
                         Switch User
                     </button>
                 </div>
@@ -280,14 +280,14 @@
         </form>
         
         <!-- Security Badge -->
-        <div class="mt-10 text-center animate-slide-up delay-400">
-            <div class="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/5 border border-white/10">
-                <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
-                    <i class="fas fa-shield-alt text-green-400 text-sm"></i>
+        <div class="mt-4 text-center animate-slide-up delay-400">
+            <div class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10">
+                <div class="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <i class="fas fa-shield-alt text-green-400 text-xs"></i>
                 </div>
                 <div class="text-left">
-                    <p class="text-white/70 text-xs font-medium">Bank-Grade Security</p>
-                    <p class="text-white/40 text-[10px]">256-bit AES encryption</p>
+                    <p class="text-white/70 text-[10px] font-medium">Bank-Grade Security</p>
+                    <p class="text-white/40 text-[9px]">256-bit AES encryption</p>
                 </div>
             </div>
         </div>
